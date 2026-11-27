@@ -64,6 +64,7 @@
     "ios": "expo run:ios",
     "web": "expo start --web",
     "test": "jest",
+    "licenses": "node scripts/generate-licenses.js",
     "lint": "eslint . --ext .ts,.tsx",
     "format": "prettier --write \"src/**/*.{ts,tsx}\" \"App.tsx\"",
     "typecheck": "tsc --noEmit",

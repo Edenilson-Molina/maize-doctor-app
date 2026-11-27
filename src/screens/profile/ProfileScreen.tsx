@@ -258,6 +258,16 @@ export function ProfileScreen() {
         ) : null}
       </View>
 
+      <Pressable
+        className="flex-row items-center justify-center mb-4 min-h-touch-target"
+        onPress={() => navigation.navigate('Licenses')}
+        accessibilityRole="button"
+        accessibilityLabel="Licencias y créditos"
+      >
+        <Icon name="file-document-outline" size={20} color="#012d1d" />
+        <Text className="font-inter text-body-md text-primary ml-2">Licencias y créditos</Text>
+      </Pressable>
+
       {/* Version Info */}
       <View className="items-center pb-6">
         <Text className="font-jetbrains text-label-md text-outline">DoctorMaíz v1.0.0 (Dev)</Text>
