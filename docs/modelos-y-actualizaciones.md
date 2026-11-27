@@ -118,13 +118,18 @@ Ademas de respetar `forceUpdate`, el cliente descarta cualquier release cuyo `la
 
 El dialogo se monta en `App.tsx` **fuera** de `AuthProvider` y por encima del navegador, para que un update requerido tape toda la app sin depender de si hay sesion iniciada.
 
-### Hosting del APK: assets de GitHub Releases
+### Hosting del APK: la API
 
-La API no hospeda el binario, solo guarda la URL. El APK vive como **asset de un GitHub release**, publicado por `.github/workflows/release-apk.yml` en cada merge a `main`. El mismo workflow registra el release con `POST /app-releases`, asi que la `downloadUrl` que termina en la base es la del asset:
+El repositorio es privado, así que sus releases no sirven para descargar sin credenciales. El
+workflow `.github/workflows/release-apk.yml`, en cada merge a `main`, sube el APK a la API
+(`POST /app-releases/files`, con `RELEASE_ADMIN_TOKEN`) y registra el release con
+`POST /app-releases`. La `downloadUrl` que termina en la base es:
 
 ```
-https://github.com/<owner>/<repo>/releases/download/v<version>-<versionCode>/maize-doctor-<version>-<versionCode>.apk
+https://<api>/app-releases/files/maize-doctor-<version>-<versionCode>.apk
 ```
+
+La descarga no pide credenciales. El release de GitHub se sigue creando como archivo interno.
 
 `UpdatePrompt` abre esa URL con `Linking.openURL`, que en Android la manda al navegador y este descarga el APK. El usuario necesita permitir "instalar apps de origen desconocido": es la via normal para distribuir fuera de Play Store.
 
