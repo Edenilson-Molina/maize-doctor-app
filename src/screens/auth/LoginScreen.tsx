@@ -134,7 +134,7 @@ export function LoginScreen({ navigation }: Props) {
             RESILIENCIA & PRECISION
           </Text>
           <Text className="font-inter text-xs text-outline mt-1">
-            © 2024 DoctorMaiz AgroTech Solutions
+            © 2024 DoctorMaíz AgroTech Solutions
           </Text>
         </View>
       </ScrollView>

@@ -33,7 +33,7 @@ export JAVA_HOME="$HOME/.gradle/jdks/eclipse_adoptium-17-amd64-windows.2"
   -keystore maize-doctor-release.keystore \
   -alias maize-doctor \
   -keyalg RSA -keysize 2048 -validity 10000 \
-  -dname "CN=DoctorMaiz, OU=DoctorMaiz, O=DoctorMaiz, L=San Salvador, ST=San Salvador, C=SV"
+  -dname "CN=DoctorMaíz, OU=DoctorMaíz, O=DoctorMaíz, L=San Salvador, ST=San Salvador, C=SV"
 ```
 
 Te va a pedir el password del almacen dos veces. Con PKCS12 el password de la clave es el

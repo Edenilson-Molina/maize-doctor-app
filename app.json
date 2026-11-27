@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "DoctorMaiz",
+    "name": "DoctorMaíz",
     "slug": "doctor-maiz-app",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -11,7 +11,7 @@
       "supportsTablet": false,
       "bundleIdentifier": "com.doctormaiz.app",
       "infoPlist": {
-        "NSLocationWhenInUseUsageDescription": "DoctorMaiz necesita tu ubicación para registrar dónde se tomaron los escaneos en el campo."
+        "NSLocationWhenInUseUsageDescription": "DoctorMaíz necesita tu ubicación para registrar dónde se tomaron los escaneos en el campo."
       }
     },
     "android": {
@@ -43,20 +43,20 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "DoctorMaiz necesita acceso a la cámara para escanear hojas de maíz.",
+          "cameraPermission": "DoctorMaíz necesita acceso a la cámara para escanear hojas de maíz.",
           "barcodeScannerEnabled": false
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "DoctorMaiz necesita acceso a tus fotos para analizar una imagen existente."
+          "photosPermission": "DoctorMaíz necesita acceso a tus fotos para analizar una imagen existente."
         }
       ],
       [
         "expo-location",
         {
-          "locationAlwaysAndWhenInUsePermission": "DoctorMaiz necesita tu ubicación para registrar dónde se tomaron los escaneos en el campo."
+          "locationAlwaysAndWhenInUsePermission": "DoctorMaíz necesita tu ubicación para registrar dónde se tomaron los escaneos en el campo."
         }
       ],
       "react-native-fast-tflite",

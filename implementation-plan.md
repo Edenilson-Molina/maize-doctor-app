@@ -1,4 +1,4 @@
-# Plan de Implementación por Fases — DoctorMaiz (React Native + Expo)
+# Plan de Implementación por Fases — DoctorMaíz (React Native + Expo)
 
 ## Contexto
 
@@ -131,7 +131,7 @@ Con esto, las Fases 0–7b y 9 quedan completamente desbloqueadas y probadas sin
 - [x] Fuentes: `@expo-google-fonts/hanken-grotesk`, `inter`, `jetbrains-mono` + `useFonts` splash gate en `App.tsx`.
 - [x] Íconos: `@expo/vector-icons` (MaterialCommunityIcons) con componente `<Icon>` tipado.
 - [x] Logo SVG: `src/components/Logo.tsx` con `react-native-svg`, renderiza el corn logo a tamaño configurable.
-- [x] `TopAppBar.tsx`: Logo (32px) + "DoctorMaiz", bg primary-container, safe area insets.
+- [x] `TopAppBar.tsx`: Logo (32px) + "DoctorMaíz", bg primary-container, safe area insets.
 - [x] `BottomTabBar.tsx`: 4 tabs (Inicio/Escanear/Historial/Perfil) con iconos active/inactive, accessibility labels en español.
 - [x] `RootNavigator.tsx`: `AuthStack` (Login/Register/ForgotPassword) vs `AppTabs` (Home/Scan/History/Profile), condicionado por `isAuthenticated`.
 - [x] `src/navigation/types.ts`: `AuthStackParamList` + `AppTabParamList`.

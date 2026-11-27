@@ -1,4 +1,4 @@
-# Estándar de Codificación — DoctorMaiz
+# Estándar de Codificación — DoctorMaíz
 
 Aplica a todo el código de `doctor-maiz-app` (React Native + Expo + TypeScript), en todas las fases de `IMPLEMENTATION_PLAN.md`. El objetivo es que cualquier fase, pantalla o módulo nuevo se vea como si lo hubiera escrito la misma persona.
 

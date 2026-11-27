@@ -61,7 +61,7 @@ export function UpdatePrompt({ visible, info, required, onDismiss }: UpdatePromp
 
           <Text className="font-inter text-body-md text-on-surface-variant">
             {required
-              ? `Tu versión ya no es compatible. Instala la ${info.latestVersionName} para seguir usando DoctorMaiz.`
+              ? `Tu versión ya no es compatible. Instala la ${info.latestVersionName} para seguir usando DoctorMaíz.`
               : `Ya está disponible la versión ${info.latestVersionName}.`}
           </Text>
 

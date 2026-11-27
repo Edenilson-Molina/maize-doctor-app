@@ -184,7 +184,7 @@ export function ScanScreen({ navigation }: Props) {
           Acceso a la cámara requerido
         </Text>
         <Text className="font-inter text-body-md text-on-surface-variant mt-2 text-center">
-          DoctorMaiz necesita la cámara para escanear hojas de maíz.
+          DoctorMaíz necesita la cámara para escanear hojas de maíz.
         </Text>
         <Pressable
           onPress={requestPermission}

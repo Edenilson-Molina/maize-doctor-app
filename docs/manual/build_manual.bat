@@ -1,6 +1,6 @@
 @echo off
 echo ========================================================
-echo   Compilando Manual de Usuario - Doctor Maiz (LaTeX)
+echo   Compilando Manual de Usuario - DoctorMaíz (LaTeX)
 echo ========================================================
 cd /d "%~dp0"
 

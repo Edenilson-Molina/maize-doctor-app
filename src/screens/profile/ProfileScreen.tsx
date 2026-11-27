@@ -260,7 +260,7 @@ export function ProfileScreen() {
 
       {/* Version Info */}
       <View className="items-center pb-6">
-        <Text className="font-jetbrains text-label-md text-outline">DoctorMaiz v1.0.0 (Dev)</Text>
+        <Text className="font-jetbrains text-label-md text-outline">DoctorMaíz v1.0.0 (Dev)</Text>
         <Text className="font-jetbrains text-label-md text-outline-variant mt-0.5">
           Agri-Precision Engine 1.0.0
         </Text>

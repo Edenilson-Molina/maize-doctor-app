@@ -8,7 +8,7 @@ interface TopAppBarProps {
   onBack?: () => void;
 }
 
-export function TopAppBar({ title = 'DoctorMaiz', onBack }: TopAppBarProps) {
+export function TopAppBar({ title = 'DoctorMaíz', onBack }: TopAppBarProps) {
   const insets = useSafeAreaInsets();
 
   return (

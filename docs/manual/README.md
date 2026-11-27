@@ -1,6 +1,6 @@
-# Manual de Usuario y Guía de Campo --- Doctor Maíz
+# Manual de Usuario y Guía de Campo --- DoctorMaíz
 
-Este directorio contiene el código fuente en **LaTeX** y los recursos gráficos para compilar el **Manual Oficial de Usuario y Guía de Campo de Doctor Maíz** en formato PDF de alta calidad editorial.
+Este directorio contiene el código fuente en **LaTeX** y los recursos gráficos para compilar el **Manual Oficial de Usuario y Guía de Campo de DoctorMaíz** en formato PDF de alta calidad editorial.
 
 ---
 
@@ -14,7 +14,7 @@ docs/manual/
 ├── build_manual.ps1       # Script PowerShell para compilación automatizada
 ├── README.md              # Este archivo descriptivo
 └── img/                   # Capturas reales de la app tomadas desde Pixel 4
-    ├── app_icon.png                 # Logo oficial de Doctor Maíz
+    ├── app_icon.png                 # Logo oficial de DoctorMaíz
     ├── pixel4_home_top.png          # Panel principal y variables agroclimáticas
     ├── pixel4_camera.png            # Visor de cámara con silueta de encuadre
     ├── pixel4_detail_scan.png       # Pantalla de diagnóstico y severidad
@@ -35,7 +35,7 @@ docs/manual/
 
 - **Tipografía Moderna:** Sans-serif limpia (Helvetica/URW Nimbus Sans) con jerarquía visual adaptada a lectura técnica y manuales de campo.
 - **Paleta Cromática Fitosanitaria:**
-  - `MaizDarkGreen` (`#1B4332`) y `MaizPrimary` (`#2D6A4F`): Identidad corporativa de Doctor Maíz.
+  - `MaizDarkGreen` (`#1B4332`) y `MaizPrimary` (`#2D6A4F`): Identidad corporativa de DoctorMaíz.
   - `MaizMint` (`#52B788`) y `MaizPaleGreen` (`#E8F5E9`): Acentos botánicos y fondos suaves.
   - `MaizGold` (`#D4A373`): Advertencias y severidad moderada.
   - `MaizRed` (`#BA1A1A`): Alertas fitosanitarias críticas.
