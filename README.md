@@ -1,10 +1,10 @@
-# DoctorMaiz | Expo + React Native + TypeScript
+# DoctorMaíz | Expo + React Native + TypeScript
 
 Aplicación móvil de diagnóstico de enfermedades, plagas y deficiencias nutricionales del maíz, desarrollada para agricultores de El Salvador. El diagnóstico corre **completamente en el dispositivo**, con funciones extras adicionales de sincronización opcional con un backend FastAPI.
 
 ## Descripción
 
-DoctorMaiz identifica 9 condiciones en hojas de maíz a partir de una fotografía, usando una CNN cuantizada que se ejecuta sobre la CPU del teléfono:
+DoctorMaíz identifica 9 condiciones en hojas de maíz a partir de una fotografía, usando una CNN cuantizada que se ejecuta sobre la CPU del teléfono:
 
 - **Hoja sana**
 - **Roya común** — *Puccinia sorghi*
@@ -118,7 +118,7 @@ Con el development build ya instalado, sin recompilar nativo:
    npx expo start --dev-client
    ```
 
-3. Abrir la app "DoctorMaiz" ya instalada, que se conecta sola al Metro activo.
+3. Abrir la app "DoctorMaíz" ya instalada, que se conecta sola al Metro activo.
 
 4. Los cambios en `.ts`/`.tsx` recargan con Fast Refresh. Tras modificar `babel.config.js`, `metro.config.js` o `tailwind.config.js`, reiniciar con cache limpia:
    ```bash
@@ -176,6 +176,8 @@ src/
 
 ## Licencia
 
-Distribuido bajo la licencia MIT. Ver [LICENSE](LICENSE).
+Código propiedad de la Universidad de El Salvador, bajo licencia propietaria (todos los derechos reservados). Ver [LICENSE](LICENSE). Para adquirirlo se debe presentar una solicitud formal a la Escuela de Ingeniería de Sistemas Informáticos.
+
+El modelo incluido en `assets/model/` se rige por CC BY-NC-SA 4.0 ([MODEL_LICENSE.md](MODEL_LICENSE.md)). Las librerías, tipografías y datos de terceros se listan en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Proyecto académico desarrollado en la Universidad de El Salvador. Las dependencias de terceros conservan sus propias licencias.
