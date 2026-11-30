@@ -69,7 +69,7 @@ export function DiagnosisSummary({
 
       <View className="bg-surface-container-lowest rounded-xl p-stack-md border border-surface-variant mt-stack-sm gap-2">
         <StatusBadge status={info.status} />
-        <Text className="font-hanken-bold text-display-lg text-on-surface">{info.label}</Text>
+        <Text className="font-hanken-bold text-[32px] leading-10 text-on-surface">{info.label}</Text>
         <Text className="font-body text-body-lg text-on-surface-variant">{info.looks}</Text>
         {certainty ? (
           <View className="flex-row items-center gap-2">

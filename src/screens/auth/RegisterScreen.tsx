@@ -56,7 +56,7 @@ export function RegisterScreen({ navigation }: Props) {
       >
         <View className="items-center mb-6">
           <Logo size={80} />
-          <Text className="font-hanken-bold text-display-lg text-on-surface mt-4">Cree su cuenta</Text>
+          <Text className="font-hanken-bold text-[32px] leading-10 text-on-surface mt-4">Cree su cuenta</Text>
           <Text className="font-body text-body-md text-on-surface-variant mt-2 text-center">
             No necesita cuenta para revisar sus hojas.
           </Text>

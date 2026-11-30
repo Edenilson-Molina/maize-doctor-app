@@ -223,7 +223,12 @@ function HistoryScanCard({ scan }: { scan: ScanRow }) {
       style={{ minHeight: 120 }}
     >
       <View className="w-[100px]">
-        <ScanThumbnail uri={scan.imageUri} size={36} />
+        <View
+          testID="history-thumbnail"
+          style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 }}
+        >
+          <ScanThumbnail uri={scan.imageUri} size={36} />
+        </View>
       </View>
       <View className="flex-1 p-3 gap-2">
         <Text className="font-hanken-semibold text-body-lg text-on-surface">{info.label}</Text>

@@ -43,6 +43,14 @@ describe('HistoryScreen', () => {
     expect(queryByPlaceholderText(/Buscar/)).toBeNull();
   });
 
+  it('does not let the photo set the height of its card', async () => {
+    const { findAllByTestId } = await renderHistory();
+
+    const [frame] = await findAllByTestId('history-thumbnail');
+
+    expect(frame.props.style).toMatchObject({ position: 'absolute', top: 0, bottom: 0 });
+  });
+
   it('filters by tapping the photo of a class', async () => {
     const { findByLabelText, queryByText } = await renderHistory();
 
