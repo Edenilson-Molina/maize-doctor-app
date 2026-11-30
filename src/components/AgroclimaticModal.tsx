@@ -65,7 +65,7 @@ export function AgroclimaticModal({
                 <Text className="font-hanken-semibold text-headline-sm text-primary">
                   ¿Cómo está el tiempo para su maíz?
                 </Text>
-                <Text className="font-jetbrains text-label-sm text-on-surface-variant">
+                <Text className="font-body text-label-md text-on-surface-variant">
                   {weather.source === 'live'
                     ? 'Tiempo de hoy'
                     : weather.source === 'cached'
@@ -81,7 +81,7 @@ export function AgroclimaticModal({
               testID="close-agroclimatic-modal"
               className="p-2 rounded-full active:bg-surface-variant/40"
             >
-              <Icon name="close" size={24} color="#717973" />
+              <Icon name="close" size={24} color="#414844" />
             </Pressable>
           </View>
 
@@ -105,7 +105,7 @@ export function AgroclimaticModal({
                     color={isSelected ? '#FFFFFF' : '#4A5568'}
                   />
                   <Text
-                    className={`font-jetbrains text-[11px] mt-1 ${
+                    className={`font-body text-label-md mt-1 ${
                       isSelected ? 'text-white font-bold' : 'text-on-surface-variant'
                     }`}
                     numberOfLines={1}
@@ -120,7 +120,7 @@ export function AgroclimaticModal({
           {!hasData ? (
             <View className="p-4 mb-4 rounded-2xl bg-surface-container-low">
               <Text className="font-hanken-semibold text-headline-md text-on-surface">Sin dato</Text>
-              <Text className="font-inter text-body-md text-on-surface mt-1">
+              <Text className="font-body text-body-md text-on-surface mt-1">
                 Conéctese a internet y active la ubicación para ver el tiempo.
               </Text>
             </View>
@@ -145,14 +145,14 @@ export function AgroclimaticModal({
                     style={{ backgroundColor: badgeTheme.bg, borderColor: badgeTheme.border }}
                   >
                     <Text
-                      className="font-jetbrains text-label-sm font-semibold"
+                      className="font-body text-label-md font-semibold"
                       style={{ color: badgeTheme.text }}
                     >
                       {guidance.statusBadge}
                     </Text>
                   </View>
                 </View>
-                <Text className="font-jetbrains text-label-sm text-on-surface-variant">
+                <Text className="font-body text-label-md text-on-surface-variant">
                   {guidance.title}
                 </Text>
               </View>
@@ -165,7 +165,7 @@ export function AgroclimaticModal({
                     Qué significa
                   </Text>
                 </View>
-                <Text className="font-inter text-body-md text-on-surface leading-5">
+                <Text className="font-body text-body-md text-on-surface leading-5">
                   {guidance.agronomicDescription}
                 </Text>
               </View>
@@ -178,7 +178,7 @@ export function AgroclimaticModal({
                     Qué hacer
                   </Text>
                 </View>
-                <Text className="font-inter text-body-md text-on-surface leading-5">
+                <Text className="font-body text-body-md text-on-surface leading-5">
                   {guidance.fieldRecommendation}
                 </Text>
               </View>

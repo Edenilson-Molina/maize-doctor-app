@@ -250,7 +250,7 @@ export function FieldCoverageMap({
       {/* Empty State Overlay */}
       {scans.length === 0 && (
         <View style={styles.emptyOverlay} pointerEvents="box-none">
-          <Icon name="map-marker-off" size={28} color="#717973" />
+          <Icon name="map-marker-off" size={28} color="#414844" />
           <Text style={styles.emptyTitle}>Todavía no hay fotos en el mapa</Text>
           <Text style={styles.emptySubtitle}>
             Active la ubicación al tomar la foto
@@ -331,7 +331,7 @@ const styles = StyleSheet.create({
   },
   mapTypeText: {
     fontFamily: 'HankenGrotesk_600SemiBold',
-    fontSize: 11,
+    fontSize: 14,
     color: '#1b4332',
   },
   bottomBadge: {
@@ -357,8 +357,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#2d6a4f',
   },
   badgeText: {
-    fontFamily: 'JetBrainsMono_400Regular',
-    fontSize: 10,
+    fontFamily: 'AtkinsonHyperlegible_400Regular',
+    fontSize: 14,
     color: '#414942',
   },
   emptyOverlay: {
@@ -377,9 +377,9 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   emptySubtitle: {
-    fontFamily: 'Inter_400Regular',
-    fontSize: 11,
-    color: '#717973',
+    fontFamily: 'AtkinsonHyperlegible_400Regular',
+    fontSize: 14,
+    color: '#414844',
     textAlign: 'center',
     marginTop: 2,
     maxWidth: 220,

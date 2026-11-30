@@ -15,8 +15,7 @@ nwConfig.resolver.unstable_enablePackageExports = false;
 // assets. Redirect to shims that only require() the weights we use.
 const FONT_SHIMS = {
   '@expo-google-fonts/hanken-grotesk': './src/fonts/hankenGroteskShim.ts',
-  '@expo-google-fonts/inter': './src/fonts/interShim.ts',
-  '@expo-google-fonts/jetbrains-mono': './src/fonts/jetbrainsMonoShim.ts',
+  '@expo-google-fonts/atkinson-hyperlegible': './src/fonts/atkinsonShim.ts',
   '@expo/vector-icons': './src/fonts/vectorIconsShim.ts',
 };
 

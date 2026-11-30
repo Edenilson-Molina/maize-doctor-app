@@ -31,7 +31,7 @@ describe('LicensesScreen', () => {
   });
 
   it('ships a license text for the font packages and reveals it on demand', async () => {
-    const font = licenses.packages.find((p) => p.name === '@expo-google-fonts/inter');
+    const font = licenses.packages.find((p) => p.name === '@expo-google-fonts/atkinson-hyperlegible');
     expect(licenses.texts[font?.text ?? -1]).toContain('SIL Open Font License');
 
     const { findByLabelText, findByText, queryByText } = await render(<LicensesScreen />);

@@ -59,7 +59,7 @@ export function UpdatePrompt({ visible, info, required, onDismiss }: UpdatePromp
             </Text>
           </View>
 
-          <Text className="font-inter text-body-md text-on-surface-variant">
+          <Text className="font-body text-body-md text-on-surface-variant">
             {required
               ? `Su versión ya no sirve. Instale la ${info.latestVersionName} para seguir usando DoctorMaíz.`
               : `Ya está disponible la versión ${info.latestVersionName}.`}
@@ -67,7 +67,7 @@ export function UpdatePrompt({ visible, info, required, onDismiss }: UpdatePromp
 
           {info.releaseNotes ? (
             <ScrollView style={{ maxHeight: 140 }} className="mt-3">
-              <Text className="font-inter text-body-md text-on-surface-variant">
+              <Text className="font-body text-body-md text-on-surface-variant">
                 {info.releaseNotes}
               </Text>
             </ScrollView>
@@ -75,12 +75,12 @@ export function UpdatePrompt({ visible, info, required, onDismiss }: UpdatePromp
 
           <Pressable
             className="mt-6 rounded-xl items-center justify-center"
-            style={{ height: 48, backgroundColor: '#012d1d' }}
+            style={{ minHeight: 48, backgroundColor: '#012d1d' }}
             onPress={openDownload}
             accessibilityRole="button"
             accessibilityLabel="Descargar actualización"
           >
-            <Text className="font-inter text-body-md" style={{ color: '#ffffff' }}>
+            <Text className="font-body text-body-md" style={{ color: '#ffffff' }}>
               Descargar
             </Text>
           </Pressable>
@@ -88,12 +88,12 @@ export function UpdatePrompt({ visible, info, required, onDismiss }: UpdatePromp
           {required ? null : (
             <Pressable
               className="mt-2 rounded-xl items-center justify-center"
-              style={{ height: 48 }}
+              style={{ minHeight: 48 }}
               onPress={onDismiss}
               accessibilityRole="button"
               accessibilityLabel="Ahora no"
             >
-              <Text className="font-inter text-body-md text-on-surface-variant">Ahora no</Text>
+              <Text className="font-body text-body-md text-on-surface-variant">Ahora no</Text>
             </Pressable>
           )}
         </View>

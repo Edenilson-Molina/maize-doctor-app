@@ -45,7 +45,7 @@ export function ScanResult({ route, navigation }: Props) {
           <Text className="font-hanken-bold text-headline-md text-on-surface mt-3 text-center">
             No se ve bien
           </Text>
-          <Text className="font-inter text-body-lg text-on-surface mt-2 text-center">
+          <Text className="font-body text-body-lg text-on-surface mt-2 text-center">
             No se ve una hoja de maíz. Acérquese más y busque buena luz.
           </Text>
         </View>

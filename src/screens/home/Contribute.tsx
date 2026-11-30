@@ -94,7 +94,7 @@ export function Contribute({ navigation }: Props) {
     >
       <View className="mt-stack-sm">
         <Text className="font-hanken-bold text-headline-md text-primary">Ayúdenos con sus fotos</Text>
-        <Text className="font-inter text-body-lg text-on-surface mt-2">
+        <Text className="font-body text-body-lg text-on-surface mt-2">
           Con sus fotos la app aprende a reconocer mejor.
         </Text>
       </View>
@@ -138,7 +138,7 @@ export function Contribute({ navigation }: Props) {
       </Text>
       <ClassPicker selected={label} onSelect={setLabel} />
       <TextInput
-        className="bg-surface-container-lowest border border-outline rounded-lg p-3 mt-2 font-inter text-body-md text-on-surface"
+        className="bg-surface-container-lowest border border-outline rounded-lg p-3 mt-2 font-body text-body-md text-on-surface"
         placeholder="Si quiere, cuéntenos más"
         placeholderTextColor="#414844"
         value={note}
@@ -148,11 +148,11 @@ export function Contribute({ navigation }: Props) {
         textAlignVertical="top"
       />
 
-      <Text className="font-inter text-body-md text-on-surface mt-stack-md">
+      <Text className="font-body text-body-md text-on-surface mt-stack-md">
         La foto se guarda en este teléfono y, si usted tiene cuenta, se envía para mejorar la app. No se envía su ubicación.
       </Text>
       {contributionCount > 0 ? (
-        <Text className="font-inter text-body-md text-on-surface-variant mt-2">
+        <Text className="font-body text-body-md text-on-surface-variant mt-2">
           {`Ya envió ${contributionCount} ${contributionCount === 1 ? 'foto' : 'fotos'} desde este teléfono.`}
         </Text>
       ) : null}
@@ -174,7 +174,7 @@ export function Contribute({ navigation }: Props) {
           </>
         )}
       </Pressable>
-      <Text className="font-inter text-body-md text-center text-on-surface-variant mt-2">
+      <Text className="font-body text-body-md text-center text-on-surface-variant mt-2">
         Gracias. Su foto ayuda a mejorar la app.
       </Text>
       <AppDialog

@@ -63,16 +63,16 @@ export function AppDialog({
             </Text>
           </View>
 
-          <Text className="font-inter text-body-md text-on-surface-variant">{body}</Text>
+          <Text className="font-body text-body-md text-on-surface-variant">{body}</Text>
 
           <Pressable
             className="mt-6 rounded-xl items-center justify-center"
-            style={{ height: 48, backgroundColor: '#012d1d' }}
+            style={{ minHeight: 48, backgroundColor: '#012d1d' }}
             onPress={onDismiss}
             accessibilityRole="button"
             accessibilityLabel={confirmLabel}
           >
-            <Text className="font-inter text-body-md" style={{ color: '#ffffff' }}>
+            <Text className="font-body text-body-md" style={{ color: '#ffffff' }}>
               {confirmLabel}
             </Text>
           </Pressable>

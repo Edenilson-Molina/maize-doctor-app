@@ -20,7 +20,7 @@ export function MoreInfo({ children }: { children: ReactNode }) {
         accessibilityState={{ expanded: isOpen }}
         className="flex-row items-center justify-between min-h-touch-target"
       >
-        <Text className="font-inter text-body-md text-primary">Más información</Text>
+        <Text className="font-body text-body-md text-primary">Más información</Text>
         <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} size={24} color="#012d1d" />
       </Pressable>
       {isOpen ? <View className="gap-stack-sm pb-2">{children}</View> : null}

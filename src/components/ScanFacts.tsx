@@ -32,7 +32,7 @@ export function ScanFacts({ label, createdAt, temperature, humidity, hasPlace }:
     <View className="bg-surface-container-lowest rounded-xl px-stack-md border border-surface-variant mt-stack-md">
       <MoreInfo>
         {facts.map((fact) => (
-          <Text key={fact} className="font-inter text-body-md text-on-surface">
+          <Text key={fact} className="font-body text-body-md text-on-surface">
             {fact}
           </Text>
         ))}

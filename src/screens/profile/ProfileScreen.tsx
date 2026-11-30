@@ -77,7 +77,7 @@ export function ProfileScreen() {
             className="w-24 h-24 rounded-full border-4 items-center justify-center overflow-hidden shadow-lg"
             style={{ borderColor: '#a5d0b9', backgroundColor: '#edeeef' }}
           >
-            <Icon name="account" size={56} color="#717973" />
+            <Icon name="account" size={56} color="#414844" />
           </View>
           <View
             className="absolute bottom-0 right-0 rounded-full p-1 border-2 border-surface items-center justify-center"
@@ -108,7 +108,7 @@ export function ProfileScreen() {
           >
             <Icon name="camera" size={24} color="#012d1d" />
             <View>
-              <Text className="font-jetbrains text-label-md text-on-surface-variant">
+              <Text className="font-body text-label-md text-on-surface-variant">
                 Fotos analizadas
               </Text>
               <Text className="font-hanken-semibold text-xl text-primary">
@@ -124,7 +124,7 @@ export function ProfileScreen() {
           >
             <Icon name="medal" size={24} color="#7d562d" />
             <View>
-              <Text className="font-jetbrains text-label-md text-on-surface-variant">
+              <Text className="font-body text-label-md text-on-surface-variant">
                 Su nivel
               </Text>
               <Text className="font-hanken-semibold text-xl text-secondary">
@@ -140,7 +140,7 @@ export function ProfileScreen() {
             <Text className="font-hanken-semibold text-headline-sm" style={{ color: '#ffffff' }}>
               Siguiente nivel
             </Text>
-            <Text className="font-jetbrains text-label-md" style={{ color: '#a5d0b9' }}>
+            <Text className="font-body text-label-md" style={{ color: '#a5d0b9' }}>
               {rank.progressPercent}%
             </Text>
           </View>
@@ -153,7 +153,7 @@ export function ProfileScreen() {
               style={{ width: `${rank.progressPercent}%`, backgroundColor: '#c1ecd4' }}
             />
           </View>
-          <Text className="mt-3 font-inter text-body-md" style={{ color: '#86af99' }}>
+          <Text className="mt-3 font-body text-body-md" style={{ color: '#c1ecd4' }}>
             {nextRankCopy}
           </Text>
         </View>
@@ -171,7 +171,7 @@ export function ProfileScreen() {
                 Revise su sesión
               </Text>
             </View>
-            <Text className="font-inter text-body-md text-on-surface-variant">
+            <Text className="font-body text-body-md text-on-surface-variant">
               Su contraseña de este teléfono no coincide con la del servidor. Cierre sesión y vuelva
               a entrar para seguir enviando.
             </Text>
@@ -184,20 +184,20 @@ export function ProfileScreen() {
           <View className="bg-surface-container-low rounded-2xl border border-outline-variant p-4">
             <View className="flex-row items-center">
               <Icon name="cloud-upload-outline" size={22} color="#7d562d" />
-              <Text className="font-inter text-body-md text-on-surface ml-3 flex-1">
+              <Text className="font-body text-body-md text-on-surface ml-3 flex-1">
                 {pendingCount === 1 ? '1 envío pendiente' : `${pendingCount} envíos pendientes`}
               </Text>
             </View>
             <Pressable
               className="mt-3 rounded-xl items-center justify-center"
-              style={{ minHeight: 48, backgroundColor: isSyncing ? '#86af99' : '#012d1d' }}
+              style={{ minHeight: 48, backgroundColor: isSyncing ? '#c1ecd4' : '#012d1d' }}
               onPress={handleSyncNow}
               disabled={isSyncing}
               accessibilityRole="button"
               accessibilityLabel="Enviar ahora"
               accessibilityState={{ disabled: isSyncing }}
             >
-              <Text className="font-inter text-body-md" style={{ color: '#ffffff' }}>
+              <Text className="font-body text-body-md" style={{ color: '#ffffff' }}>
                 {isSyncing ? 'Enviando...' : 'Enviar ahora'}
               </Text>
             </Pressable>
@@ -222,7 +222,7 @@ export function ProfileScreen() {
               <View className="flex-row items-center">
                 <Icon name="login" size={22} color="#012d1d" />
                 <Text
-                  className="font-inter text-lg ml-4"
+                  className="font-body text-lg ml-4"
                   style={{ color: '#012d1d', fontWeight: '600' }}
                 >
                   Iniciar Sesión
@@ -240,7 +240,7 @@ export function ProfileScreen() {
               <View className="flex-row items-center">
                 <Icon name="logout" size={22} color="#ba1a1a" />
                 <Text
-                  className="font-inter text-lg ml-4"
+                  className="font-body text-lg ml-4"
                   style={{ color: '#ba1a1a', fontWeight: '600' }}
                 >
                   Cerrar Sesión
@@ -250,7 +250,7 @@ export function ProfileScreen() {
           )}
         </View>
         {isGuest ? (
-          <Text className="font-inter text-body-md text-on-surface-variant px-1 mt-2">
+          <Text className="font-body text-body-md text-on-surface-variant px-1 mt-2">
             No necesita cuenta para revisar sus hojas. La cuenta solo sirve para enviar sus fotos y
             avisos cuando haya internet.
           </Text>
@@ -264,12 +264,12 @@ export function ProfileScreen() {
         accessibilityLabel="Licencias y créditos"
       >
         <Icon name="file-document-outline" size={20} color="#012d1d" />
-        <Text className="font-inter text-body-md text-primary ml-2">Licencias y créditos</Text>
+        <Text className="font-body text-body-md text-primary ml-2">Licencias y créditos</Text>
       </Pressable>
 
       {/* Version Info */}
       <View className="items-center pb-6">
-        <Text className="font-jetbrains text-label-md text-outline">{versionLabel}</Text>
+        <Text className="font-body text-label-md text-outline">{versionLabel}</Text>
       </View>
       <AppDialog
         visible={dialog !== null}

@@ -49,7 +49,7 @@ export function LoginScreen({ navigation }: Props) {
       >
         <View className="items-center mb-6">
           <Logo size={96} />
-          <Text className="font-inter text-body-lg text-on-surface text-center mt-3">
+          <Text className="font-body text-body-lg text-on-surface text-center mt-3">
             No necesita cuenta para revisar sus hojas.
           </Text>
         </View>
@@ -90,7 +90,7 @@ export function LoginScreen({ navigation }: Props) {
 
           {serverError ? (
             <View className="bg-error-container rounded-lg p-3 mb-4">
-              <Text className="font-inter text-sm text-on-error-container">{serverError}</Text>
+              <Text className="font-body text-label-md text-on-error-container">{serverError}</Text>
             </View>
           ) : null}
 
@@ -109,7 +109,7 @@ export function LoginScreen({ navigation }: Props) {
           className="flex-row justify-center mb-6"
           onPress={() => navigation.navigate('Register')}
         >
-          <Text className="font-inter text-body-md text-on-surface">
+          <Text className="font-body text-body-md text-on-surface">
             ¿No tiene una cuenta?{' '}
           </Text>
           <Text className="font-hanken-bold text-body-md text-on-surface underline">

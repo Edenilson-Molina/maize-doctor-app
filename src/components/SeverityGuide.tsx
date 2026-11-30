@@ -36,7 +36,7 @@ export function SeverityGuide({ label }: SeverityGuideProps) {
         <Icon name="hand-back-right-outline" size={24} color="#1f5c40" />
         <Text className="font-hanken-semibold text-headline-sm text-on-surface">¿Qué hacer?</Text>
       </View>
-      <Text className="font-inter text-body-md text-on-surface-variant mt-2 mb-stack-sm">
+      <Text className="font-body text-body-md text-on-surface-variant mt-2 mb-stack-sm">
         {SEVERITY_DISCLAIMER}
       </Text>
 
@@ -51,7 +51,7 @@ export function SeverityGuide({ label }: SeverityGuideProps) {
       ))}
 
       {label !== 'healthy' || openKey === 'watch' ? (
-        <Text className="font-inter text-body-md text-on-surface mt-2">{SEVERITY_EXPERT_NOTE}</Text>
+        <Text className="font-body text-body-md text-on-surface mt-2">{SEVERITY_EXPERT_NOTE}</Text>
       ) : null}
     </View>
   );
@@ -87,7 +87,7 @@ function SeverityRow({
         <SeverityLeaf level={level.key} />
         <View className="flex-1">
           <Text className="font-hanken-semibold text-body-lg text-on-surface">{level.title}</Text>
-          <Text className="font-inter text-body-md text-on-surface-variant mt-0.5">
+          <Text className="font-body text-body-md text-on-surface-variant mt-0.5">
             {level.extent}
           </Text>
         </View>
@@ -99,7 +99,7 @@ function SeverityRow({
           <SeverityDetail title="Qué hacer" icon="check-circle-outline" items={level.actions} />
           <SeverityDetail title="Qué se ve" icon="eye-outline" items={level.signs} />
           <MoreInfo>
-            <Text className="font-inter text-label-md text-on-surface-variant">
+            <Text className="font-body text-label-md text-on-surface-variant">
               {level.scientificScale}
             </Text>
           </MoreInfo>
@@ -126,8 +126,8 @@ function SeverityDetail({
       </View>
       {items.map((item) => (
         <View key={item} className="flex-row gap-2 items-start mb-1">
-          <Text className="font-inter text-body-md text-on-surface">•</Text>
-          <Text className="flex-1 font-inter text-body-md text-on-surface">{item}</Text>
+          <Text className="font-body text-body-md text-on-surface">•</Text>
+          <Text className="flex-1 font-body text-body-md text-on-surface">{item}</Text>
         </View>
       ))}
     </View>

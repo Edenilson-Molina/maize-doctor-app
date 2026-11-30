@@ -31,7 +31,7 @@ export function ClassGallery() {
               source={CLASS_PHOTOS[label]}
               style={{ width: '100%', aspectRatio: 1, borderRadius: 14 }}
             />
-            <Text className="font-inter text-label-md text-on-surface text-center mt-1">
+            <Text className="font-body text-label-md text-on-surface text-center mt-1">
               {DIAGNOSIS_MAP[label].label}
             </Text>
           </Pressable>

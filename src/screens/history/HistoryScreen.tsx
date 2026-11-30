@@ -137,7 +137,7 @@ export function HistoryScreen({ navigation }: Props) {
         ListEmptyComponent={
           <View className="items-center py-16 gap-4">
             <Icon name="leaf" size={56} color="#3f6653" />
-            <Text className="font-inter text-body-lg text-on-surface text-center">
+            <Text className="font-body text-body-lg text-on-surface text-center">
               {scans.length === 0
                 ? 'Todavía no ha revisado ninguna hoja.'
                 : 'No hay revisiones de este tipo.'}
@@ -201,7 +201,7 @@ function FilterChip({
         </View>
       )}
       <Text
-        className="font-inter text-body-md"
+        className="font-body text-body-md"
         style={{ color: isActive ? '#ffffff' : '#191c1d' }}
       >
         {title}
@@ -228,7 +228,7 @@ function HistoryScanCard({ scan }: { scan: ScanRow }) {
       <View className="flex-1 p-3 gap-2">
         <Text className="font-hanken-semibold text-body-lg text-on-surface">{info.label}</Text>
         <StatusBadge status={info.status} />
-        <Text className="font-inter text-body-md text-on-surface-variant">{date}</Text>
+        <Text className="font-body text-body-md text-on-surface-variant">{date}</Text>
       </View>
     </View>
   );

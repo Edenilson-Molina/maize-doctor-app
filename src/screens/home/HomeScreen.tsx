@@ -138,7 +138,7 @@ export function HomeScreen({ navigation }: Props) {
       >
         <Icon name="camera" size={56} color="#ffffff" />
         <Text className="font-hanken-bold text-headline-md text-white mt-3">Revisar una hoja</Text>
-        <Text className="font-inter text-body-md text-white text-center mt-1">
+        <Text className="font-body text-body-md text-white text-center mt-1">
           Tome una foto y sepa qué tiene su maíz
         </Text>
       </Pressable>
@@ -163,7 +163,7 @@ export function HomeScreen({ navigation }: Props) {
         testID="weather-status-badge"
         className="items-center justify-center mb-6 min-h-touch-target self-center px-4"
       >
-        <Text className="font-inter text-body-md text-on-surface-variant">
+        <Text className="font-body text-body-md text-on-surface-variant">
           {weather.source === 'live'
             ? 'Tiempo de hoy'
             : weather.source === 'cached'
@@ -186,7 +186,7 @@ export function HomeScreen({ navigation }: Props) {
           <Text className="font-hanken-semibold text-headline-sm text-white">
             Ayúdenos con sus fotos
           </Text>
-          <Text className="font-inter text-body-md text-white mt-0.5">
+          <Text className="font-body text-body-md text-white mt-0.5">
             Con sus fotos la app aprende a reconocer mejor.
           </Text>
         </View>
@@ -204,13 +204,13 @@ export function HomeScreen({ navigation }: Props) {
           accessibilityLabel="Ver todo"
           className="min-h-touch-target justify-end pl-4"
         >
-          <Text className="font-jetbrains text-label-md text-surface-tint">Ver todo</Text>
+          <Text className="font-body text-label-md text-surface-tint">Ver todo</Text>
         </Pressable>
       </View>
 
       {recentScans.length === 0 ? (
         <View className="bg-surface-container-lowest rounded-xl p-6 items-center border border-surface-variant">
-          <Text className="font-inter text-body-md text-on-surface-variant">
+          <Text className="font-body text-body-md text-on-surface-variant">
             Todavía no ha revisado ninguna hoja.
           </Text>
         </View>
@@ -296,7 +296,7 @@ function WeatherCard({
       className="flex-1 bg-surface-container-lowest rounded-xl border border-surface-variant p-3 items-center shadow-sm"
     >
       <Icon name={card.icon} size={28} color="#1f5c40" />
-      <Text className="font-inter text-label-md text-on-surface-variant mt-1 text-center">
+      <Text className="font-body text-label-md text-on-surface-variant mt-1 text-center">
         {card.title}
       </Text>
       <Text className="font-hanken-semibold text-headline-sm text-on-surface">{value}</Text>
@@ -329,7 +329,7 @@ function ScanCard({ scan, onPress }: { scan: ScanSummary; onPress?: () => void }
       <View className="p-3 gap-1">
         <Text className="font-hanken-semibold text-body-lg text-on-surface">{info.label}</Text>
         <StatusBadge status={info.status} />
-        <Text className="font-inter text-body-md text-on-surface-variant">
+        <Text className="font-body text-body-md text-on-surface-variant">
           {getTimeAgo(scan.createdAt)}
         </Text>
       </View>

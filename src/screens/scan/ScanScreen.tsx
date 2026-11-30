@@ -196,18 +196,18 @@ export function ScanScreen({ navigation }: Props) {
   if (!permission.granted) {
     return (
       <View className="flex-1 bg-background items-center justify-center px-container-padding">
-        <Icon name="camera-off" size={48} color="#717973" />
+        <Icon name="camera-off" size={48} color="#414844" />
         <Text className="font-hanken-semibold text-headline-md text-on-surface mt-stack-sm text-center">
           Acceso a la cámara requerido
         </Text>
-        <Text className="font-inter text-body-md text-on-surface-variant mt-2 text-center">
+        <Text className="font-body text-body-md text-on-surface-variant mt-2 text-center">
           DoctorMaíz necesita la cámara para escanear hojas de maíz.
         </Text>
         <Pressable
           onPress={requestPermission}
           className="bg-primary-container rounded-full px-8 py-3 mt-stack-md"
         >
-          <Text className="font-inter font-medium text-on-primary-container">
+          <Text className="font-body font-medium text-white">
             Permitir acceso a la cámara
           </Text>
         </Pressable>
@@ -251,7 +251,7 @@ export function ScanScreen({ navigation }: Props) {
         {isSaving || scanError ? (
           <View className="absolute bottom-36 left-0 right-0 items-center px-container-padding">
             <View className="bg-black/80 px-5 py-3 rounded-2xl">
-              <Text className="font-inter text-body-lg text-white text-center">
+              <Text className="font-body text-body-lg text-white text-center">
                 {isSaving ? 'Analizando hoja…' : 'No se pudo. Tome la foto otra vez con más luz.'}
               </Text>
             </View>
@@ -269,7 +269,7 @@ export function ScanScreen({ navigation }: Props) {
             <View className="w-12 h-12 rounded-xl border border-white/60 items-center justify-center">
               <Icon name="image-multiple" size={24} color="#ffffff" />
             </View>
-            <Text className="font-inter text-label-md text-white">Mis fotos</Text>
+            <Text className="font-body text-label-md text-white">Mis fotos</Text>
           </Pressable>
 
           <Pressable
@@ -297,7 +297,7 @@ export function ScanScreen({ navigation }: Props) {
               ¿Cómo tomar la foto?
             </Text>
             <FramingExamples />
-            <Text className="font-inter text-body-lg text-on-surface text-center">
+            <Text className="font-body text-body-lg text-on-surface text-center">
               Acérquese hasta que la hoja llene la pantalla y busque buena luz.
             </Text>
             <Pressable
@@ -332,7 +332,7 @@ function CameraButton({
       className="w-16 min-h-touch-target py-1 rounded-2xl bg-black/60 items-center justify-center"
     >
       <Icon name={icon} size={24} color="#ffffff" />
-      <Text className="font-inter text-label-md text-white">{title}</Text>
+      <Text className="font-body text-label-md text-white">{title}</Text>
     </Pressable>
   );
 }

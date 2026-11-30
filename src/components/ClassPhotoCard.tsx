@@ -20,7 +20,7 @@ export function ClassPhotoCard({ label }: { label: DiagnosisClass }) {
       />
       <View className="p-2">
         <Text className="font-hanken-semibold text-body-md text-on-surface">{info.label}</Text>
-        <Text className="font-inter text-label-md text-on-surface-variant">{info.looks}</Text>
+        <Text className="font-body text-label-md text-on-surface-variant">{info.looks}</Text>
       </View>
     </View>
   );

@@ -31,7 +31,7 @@ export function ForgotPasswordScreen({ navigation }: Props) {
         <Text className="font-hanken-bold text-headline-lg-mobile text-on-surface text-center mb-3 mt-4">
           ¿Olvidaste tu contraseña?
         </Text>
-        <Text className="font-inter text-body-md text-on-surface-variant text-center mb-8 px-4">
+        <Text className="font-body text-body-md text-on-surface-variant text-center mb-8 px-4">
           No te preocupes. Ingresa tu correo electronico y te enviaremos las instrucciones para
           restablecerla.
         </Text>
@@ -41,7 +41,7 @@ export function ForgotPasswordScreen({ navigation }: Props) {
             <View className="items-center mb-4">
               <Icon name="email-check-outline" size={48} color="#1b4332" />
             </View>
-            <Text className="font-inter text-body-md text-on-surface text-center">
+            <Text className="font-body text-body-md text-on-surface text-center">
               Si existe una cuenta con ese correo, recibiras las instrucciones en breve.
             </Text>
           </View>
@@ -79,7 +79,7 @@ export function ForgotPasswordScreen({ navigation }: Props) {
         onPress={() => navigation.navigate('Login')}
       >
         <Icon name="arrow-left" size={18} color="#191c1d" />
-        <Text className="font-jetbrains-medium text-label-md text-on-surface ml-1.5 tracking-widest">
+        <Text className="font-body-bold text-label-md text-on-surface ml-1.5 tracking-widest">
           VOLVER AL INICIO DE SESION
         </Text>
       </Pressable>

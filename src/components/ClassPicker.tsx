@@ -35,7 +35,7 @@ export function ClassPicker({ selected, onSelect }: ClassPickerProps) {
                 <Icon name="check" size={18} color="#ffffff" />
               </View>
             ) : null}
-            <Text className="font-inter text-label-md text-on-surface text-center p-1">
+            <Text className="font-body text-label-md text-on-surface text-center p-1">
               {DIAGNOSIS_MAP[label].label}
             </Text>
           </Pressable>

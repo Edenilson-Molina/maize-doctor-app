@@ -57,7 +57,7 @@ export function DiagnosisSummary({
           style={{ backgroundColor: '#ffe4c4' }}
         >
           <Icon name="help-circle" size={32} color="#6b4514" />
-          <Text className="flex-1 font-inter text-body-lg" style={{ color: '#4a2f0c' }}>
+          <Text className="flex-1 font-body text-body-lg" style={{ color: '#4a2f0c' }}>
             La app no está segura. Tome otra foto con más luz y más cerca.
           </Text>
         </View>
@@ -70,7 +70,7 @@ export function DiagnosisSummary({
       <View className="bg-surface-container-lowest rounded-xl p-stack-md border border-surface-variant mt-stack-sm gap-2">
         <StatusBadge status={info.status} />
         <Text className="font-hanken-bold text-display-lg text-on-surface">{info.label}</Text>
-        <Text className="font-inter text-body-lg text-on-surface-variant">{info.looks}</Text>
+        <Text className="font-body text-body-lg text-on-surface-variant">{info.looks}</Text>
         {certainty ? (
           <View className="flex-row items-center gap-2">
             <Icon name={CERTAINTY_ICONS[certainty.key]} size={24} color="#1f5c40" />
@@ -109,7 +109,7 @@ function ComparedPhoto({
   return (
     <View className="flex-1 items-center">
       <Image source={source} style={{ width: '100%', aspectRatio: 1, borderRadius: 12 }} />
-      <Text className="font-inter text-body-md text-on-surface mt-1">{caption}</Text>
+      <Text className="font-body text-body-md text-on-surface mt-1">{caption}</Text>
     </View>
   );
 }

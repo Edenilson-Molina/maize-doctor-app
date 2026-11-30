@@ -87,7 +87,7 @@ function ReportState({ correction }: { correction: Correction }) {
       <Icon name="flag" size={24} color="#1f5c40" />
       <View className="flex-1">
         <Text className="font-hanken-semibold text-body-lg text-on-surface">Su aviso</Text>
-        <Text className="font-inter text-body-md text-on-surface-variant">{date}</Text>
+        <Text className="font-body text-body-md text-on-surface-variant">{date}</Text>
       </View>
       <Text className="font-hanken-semibold text-body-md text-on-surface">
         {correction.status === 'pending' ? 'Guardado' : 'Revisado'}
@@ -146,7 +146,7 @@ function ReportForm({ scanId }: { scanId: string }) {
           </Text>
           <ClassPicker selected={observedLabel} onSelect={setObservedLabel} />
           <TextInput
-            className="bg-surface-container-lowest border border-outline rounded-lg p-3 font-inter text-body-md text-on-surface"
+            className="bg-surface-container-lowest border border-outline rounded-lg p-3 font-body text-body-md text-on-surface"
             placeholder="Si quiere, cuéntenos más"
             placeholderTextColor="#414844"
             value={note}
@@ -174,7 +174,7 @@ function ReportForm({ scanId }: { scanId: string }) {
               </>
             )}
           </Pressable>
-          <Text className="font-inter text-body-md text-on-surface-variant text-center">
+          <Text className="font-body text-body-md text-on-surface-variant text-center">
             Su aviso queda guardado y nos ayuda a mejorar la app.
           </Text>
         </View>

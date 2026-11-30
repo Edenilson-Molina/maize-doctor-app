@@ -10,7 +10,7 @@ Se regenera con `npm run licenses`.
 
 ## Tipografías
 
-Hanken Grotesk, Inter y JetBrains Mono se distribuyen bajo la
+Hanken Grotesk y Atkinson Hyperlegible se distribuyen bajo la
 [SIL Open Font License 1.1](https://openfontlicense.org/).
 
 ## Datos con los que se entrenó el modelo
