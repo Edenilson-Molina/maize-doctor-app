@@ -9,10 +9,11 @@ import {
   SEVERITY_GUIDE,
   type SeverityLevel,
 } from '@/content/severity';
-import type { DiagnosisClass } from '@/content/diagnosis';
+import { DIAGNOSIS_MAP, type DiagnosisClass } from '@/content/diagnosis';
 
 interface SeverityGuideProps {
   label: DiagnosisClass;
+  isUnsure?: boolean;
 }
 
 /**
@@ -23,7 +24,7 @@ interface SeverityGuideProps {
  * @param {SeverityGuideProps} props Diagnosed class.
  * @returns {JSX.Element} The guide card.
  */
-export function SeverityGuide({ label }: SeverityGuideProps) {
+export function SeverityGuide({ label, isUnsure = false }: SeverityGuideProps) {
   const { levels } = SEVERITY_GUIDE[label];
   const [openKey, setOpenKey] = useState<string | null>(label === 'healthy' ? 'optimal' : null);
 
@@ -34,7 +35,9 @@ export function SeverityGuide({ label }: SeverityGuideProps) {
     >
       <View className="flex-row items-center gap-2">
         <Icon name="hand-back-right-outline" size={24} color="#1f5c40" />
-        <Text className="font-hanken-semibold text-headline-sm text-on-surface">¿Qué hacer?</Text>
+        <Text className="flex-1 font-hanken-semibold text-headline-sm text-on-surface">
+          {isUnsure ? `Si es ${DIAGNOSIS_MAP[label].label}, ¿qué hacer?` : '¿Qué hacer?'}
+        </Text>
       </View>
       <Text className="font-body text-body-md text-on-surface-variant mt-2 mb-stack-sm">
         {SEVERITY_DISCLAIMER}

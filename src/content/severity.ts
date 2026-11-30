@@ -17,7 +17,7 @@ export interface SeverityGuide {
 }
 
 export const SEVERITY_DISCLAIMER =
-  'La app no mide cuánto daño hay. Toque el dibujo que más se parezca a su hoja.';
+  'La app no mide cuánto daño hay. Toque la descripción que más se parezca a su hoja.';
 
 export const SEVERITY_EXPERT_NOTE =
   'Antes de comprar o aplicar un producto, confirme con un técnico agrícola.';

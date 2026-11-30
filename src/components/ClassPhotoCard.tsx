@@ -15,7 +15,7 @@ export function ClassPhotoCard({ label }: { label: DiagnosisClass }) {
     <View className="flex-1 rounded-xl overflow-hidden bg-surface-container-low">
       <Image
         source={CLASS_PHOTOS[label]}
-        style={{ width: '100%', aspectRatio: 1 }}
+        style={{ width: '100%', height: undefined, aspectRatio: 1 }}
         accessibilityLabel={`Foto de ejemplo: ${info.label}`}
       />
       <View className="p-2">

@@ -190,7 +190,7 @@ export function ProfileScreen() {
             </View>
             <Pressable
               className="mt-3 rounded-xl items-center justify-center"
-              style={{ minHeight: 48, backgroundColor: isSyncing ? '#c1ecd4' : '#012d1d' }}
+              style={{ minHeight: 48, backgroundColor: '#012d1d', opacity: isSyncing ? 0.7 : 1 }}
               onPress={handleSyncNow}
               disabled={isSyncing}
               accessibilityRole="button"
@@ -269,7 +269,7 @@ export function ProfileScreen() {
 
       {/* Version Info */}
       <View className="items-center pb-6">
-        <Text className="font-body text-label-md text-outline">{versionLabel}</Text>
+        <Text className="font-body text-label-md text-on-surface-variant">{versionLabel}</Text>
       </View>
       <AppDialog
         visible={dialog !== null}

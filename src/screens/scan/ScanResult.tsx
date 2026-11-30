@@ -5,6 +5,7 @@ import { FramingExamples } from '@/components/FramingExamples';
 import { Icon } from '@/components/Icon';
 import { ScanFacts } from '@/components/ScanFacts';
 import { SeverityGuide } from '@/components/SeverityGuide';
+import { certaintyOf } from '@/content/certainty';
 import type { ScanStackParamList } from '@/navigation/types';
 
 type Props = NativeStackScreenProps<ScanStackParamList, 'ScanResult'>;
@@ -70,7 +71,7 @@ export function ScanResult({ route, navigation }: Props) {
         confidence={confidence}
         distribution={distribution}
       />
-      <SeverityGuide label={label} />
+      <SeverityGuide label={label} isUnsure={certaintyOf(confidence).key === 'low'} />
       <ScanFacts
         label={label}
         createdAt={new Date(createdAt)}

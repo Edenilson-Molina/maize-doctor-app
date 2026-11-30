@@ -8,6 +8,7 @@ import { DiagnosisSummary } from '@/components/DiagnosisSummary';
 import { Icon } from '@/components/Icon';
 import { ScanFacts } from '@/components/ScanFacts';
 import { SeverityGuide } from '@/components/SeverityGuide';
+import { certaintyOf } from '@/content/certainty';
 import { getScanById } from '@/data/queries/scanQueries';
 import { getMockScans } from '@/data/mockData';
 import { createCorrection, observeCorrectionsForScan } from '@/data/queries/correctionQueries';
@@ -59,7 +60,7 @@ export function ScanDetail({ route }: Props) {
         confidence={scan.confidence}
         distribution={scan.distribution}
       />
-      <SeverityGuide label={label} />
+      <SeverityGuide label={label} isUnsure={scan.confidence !== null && certaintyOf(scan.confidence).key === 'low'} />
       {latestCorrection ? (
         <ReportState correction={latestCorrection} />
       ) : (
@@ -160,6 +161,7 @@ function ReportForm({ scanId }: { scanId: string }) {
             disabled={!observedLabel || isSubmitting}
             accessibilityRole="button"
             accessibilityLabel="Enviar aviso"
+            accessibilityState={{ disabled: !observedLabel || isSubmitting }}
             className="bg-primary rounded-full min-h-touch-target py-3 items-center justify-center flex-row gap-2"
             style={{ opacity: !observedLabel || isSubmitting ? 0.5 : 1 }}
           >

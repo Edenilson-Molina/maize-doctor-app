@@ -29,7 +29,7 @@ export function ClassPicker({ selected, onSelect }: ClassPickerProps) {
             className="rounded-xl overflow-hidden mb-2 bg-surface-container-lowest"
             style={{ width: '32%', borderWidth: 3, borderColor: isSelected ? '#012d1d' : '#e1e3e4' }}
           >
-            <Image source={CLASS_PHOTOS[label]} style={{ width: '100%', aspectRatio: 1 }} />
+            <Image source={CLASS_PHOTOS[label]} style={{ width: '100%', height: undefined, aspectRatio: 1 }} />
             {isSelected ? (
               <View className="absolute top-1 right-1 rounded-full bg-primary p-0.5">
                 <Icon name="check" size={18} color="#ffffff" />

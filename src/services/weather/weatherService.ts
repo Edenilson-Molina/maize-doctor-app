@@ -38,6 +38,19 @@ export function classifySoilMoisture(volumetricMoisture?: number | null): SoilMo
   return 'Adecuada';
 }
 
+const MAX_ADVICE_AGE_MS = 6 * 60 * 60 * 1000;
+
+/**
+ * Tells whether a reading is recent enough to base advice on it.
+ *
+ * @param {WeatherData} data Reading to check.
+ * @returns {boolean} True for a live reading or one cached in the last 6 hours.
+ */
+export function isFreshWeather(data: WeatherData): boolean {
+  if (data.source === 'live') return true;
+  return data.source === 'cached' && Date.now() - data.timestamp < MAX_ADVICE_AGE_MS;
+}
+
 export function getLatestWeather(): WeatherData {
   return inMemoryWeather;
 }
@@ -133,11 +146,11 @@ export function getAgroclimaticGuidance(
       const val = data.temperature;
       const isRustRisk = val >= 20 && val <= 28;
       return {
-        title: 'Calor',
+        title: 'Temperatura',
         metricLabel: 'Temperatura',
         currentValueDisplay: `${val} °C`,
         riskStatus: isRustRisk ? 'alert' : 'favorable',
-        statusBadge: isRustRisk ? 'Puede salir roya' : 'Calor sin peligro',
+        statusBadge: isRustRisk ? 'Puede salir roya' : 'Sin peligro de roya',
         agronomicDescription:
           'Con 20 a 28 grados y hojas mojadas, la roya y el tizón crecen más rápido.',
         fieldRecommendation: isRustRisk

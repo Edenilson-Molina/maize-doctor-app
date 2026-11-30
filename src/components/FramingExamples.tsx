@@ -21,6 +21,7 @@ export function FramingExamples() {
             source={FRAMING_PHOTOS[example.key]}
             style={{
               width: '100%',
+              height: undefined,
               aspectRatio: 1,
               borderRadius: 12,
               borderWidth: 4,

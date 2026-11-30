@@ -162,6 +162,7 @@ export function Contribute({ navigation }: Props) {
         disabled={!canSubmit}
         accessibilityRole="button"
         accessibilityLabel="Enviar foto"
+        accessibilityState={{ disabled: !canSubmit }}
         className="bg-primary rounded-full min-h-touch-target py-3 items-center justify-center flex-row gap-2 mt-stack-md"
         style={{ opacity: canSubmit ? 1 : 0.6 }}
       >

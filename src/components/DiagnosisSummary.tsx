@@ -108,7 +108,7 @@ function ComparedPhoto({
 }) {
   return (
     <View className="flex-1 items-center">
-      <Image source={source} style={{ width: '100%', aspectRatio: 1, borderRadius: 12 }} />
+      <Image source={source} style={{ width: '100%', height: undefined, aspectRatio: 1, borderRadius: 12 }} />
       <Text className="font-body text-body-md text-on-surface mt-1">{caption}</Text>
     </View>
   );

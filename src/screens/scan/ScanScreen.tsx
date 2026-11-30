@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 import { CameraView, useCameraPermissions, type FlashMode } from 'expo-camera';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import * as ImagePicker from 'expo-image-picker';
@@ -291,24 +291,28 @@ export function ScanScreen({ navigation }: Props) {
       </CameraView>
 
       {isHelpVisible ? (
-        <View className="absolute inset-0 bg-black/85 justify-center px-container-padding">
-          <View className="bg-surface-container-lowest rounded-2xl p-stack-md gap-stack-md">
-            <Text className="font-hanken-bold text-headline-md text-on-surface text-center">
-              ¿Cómo tomar la foto?
-            </Text>
-            <FramingExamples />
-            <Text className="font-body text-body-lg text-on-surface text-center">
-              Acérquese hasta que la hoja llene la pantalla y busque buena luz.
-            </Text>
-            <Pressable
-              onPress={closeHelp}
-              accessibilityRole="button"
-              accessibilityLabel="Entendido"
-              className="bg-primary rounded-full min-h-touch-target py-3 items-center justify-center"
-            >
-              <Text className="font-hanken-semibold text-body-lg text-on-primary">Entendido</Text>
-            </Pressable>
-          </View>
+        <View className="absolute inset-0 bg-black/85">
+          <ScrollView
+            contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 20 }}
+          >
+            <View className="bg-surface-container-lowest rounded-2xl p-stack-md gap-stack-md">
+              <Text className="font-hanken-bold text-headline-md text-on-surface text-center">
+                ¿Cómo tomar la foto?
+              </Text>
+              <FramingExamples />
+              <Text className="font-body text-body-lg text-on-surface text-center">
+                Acérquese hasta que la hoja llene la pantalla y busque buena luz.
+              </Text>
+              <Pressable
+                onPress={closeHelp}
+                accessibilityRole="button"
+                accessibilityLabel="Entendido"
+                className="bg-primary rounded-full min-h-touch-target py-3 items-center justify-center"
+              >
+                <Text className="font-hanken-semibold text-body-lg text-on-primary">Entendido</Text>
+              </Pressable>
+            </View>
+          </ScrollView>
         </View>
       ) : null}
     </View>

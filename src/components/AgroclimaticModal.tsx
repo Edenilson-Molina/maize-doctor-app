@@ -5,7 +5,7 @@ import {
   type AgroclimaticMetric,
   type WeatherData,
 } from '@/services/weather/weatherTypes';
-import { getAgroclimaticGuidance } from '@/services/weather/weatherService';
+import { getAgroclimaticGuidance, isFreshWeather } from '@/services/weather/weatherService';
 
 interface AgroclimaticModalProps {
   visible: boolean;
@@ -36,7 +36,7 @@ export function AgroclimaticModal({
   }, [visible, selectedMetric]);
 
   const guidance = getAgroclimaticGuidance(activeMetric, weather);
-  const hasData = weather.source !== 'offline_default';
+  const hasData = isFreshWeather(weather);
 
   const badgeTheme =
     guidance.riskStatus === 'alert'
@@ -77,7 +77,7 @@ export function AgroclimaticModal({
 
             <Pressable
               onPress={onClose}
-              accessibilityLabel="Cerrar ventana de criterio climático"
+              accessibilityLabel="Cerrar ventana del tiempo"
               testID="close-agroclimatic-modal"
               className="p-2 rounded-full active:bg-surface-variant/40"
             >
@@ -94,7 +94,7 @@ export function AgroclimaticModal({
                   key={tab.id}
                   onPress={() => setActiveMetric(tab.id)}
                   testID={`tab-${tab.id}`}
-                  accessibilityLabel={`Ver criterio de ${tab.label}`}
+                  accessibilityLabel={`Ver ${tab.label}`}
                   className={`flex-1 py-2 px-1 items-center rounded-xl ${
                     isSelected ? 'bg-primary' : 'bg-transparent'
                   }`}
@@ -106,7 +106,7 @@ export function AgroclimaticModal({
                   />
                   <Text
                     className={`font-body text-label-md mt-1 ${
-                      isSelected ? 'text-white font-bold' : 'text-on-surface-variant'
+                      isSelected ? 'font-body-bold text-white' : 'text-on-surface-variant'
                     }`}
                     numberOfLines={1}
                   >
@@ -121,7 +121,7 @@ export function AgroclimaticModal({
             <View className="p-4 mb-4 rounded-2xl bg-surface-container-low">
               <Text className="font-hanken-semibold text-headline-md text-on-surface">Sin dato</Text>
               <Text className="font-body text-body-md text-on-surface mt-1">
-                Conéctese a internet y active la ubicación para ver el tiempo.
+                Conéctese a internet y active la ubicación para ver el tiempo de hoy.
               </Text>
             </View>
           ) : null}
@@ -145,7 +145,7 @@ export function AgroclimaticModal({
                     style={{ backgroundColor: badgeTheme.bg, borderColor: badgeTheme.border }}
                   >
                     <Text
-                      className="font-body text-label-md font-semibold"
+                      className="font-body text-label-md font-body-bold"
                       style={{ color: badgeTheme.text }}
                     >
                       {guidance.statusBadge}

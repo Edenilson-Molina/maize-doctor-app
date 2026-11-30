@@ -38,7 +38,7 @@ describe('HomeScreen', () => {
     const { findByText } = await renderHomeScreen();
 
     expect(await findByText('Hola, Carlos')).toBeTruthy();
-    expect(await findByText('Calor')).toBeTruthy();
+    expect(await findByText('Temperatura')).toBeTruthy();
     expect(await findByText('Humedad')).toBeTruthy();
     expect(await findByText('Dónde tomó sus fotos')).toBeTruthy();
   });

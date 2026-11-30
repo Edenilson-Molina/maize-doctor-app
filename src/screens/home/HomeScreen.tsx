@@ -16,7 +16,7 @@ import { useWeather } from '@/services/weather/useWeather';
 import { AgroclimaticModal } from '@/components/AgroclimaticModal';
 import { ClassGallery } from '@/components/ClassGallery';
 import { StatusBadge } from '@/components/StatusBadge';
-import { getAgroclimaticGuidance } from '@/services/weather/weatherService';
+import { getAgroclimaticGuidance, isFreshWeather } from '@/services/weather/weatherService';
 import type { AgroclimaticMetric, WeatherData } from '@/services/weather/weatherTypes';
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'HomeMain'>;
@@ -159,7 +159,6 @@ export function HomeScreen({ navigation }: Props) {
       <Pressable
         onPress={() => setSelectedMetric('temperature')}
         accessibilityRole="button"
-        accessibilityLabel="Ver cómo está el tiempo para su maíz"
         testID="weather-status-badge"
         className="items-center justify-center mb-6 min-h-touch-target self-center px-4"
       >
@@ -252,7 +251,7 @@ const WEATHER_CARDS: Record<
   AgroclimaticMetric,
   { title: string; testID: string; icon: 'thermometer' | 'water-outline' | 'grass' | 'weather-windy' }
 > = {
-  temperature: { title: 'Calor', testID: 'weather-card-temperatura', icon: 'thermometer' },
+  temperature: { title: 'Temperatura', testID: 'weather-card-temperatura', icon: 'thermometer' },
   humidity: { title: 'Humedad', testID: 'weather-card-humedad', icon: 'water-outline' },
   soil: { title: 'Agua en la tierra', testID: 'weather-card-tierra', icon: 'grass' },
   wind: { title: 'Viento', testID: 'weather-card-viento', icon: 'weather-windy' },
@@ -285,7 +284,7 @@ function WeatherCard({
   const hasData =
     weather.source !== 'offline_default' && guidance.currentValueDisplay !== 'Sin dato';
   const value = hasData ? guidance.currentValueDisplay : 'Sin dato';
-  const risk = hasData ? RISK_STYLES[guidance.riskStatus] : null;
+  const risk = hasData && isFreshWeather(weather) ? RISK_STYLES[guidance.riskStatus] : null;
 
   return (
     <Pressable

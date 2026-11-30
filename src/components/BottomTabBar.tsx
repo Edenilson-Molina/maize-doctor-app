@@ -59,7 +59,7 @@ export function BottomTabBar({ state, navigation }: BottomTabBarProps) {
               className={`text-label-md mt-1 ${
                 isFocused
                   ? 'font-hanken-semibold text-primary-container'
-                  : 'font-body text-outline'
+                  : 'font-body text-on-surface-variant'
               }`}
             >
               {label}
