@@ -1,7 +1,12 @@
 import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Icon } from './Icon';
-import { SEVERITY_DISCLAIMER, SEVERITY_GUIDE, type SeverityLevel } from '@/content/severity';
+import {
+  SEVERITY_DISCLAIMER,
+  SEVERITY_EXPERT_NOTE,
+  SEVERITY_GUIDE,
+  type SeverityLevel,
+} from '@/content/severity';
 import type { DiagnosisClass } from '@/content/diagnosis';
 
 interface SeverityGuideProps {
@@ -36,6 +41,10 @@ export function SeverityGuide({ label }: SeverityGuideProps) {
           onToggle={() => setOpenKey(openKey === level.key ? null : level.key)}
         />
       ))}
+
+      {label !== 'healthy' ? (
+        <Text className="font-inter text-body-md text-on-surface mt-2">{SEVERITY_EXPERT_NOTE}</Text>
+      ) : null}
     </View>
   );
 }

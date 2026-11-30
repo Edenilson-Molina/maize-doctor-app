@@ -39,8 +39,6 @@ describe('DIAGNOSIS_MAP', () => {
     expect(typeof info.description).toBe('string');
     expect(['none', 'low', 'medium', 'high', 'critical']).toContain(info.severity);
     expect(info.statusColor).toMatch(/^#[0-9a-fA-F]{6}$/);
-    expect(Array.isArray(info.recommendations)).toBe(true);
-    expect(info.recommendations.length).toBeGreaterThan(0);
   });
 
   it('healthy class has severity "none"', () => {
@@ -55,21 +53,6 @@ describe('DIAGNOSIS_MAP', () => {
     const diseases = DIAGNOSIS_CLASSES.filter((c) => c !== 'healthy');
     for (const cls of diseases) {
       expect(DIAGNOSIS_MAP[cls].severity).not.toBe('none');
-    }
-  });
-
-  it('classes with few training images recommend specialist confirmation', () => {
-    const lowDataClasses: DiagnosisClass[] = [
-      'common_rust',
-      'nitrogen_deficiency',
-      'phosphorus_deficiency',
-      'potassium_deficiency',
-    ];
-    for (const cls of lowDataClasses) {
-      const hasSpecialist = DIAGNOSIS_MAP[cls].recommendations.some((r) =>
-        r.toLowerCase().includes('especialista')
-      );
-      expect(hasSpecialist).toBe(true);
     }
   });
 });

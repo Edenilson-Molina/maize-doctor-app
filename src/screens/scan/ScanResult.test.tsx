@@ -32,16 +32,15 @@ async function renderResult(params: ScanResultParams) {
 
 describe('ScanResult', () => {
   it.each(DIAGNOSIS_CLASSES)(
-    'renders the diagnosis and recommendations for "%s"',
+    'renders the diagnosis and the action guide for "%s"',
     async (label) => {
       const info = DIAGNOSIS_MAP[label];
-      const { findByText } = await renderResult(buildParams(label));
+      const { findByText, queryByText } = await renderResult(buildParams(label));
 
       expect(await findByText(info.label)).toBeTruthy();
       expect(await findByText(info.description)).toBeTruthy();
-      for (const recommendation of info.recommendations) {
-        expect(await findByText(recommendation)).toBeTruthy();
-      }
+      expect(await findByText('¿Qué tan avanzado está?')).toBeTruthy();
+      expect(queryByText('Recomendaciones')).toBeNull();
     },
   );
 

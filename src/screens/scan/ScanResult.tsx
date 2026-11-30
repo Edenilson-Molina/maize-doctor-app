@@ -170,26 +170,6 @@ export function ScanResult({ route, navigation }: Props) {
         <EnvironmentTile icon="water-percent" label="Humedad" value={humidity} unit="%" />
       </View>
 
-      <View
-        className="bg-surface-container-lowest rounded-xl p-stack-md border border-surface-variant shadow-sm mt-stack-md"
-        style={{ borderLeftWidth: 4, borderLeftColor: '#7d562d' }}
-      >
-        <View className="flex-row items-center gap-2 mb-3">
-          <Icon name="clipboard-check-outline" size={22} color="#7d562d" />
-          <Text className="font-hanken-semibold text-headline-sm text-on-surface">
-            Recomendaciones
-          </Text>
-        </View>
-        {info.recommendations.map((recommendation) => (
-          <View key={recommendation} className="flex-row gap-3 mb-3 items-start">
-            <Icon name="check-circle-outline" size={20} color="#012d1d" />
-            <Text className="flex-1 font-inter text-body-md text-on-surface-variant">
-              {recommendation}
-            </Text>
-          </View>
-        ))}
-      </View>
-
       <SeverityGuide label={label} />
 
       <Pressable

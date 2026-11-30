@@ -1,6 +1,7 @@
 import { fireEvent, render } from '@testing-library/react-native';
 import { SeverityGuide } from './SeverityGuide';
-import { SEVERITY_DISCLAIMER, SEVERITY_GUIDE } from '@/content/severity';
+import { SEVERITY_DISCLAIMER, SEVERITY_EXPERT_NOTE, SEVERITY_GUIDE } from '@/content/severity';
+import { DIAGNOSIS_CLASSES } from '@/content/diagnosis';
 
 describe('SeverityGuide', () => {
   it('renders every level title collapsed by default', async () => {
@@ -52,6 +53,21 @@ describe('SeverityGuide', () => {
 
     expect(queryByText(first.signs[0])).toBeNull();
     expect(await findByText(second.signs[0])).toBeTruthy();
+  });
+
+  it.each(DIAGNOSIS_CLASSES.filter((c) => c !== 'healthy'))(
+    'asks to confirm with a technician before applying products for "%s"',
+    async (label) => {
+      const { findByText } = await render(<SeverityGuide label={label} />);
+
+      expect(await findByText(SEVERITY_EXPERT_NOTE)).toBeTruthy();
+    },
+  );
+
+  it('skips the product note for a healthy leaf', async () => {
+    const { queryByText } = await render(<SeverityGuide label="healthy" />);
+
+    expect(queryByText(SEVERITY_EXPERT_NOTE)).toBeNull();
   });
 
   it('renders the two monitoring states for a healthy leaf', async () => {

@@ -286,6 +286,6 @@ function getRecommendation(label: DiagnosisClass): { icon: string; text: string 
   }
   return {
     icon: 'alert-outline',
-    text: info.recommendations[0] ?? 'Aplicar tratamiento preventivo',
+    text: 'Vigile su cultivo',
   };
 }

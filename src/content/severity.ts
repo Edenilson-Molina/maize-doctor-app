@@ -19,6 +19,9 @@ export interface SeverityGuide {
 export const SEVERITY_DISCLAIMER =
   'La app no mide qué tan avanzado está el daño. Compare su hoja con estas descripciones y elija la que más se le parezca.';
 
+export const SEVERITY_EXPERT_NOTE =
+  'Antes de comprar o aplicar un producto, confirme con un técnico agrícola.';
+
 const MILD_COLOR = '#2d6a4f';
 const MODERATE_COLOR = '#d4a373';
 const CRITICAL_COLOR = '#ba1a1a';
