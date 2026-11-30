@@ -9,22 +9,22 @@ export interface ValidationErrors {
 }
 
 export function validateEmail(email: string): string | undefined {
-  if (!email.trim()) return 'El correo es requerido.';
-  if (!EMAIL_REGEX.test(email.trim())) return 'Formato de correo invalido.';
+  if (!email.trim()) return 'Escriba su correo.';
+  if (!EMAIL_REGEX.test(email.trim())) return 'El correo está incompleto.';
   return undefined;
 }
 
 export function validatePassword(password: string): string | undefined {
-  if (!password) return 'La contraseña es requerida.';
+  if (!password) return 'Escriba su contraseña.';
   if (password.length < MIN_PASSWORD_LENGTH) {
-    return `La contraseña debe tener al menos ${MIN_PASSWORD_LENGTH} caracteres.`;
+    return `La contraseña necesita ${MIN_PASSWORD_LENGTH} letras o números, o más.`;
   }
   return undefined;
 }
 
 export function validateName(name: string): string | undefined {
-  if (!name.trim()) return 'El nombre es requerido.';
-  if (name.trim().length < 2) return 'El nombre debe tener al menos 2 caracteres.';
+  if (!name.trim()) return 'Escriba su nombre.';
+  if (name.trim().length < 2) return 'El nombre necesita 2 letras o más.';
   return undefined;
 }
 
@@ -48,9 +48,9 @@ export function validateRegisterForm(
   };
 
   if (!confirmPassword) {
-    errors.confirmPassword = 'Confirme su contraseña.';
+    errors.confirmPassword = 'Repita su contraseña.';
   } else if (password !== confirmPassword) {
-    errors.confirmPassword = 'Las contraseñas no coinciden.';
+    errors.confirmPassword = 'Las contraseñas no son iguales.';
   }
 
   return errors;

@@ -49,15 +49,18 @@ export function LoginScreen({ navigation }: Props) {
       >
         <View className="items-center mb-6">
           <Logo size={96} />
+          <Text className="font-inter text-body-lg text-on-surface text-center mt-3">
+            No necesita cuenta para revisar sus hojas.
+          </Text>
         </View>
 
         <View className="bg-surface-container-lowest rounded-xl p-6 mb-6">
           <Text className="font-hanken-bold text-headline-md text-on-surface mb-6">
-            Iniciar Sesion
+            Iniciar sesión
           </Text>
 
           <FormInput
-            label="Correo Electronico"
+            label="Correo electrónico"
             placeholder="ejemplo@correo.com"
             value={email}
             onChangeText={(t) => {

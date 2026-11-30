@@ -5,9 +5,9 @@ export interface RankTier {
 
 export const RANK_TIERS: RankTier[] = [
   { label: 'Nuevo', minActivity: 0 },
-  { label: 'Contribuidor', minActivity: 10 },
-  { label: 'Experto de Campo', minActivity: 50 },
-  { label: 'Master Field', minActivity: 200 },
+  { label: 'Ayudante', minActivity: 10 },
+  { label: 'Conocedor del campo', minActivity: 50 },
+  { label: 'Maestro del campo', minActivity: 200 },
 ];
 
 export interface RankProgress {

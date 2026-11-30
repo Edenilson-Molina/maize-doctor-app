@@ -10,9 +10,9 @@ import {
 } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { DIAGNOSIS_CLASSES, DIAGNOSIS_MAP, type DiagnosisClass } from '@/content/diagnosis';
+import type { DiagnosisClass } from '@/content/diagnosis';
 import { AppDialog, type DialogTone } from '@/components/AppDialog';
-import { ChipPicker } from '@/components/ChipPicker';
+import { ClassPicker } from '@/components/ClassPicker';
 import { Icon } from '@/components/Icon';
 import { savePhotoFile } from '@/data/scanStorage';
 import {
@@ -24,8 +24,6 @@ import { describeSyncOutcome, toneForOutcome } from '@/api/syncMessages';
 import type { HomeStackParamList } from '@/navigation/types';
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'Contribute'>;
-
-const LABEL_OPTIONS = DIAGNOSIS_CLASSES.map((c) => ({ key: c, label: DIAGNOSIS_MAP[c].label }));
 
 export function Contribute({ navigation }: Props) {
   const [imageUri, setImageUri] = useState<string | null>(null);
@@ -83,6 +81,11 @@ export function Contribute({ navigation }: Props) {
   }
 
   const canSubmit = !!imageUri && !!label && !isSubmitting;
+  const submitText = !imageUri
+    ? 'Falta la foto'
+    : !label
+      ? 'Falta elegir qué tiene la hoja'
+      : 'Enviar foto';
 
   return (
     <ScrollView
@@ -90,18 +93,17 @@ export function Contribute({ navigation }: Props) {
       contentContainerClassName="px-container-padding pb-6"
     >
       <View className="mt-stack-sm">
-        <Text className="font-hanken-bold text-headline-md text-primary">
-          Impulsa la Agricultura del Futuro
-        </Text>
-        <Text className="font-inter text-body-md text-on-surface-variant mt-2">
-          Tus imágenes ayudan a mejorar el diagnóstico automático para todos los agricultores.
+        <Text className="font-hanken-bold text-headline-md text-primary">Ayúdenos con sus fotos</Text>
+        <Text className="font-inter text-body-lg text-on-surface mt-2">
+          Con sus fotos la app aprende a reconocer mejor.
         </Text>
       </View>
 
       <Pressable
         onPress={handleTakePhoto}
+        accessibilityRole="button"
         accessibilityLabel="Tomar foto"
-        className="mt-stack-md rounded-xl border-2 border-dashed border-outline-variant bg-surface-container-lowest items-center justify-center overflow-hidden"
+        className="mt-stack-md rounded-xl border-2 border-dashed border-outline bg-surface-container-lowest items-center justify-center overflow-hidden"
         style={{ height: 240 }}
       >
         {imageUri ? (
@@ -112,14 +114,9 @@ export function Contribute({ navigation }: Props) {
           />
         ) : (
           <View className="items-center px-6">
-            <View className="w-16 h-16 rounded-full bg-primary-container items-center justify-center mb-3">
-              <Icon name="camera-plus-outline" size={28} color="#86af99" />
-            </View>
-            <Text className="font-hanken-semibold text-headline-sm text-primary">
-              Sube tu evidencia
-            </Text>
-            <Text className="font-inter text-body-md text-on-surface-variant text-center mt-1">
-              Toca para abrir la cámara o elige desde tu galería
+            <Icon name="camera-plus-outline" size={48} color="#012d1d" />
+            <Text className="font-hanken-semibold text-headline-sm text-primary mt-2">
+              Tomar foto
             </Text>
           </View>
         )}
@@ -127,74 +124,57 @@ export function Contribute({ navigation }: Props) {
 
       <Pressable
         onPress={handlePickFromGallery}
+        accessibilityRole="button"
         accessibilityLabel="Elegir de galería"
-        className="mt-2 items-center py-2"
+        className="mt-2 items-center justify-center min-h-touch-target"
       >
-        <Text className="font-jetbrains text-label-md text-primary">Elegir de galería</Text>
+        <Text className="font-hanken-semibold text-body-lg text-primary underline">
+          Elegir de mis fotos
+        </Text>
       </Pressable>
 
-      <View className="bg-surface-container rounded-xl p-stack-sm border border-outline-variant/30 mt-stack-md gap-stack-sm">
-        <Text className="font-jetbrains text-label-md text-secondary uppercase tracking-widest">
-          Metadata Requerida
-        </Text>
-        <Text className="font-jetbrains text-label-md text-on-surface-variant">
-          Etiqueta de Diagnóstico
-        </Text>
-        <ChipPicker
-          options={LABEL_OPTIONS}
-          selectedKey={label}
-          onSelect={(key) => setLabel(key as DiagnosisClass)}
-        />
-        <Text className="font-jetbrains text-label-md text-on-surface-variant mt-2">
-          Observaciones (Opcional)
-        </Text>
-        <TextInput
-          className="bg-surface-container-lowest border border-outline-variant rounded-lg p-3 font-inter text-body-md text-on-surface"
-          placeholder="Ej. Clima húmedo, variedad H502..."
-          placeholderTextColor="#717973"
-          value={note}
-          onChangeText={setNote}
-          multiline
-          numberOfLines={3}
-          textAlignVertical="top"
-        />
-      </View>
+      <Text className="font-hanken-semibold text-headline-sm text-on-surface mt-stack-md mb-2">
+        ¿Qué tiene la hoja?
+      </Text>
+      <ClassPicker selected={label} onSelect={setLabel} />
+      <TextInput
+        className="bg-surface-container-lowest border border-outline rounded-lg p-3 mt-2 font-inter text-body-md text-on-surface"
+        placeholder="Si quiere, cuéntenos más"
+        placeholderTextColor="#414844"
+        value={note}
+        onChangeText={setNote}
+        multiline
+        numberOfLines={3}
+        textAlignVertical="top"
+      />
 
-      <View className="bg-tertiary-container rounded-xl p-stack-sm flex-row items-center gap-4 mt-stack-md">
-        <View className="bg-black/10 p-3 rounded-lg">
-          <Icon name="account-group-outline" size={28} color="#95d4b3" />
-        </View>
-        <View className="flex-1">
-          <Text className="font-hanken-semibold text-headline-sm text-on-tertiary-container">
-            Impacto Colectivo
-          </Text>
-          <Text className="font-inter text-body-md text-on-tertiary-container/80">
-            {contributionCount === 0
-              ? 'Sé el primero en contribuir desde este dispositivo.'
-              : `Ya contribuiste ${contributionCount} ${contributionCount === 1 ? 'imagen' : 'imágenes'} desde este dispositivo.`}
-          </Text>
-        </View>
-      </View>
+      <Text className="font-inter text-body-md text-on-surface mt-stack-md">
+        La foto se guarda en este teléfono y, si usted tiene cuenta, se envía para mejorar la app. No se envía su ubicación.
+      </Text>
+      {contributionCount > 0 ? (
+        <Text className="font-inter text-body-md text-on-surface-variant mt-2">
+          {`Ya envió ${contributionCount} ${contributionCount === 1 ? 'foto' : 'fotos'} desde este teléfono.`}
+        </Text>
+      ) : null}
 
       <Pressable
         onPress={handleSubmit}
         disabled={!canSubmit}
-        accessibilityLabel="Contribuir al Dataset"
-        className="bg-primary rounded-full h-touch-target items-center justify-center flex-row gap-2 mt-stack-md"
-        style={{ opacity: canSubmit ? 1 : 0.5 }}
+        accessibilityRole="button"
+        accessibilityLabel="Enviar foto"
+        className="bg-primary rounded-full min-h-touch-target py-3 items-center justify-center flex-row gap-2 mt-stack-md"
+        style={{ opacity: canSubmit ? 1 : 0.6 }}
       >
         {isSubmitting ? (
           <ActivityIndicator color="#ffffff" />
         ) : (
           <>
-            <Icon name="cloud-upload-outline" size={20} color="#ffffff" />
-            <Text className="font-jetbrains text-label-md text-on-primary">
-              Contribuir al Dataset
-            </Text>
+            <Icon name="cloud-upload-outline" size={22} color="#ffffff" />
+            <Text className="font-hanken-semibold text-body-lg text-on-primary">{submitText}</Text>
           </>
         )}
       </Pressable>
-      <Text className="text-xs text-center text-on-surface-variant font-inter mt-2">
+      <Text className="font-inter text-body-md text-center text-on-surface-variant mt-2">
         Gracias. Su foto ayuda a mejorar la app.
       </Text>
       <AppDialog

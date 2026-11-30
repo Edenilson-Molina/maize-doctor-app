@@ -34,25 +34,14 @@ describe('DIAGNOSIS_MAP', () => {
 
   it.each(DIAGNOSIS_CLASSES)('entry "%s" has required fields', (cls) => {
     const info = DIAGNOSIS_MAP[cls];
-    expect(typeof info.label).toBe('string');
     expect(info.label.length).toBeGreaterThan(0);
-    expect(typeof info.description).toBe('string');
-    expect(['none', 'low', 'medium', 'high', 'critical']).toContain(info.severity);
-    expect(info.statusColor).toMatch(/^#[0-9a-fA-F]{6}$/);
+    expect(info.looks.length).toBeGreaterThan(0);
+    expect(['ok', 'watch', 'act']).toContain(info.status);
   });
 
-  it('healthy class has severity "none"', () => {
-    expect(DIAGNOSIS_MAP.healthy.severity).toBe('none');
-  });
-
-  it('healthy class uses the healthy status color', () => {
-    expect(DIAGNOSIS_MAP.healthy.statusColor).toBe('#2d6a4f');
-  });
-
-  it('disease classes do not have severity "none"', () => {
-    const diseases = DIAGNOSIS_CLASSES.filter((c) => c !== 'healthy');
-    for (const cls of diseases) {
-      expect(DIAGNOSIS_MAP[cls].severity).not.toBe('none');
+  it('only a healthy leaf is fine', () => {
+    for (const cls of DIAGNOSIS_CLASSES) {
+      expect(DIAGNOSIS_MAP[cls].status === 'ok').toBe(cls === 'healthy');
     }
   });
 });

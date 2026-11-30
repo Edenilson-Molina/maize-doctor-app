@@ -12,7 +12,7 @@ export const AUTHORS =
   'Josias Abner Rivas Fuentes, David Alejandro Deras Cerros y Elmer Edenilson Rosales Molina';
 
 export const MODEL_NOTICE =
-  'El modelo que diagnostica las hojas se distribuye bajo Creative Commons Atribución-NoComercial-CompartirIgual 4.0 (CC BY-NC-SA 4.0). Puedes compartirlo con atribución, sin fines comerciales y bajo la misma licencia.';
+  'El modelo que diagnostica las hojas se distribuye bajo Creative Commons Atribución-NoComercial-CompartirIgual 4.0 (CC BY-NC-SA 4.0). Puede compartirlo con atribución, sin fines comerciales y bajo la misma licencia.';
 
 export const MODEL_LICENSE_URL = 'https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.es';
 

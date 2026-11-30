@@ -48,8 +48,31 @@ describe('Contribute', () => {
   it('disables the submit button until a photo and a label are chosen', async () => {
     const { findByLabelText } = await renderContribute();
 
-    const submitButton = await findByLabelText('Contribuir al Dataset');
+    const submitButton = await findByLabelText('Enviar foto');
     expect(submitButton.props.accessibilityState.disabled).toBe(true);
+  });
+
+  it('says what is missing and what happens with the photo', async () => {
+    const { findByText } = await renderContribute();
+
+    expect(await findByText('Falta la foto')).toBeTruthy();
+    expect(
+      await findByText(
+        'La foto se guarda en este teléfono y, si usted tiene cuenta, se envía para mejorar la app. No se envía su ubicación.',
+      ),
+    ).toBeTruthy();
+  });
+
+  it('asks for the class once there is a photo', async () => {
+    mockLaunchCameraAsync.mockResolvedValue({
+      canceled: false,
+      assets: [{ uri: 'file:///cache/photo.jpg' }],
+    });
+    const { findByText, getByLabelText } = await renderContribute();
+
+    await fireEvent.press(getByLabelText('Tomar foto'));
+
+    expect(await findByText('Falta elegir qué tiene la hoja')).toBeTruthy();
   });
 
   it('does not promise an expert validation', async () => {
@@ -63,7 +86,7 @@ describe('Contribute', () => {
     mockGetContributionCount.mockResolvedValue(3);
     const { findByText } = await renderContribute();
 
-    expect(await findByText(/Ya contribuiste 3 imágenes desde este dispositivo\./)).toBeTruthy();
+    expect(await findByText(/Ya envió 3 fotos desde este teléfono\./)).toBeTruthy();
   });
 
   it('takes a photo, selects a label, and contributes to the dataset', async () => {
@@ -78,7 +101,7 @@ describe('Contribute', () => {
 
     await fireEvent.press(getByLabelText('Roya'));
 
-    const submitButton = await findByLabelText('Contribuir al Dataset');
+    const submitButton = await findByLabelText('Enviar foto');
     expect(submitButton.props.accessibilityState.disabled).toBe(false);
 
     await fireEvent.press(submitButton);
@@ -97,7 +120,7 @@ describe('Contribute', () => {
         note: null,
       }),
     );
-    expect(await findByText('Impulsa la Agricultura del Futuro')).toBeTruthy();
+    expect(await findByText('Ayúdenos con sus fotos')).toBeTruthy();
   });
 });
 
@@ -122,7 +145,7 @@ describe('Contribute sync feedback', () => {
     await fireEvent.press(getByLabelText('Tomar foto'));
     await waitFor(() => expect(mockLaunchCameraAsync).toHaveBeenCalled());
     await fireEvent.press(getByLabelText('Roya'));
-    await fireEvent.press(await findByLabelText('Contribuir al Dataset'));
+    await fireEvent.press(await findByLabelText('Enviar foto'));
 
     return utils;
   }
@@ -141,7 +164,7 @@ describe('Contribute sync feedback', () => {
 
     const { findByText } = utils;
     expect(await findByText('Guardado en el dispositivo')).toBeTruthy();
-    expect(await findByText(/Inicia sesión desde tu perfil/)).toBeTruthy();
+    expect(await findByText(/Inicie sesión en Perfil/)).toBeTruthy();
   });
 
   it('still saves locally when the sync attempt throws', async () => {

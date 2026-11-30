@@ -19,36 +19,36 @@ export function describeSyncOutcome(outcome: SyncOutcome): SyncMessage {
   switch (outcome.status) {
     case 'synced':
       return {
-        title: 'Guardado y sincronizado',
+        title: 'Guardado y enviado',
         body:
           outcome.synced === 1
-            ? 'Tu aporte se envió al servidor.'
-            : `Se enviaron ${outcome.synced} aportes al servidor.`,
+            ? 'Su envío llegó.'
+            : `Llegaron ${outcome.synced} envíos.`,
       };
     case 'partial':
       return {
-        title: 'Guardado, sincronización incompleta',
-        body: `Se enviaron ${outcome.synced}, pero ${outcome.failed} quedaron pendientes. Se reintentará más tarde.`,
+        title: 'Guardado, falta enviar una parte',
+        body: `Se enviaron ${outcome.synced} y faltan ${outcome.failed}. Se volverá a intentar cuando recupere la conexión, o desde Perfil.`,
       };
     case 'offline':
       return {
-        title: 'Guardado sin conexión',
-        body: 'Tu aporte quedó en este dispositivo y se enviará cuando vuelvas a tener internet.',
+        title: 'Guardado sin internet',
+        body: 'Quedó en este teléfono y se enviará cuando vuelva a tener internet.',
       };
     case 'unauthenticated':
       return {
         title: 'Guardado en el dispositivo',
-        body: 'Inicia sesión desde tu perfil para enviar tus aportes al servidor.',
+        body: 'Inicie sesión en Perfil para enviarlo.',
       };
     case 'no-backend':
       return {
         title: 'Guardado en el dispositivo',
-        body: 'No hay un servidor configurado, así que tu aporte solo se guarda aquí.',
+        body: 'Solo se guarda en este teléfono.',
       };
     case 'nothing-pending':
       return {
         title: 'Guardado',
-        body: 'Tu aporte quedó registrado en este dispositivo.',
+        body: 'Quedó guardado en este teléfono.',
       };
   }
 }

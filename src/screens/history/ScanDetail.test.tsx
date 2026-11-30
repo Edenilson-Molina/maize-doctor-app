@@ -140,6 +140,6 @@ describe('ScanDetail sync feedback', () => {
     const { findByText } = await sendReport();
 
     expect(await findByText('Guardado en el dispositivo')).toBeTruthy();
-    expect(await findByText(/Inicia sesión desde tu perfil/)).toBeTruthy();
+    expect(await findByText(/Inicie sesión en Perfil/)).toBeTruthy();
   });
 });
