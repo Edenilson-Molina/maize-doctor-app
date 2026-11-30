@@ -278,7 +278,7 @@ function getBadgeStyle(label: DiagnosisClass, info: { severity: string }) {
 
 function getRecommendation(label: DiagnosisClass): { icon: string; text: string } {
   if (label === 'healthy') {
-    return { icon: 'check-circle-outline', text: 'Desarrollo óptimo del cultivo' };
+    return { icon: 'check-circle-outline', text: 'Hoja sin señales de enfermedad' };
   }
   const info = DIAGNOSIS_MAP[label];
   if (info.severity === 'critical' || info.severity === 'high') {

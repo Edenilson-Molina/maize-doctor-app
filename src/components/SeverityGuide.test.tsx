@@ -70,6 +70,15 @@ describe('SeverityGuide', () => {
     expect(queryByText(SEVERITY_EXPERT_NOTE)).toBeNull();
   });
 
+  it('asks to confirm with a technician when a healthy leaf level suggests a product', async () => {
+    const level = SEVERITY_GUIDE.healthy.levels[1];
+    const { findByText, getByLabelText } = await render(<SeverityGuide label="healthy" />);
+
+    await fireEvent.press(getByLabelText(`Nivel 2: ${level.title}`));
+
+    expect(await findByText(SEVERITY_EXPERT_NOTE)).toBeTruthy();
+  });
+
   it('renders the two monitoring states for a healthy leaf', async () => {
     const { findByText } = await render(<SeverityGuide label="healthy" />);
 

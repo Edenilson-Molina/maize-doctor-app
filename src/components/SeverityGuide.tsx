@@ -42,7 +42,7 @@ export function SeverityGuide({ label }: SeverityGuideProps) {
         />
       ))}
 
-      {label !== 'healthy' ? (
+      {label !== 'healthy' || openKey === 'watch' ? (
         <Text className="font-inter text-body-md text-on-surface mt-2">{SEVERITY_EXPERT_NOTE}</Text>
       ) : null}
     </View>
