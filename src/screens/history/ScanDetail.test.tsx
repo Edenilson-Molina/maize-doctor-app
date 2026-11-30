@@ -87,7 +87,7 @@ describe('ScanDetail', () => {
     const { findByText, getByPlaceholderText, getByLabelText } = await renderScanDetail();
     await findByText('¿Dudas con el resultado?');
 
-    await fireEvent.press(getByLabelText('Tizon Foliar del Norte'));
+    await fireEvent.press(getByLabelText('Tizón'));
     await fireEvent.changeText(
       getByPlaceholderText(/pústulas parecen diferentes/),
       'Veo insectos, no manchas',
@@ -155,7 +155,7 @@ describe('ScanDetail sync feedback', () => {
   it('triggers a sync attempt after saving the correction', async () => {
     const { findByLabelText, getByLabelText } = await renderScanDetail();
 
-    await fireEvent.press(getByLabelText('Roya Comun'));
+    await fireEvent.press(getByLabelText('Roya'));
     await fireEvent.press(await findByLabelText('Enviar Retroalimentación'));
 
     await waitFor(() => expect(mockCreateCorrection).toHaveBeenCalled());
@@ -166,7 +166,7 @@ describe('ScanDetail sync feedback', () => {
     mockTrySyncNow.mockResolvedValue({ status: 'unauthenticated', synced: 0, failed: 0 });
     const { findByLabelText, getByLabelText, findByText } = await renderScanDetail();
 
-    await fireEvent.press(getByLabelText('Roya Comun'));
+    await fireEvent.press(getByLabelText('Roya'));
     await fireEvent.press(await findByLabelText('Enviar Retroalimentación'));
 
     expect(await findByText('Guardado en el dispositivo')).toBeTruthy();

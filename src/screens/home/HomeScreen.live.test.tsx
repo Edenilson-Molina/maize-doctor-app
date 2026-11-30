@@ -83,13 +83,13 @@ describe('HomeScreen with the database', () => {
     const { queryByLabelText } = await render(
       <HomeScreen navigation={{ navigate: jest.fn() } as any} route={{} as any} />,
     );
-    expect(queryByLabelText(/Ver detalle de escaneo Roya Comun/)).toBeNull();
+    expect(queryByLabelText(/Ver detalle de escaneo Roya/)).toBeNull();
 
     mockRows = [scan('scan-new', 'common_rust')];
     await act(async () => {
       mockListeners.forEach((listener) => listener(mockRows));
     });
 
-    expect(queryByLabelText(/Ver detalle de escaneo Roya Comun/)).toBeTruthy();
+    expect(queryByLabelText(/Ver detalle de escaneo Roya/)).toBeTruthy();
   });
 });

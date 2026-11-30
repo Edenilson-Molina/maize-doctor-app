@@ -37,3 +37,14 @@ Textos de las licencias: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0
 **Cambios realizados:** selección de clases, armonización de etiquetas, depuración de duplicados y
 reorganización. El modelo se distribuye según `MODEL_LICENSE.md`. Ninguno de los autores originales
 respalda este proyecto.
+
+## Fotos de ejemplo de la aplicación
+
+Las fotos de `assets/reference/` se recortaron y se redujeron. Ninguno de los autores originales respalda este proyecto.
+
+| Fotos | Fuente | Autor o publicador | Licencia |
+|---|---|---|---|
+| Hoja sana, gusano cogollero, falta de nitrógeno, de fósforo y de potasio, y los ejemplos de encuadre | [Corn Leaf](https://universe.roboflow.com/labonis-workspace/corn-leaf-hd9iy) | Labonis Workspace | CC BY 4.0 |
+| Roya y necrosis letal | [Maize Crop Disease (Leaf)](https://doi.org/10.17632/6w6gsvghfw.1) | Abebe Adege (2026) | CC BY 4.0 |
+| Mancha gris | [Maize Leaf](https://universe.roboflow.com/david-deras/maize-leaf-7zwoi-he5vd) | Workspace david-deras (Roboflow) | CC BY 4.0 |
+| Tizón | [Maize, Beans and Tomatoes Image Dataset for Africa](https://www.kaggle.com/datasets/osutokaggle/maize-beans-and-tomatoes-image-dataset-for-africa) | osutokaggle y los autores de cada subconjunto | CC BY 4.0 y CC0 1.0 |

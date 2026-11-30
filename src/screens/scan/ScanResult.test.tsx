@@ -69,7 +69,7 @@ describe('ScanResult', () => {
 
     const { findByText } = await renderResult(params);
 
-    expect(await findByText(/Podría tratarse también de: Roya Comun/)).toBeTruthy();
+    expect(await findByText(/Podría tratarse también de: Roya/)).toBeTruthy();
   });
 
   it('does not show a second likely class when confidence is high', async () => {

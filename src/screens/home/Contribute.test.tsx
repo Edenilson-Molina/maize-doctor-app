@@ -76,7 +76,7 @@ describe('Contribute', () => {
     await fireEvent.press(getByLabelText('Tomar foto'));
     await waitFor(() => expect(mockLaunchCameraAsync).toHaveBeenCalled());
 
-    await fireEvent.press(getByLabelText('Roya Comun'));
+    await fireEvent.press(getByLabelText('Roya'));
 
     const submitButton = await findByLabelText('Contribuir al Dataset');
     expect(submitButton.props.accessibilityState.disabled).toBe(false);
@@ -121,7 +121,7 @@ describe('Contribute sync feedback', () => {
 
     await fireEvent.press(getByLabelText('Tomar foto'));
     await waitFor(() => expect(mockLaunchCameraAsync).toHaveBeenCalled());
-    await fireEvent.press(getByLabelText('Roya Comun'));
+    await fireEvent.press(getByLabelText('Roya'));
     await fireEvent.press(await findByLabelText('Contribuir al Dataset'));
 
     return utils;

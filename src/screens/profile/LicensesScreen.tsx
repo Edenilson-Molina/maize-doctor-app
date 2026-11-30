@@ -7,6 +7,8 @@ import {
   MODEL_LICENSE_URL,
   MODEL_NOTICE,
   OWNERSHIP_NOTICE,
+  PHOTO_CHANGES_NOTICE,
+  PHOTO_CREDITS,
 } from '@/content/licenses';
 import licenses from '@/content/thirdPartyLicenses.json';
 
@@ -82,6 +84,23 @@ function Notices() {
           <Text className="font-inter text-body-md text-on-surface">{source.name}</Text>
           <Text className="font-jetbrains text-label-md text-on-surface-variant">
             {source.author} · {source.license}
+          </Text>
+        </Pressable>
+      ))}
+
+      <SectionTitle>Fotos de ejemplo</SectionTitle>
+      <Text className="font-inter text-body-md text-on-surface-variant mb-2">
+        {PHOTO_CHANGES_NOTICE}
+      </Text>
+      {PHOTO_CREDITS.map((credit) => (
+        <Pressable
+          key={credit.url}
+          className="py-3 border-b border-outline-variant"
+          onPress={() => Linking.openURL(credit.url)}
+          accessibilityRole="link"
+        >
+          <Text className="font-jetbrains text-label-md text-on-surface-variant">
+            {credit.source} · {credit.author} · {credit.license}
           </Text>
         </Pressable>
       ))}
