@@ -1,7 +1,6 @@
 import { render, fireEvent, waitFor, act } from '@testing-library/react-native';
 import { Alert } from 'react-native';
 import { ScanDetail } from './ScanDetail';
-import { SEVERITY_GUIDE } from '@/content/severity';
 
 const mockGetScanById = jest.fn();
 const mockCreateCorrection = jest.fn().mockResolvedValue(undefined);
@@ -34,6 +33,7 @@ const fakeScan = {
   imageUri: 'file:///document/scans/scan_1.jpg',
   label: 'common_rust',
   confidence: 0.82,
+  distribution: null,
   lat: null,
   lon: null,
   temperature: null,
@@ -47,116 +47,88 @@ function renderScanDetail() {
   return render(<ScanDetail route={route} navigation={navigation as never} />);
 }
 
+function resetMocks() {
+  jest.clearAllMocks();
+  jest.spyOn(Alert, 'alert').mockImplementation((...args) => mockAlert(...args));
+  mockTrySyncNow.mockResolvedValue({ status: 'synced', synced: 1, failed: 0 });
+  correctionsSubscriber = null;
+  mockGetScanById.mockResolvedValue(fakeScan);
+}
+
 describe('ScanDetail', () => {
-  beforeEach(() => {
-    jest.clearAllMocks();
-    jest.spyOn(Alert, 'alert').mockImplementation((...args) => mockAlert(...args));
-    mockTrySyncNow.mockResolvedValue({ status: 'synced', synced: 1, failed: 0 });
-    correctionsSubscriber = null;
-    mockGetScanById.mockResolvedValue(fakeScan);
-  });
+  beforeEach(resetMocks);
 
-  it('shows the diagnosis and N/D for missing environmental readings', async () => {
-    const { findByText, findAllByText } = await renderScanDetail();
-
-    expect(
-      await findByText(
-        'Puccinia sorghi — pustulas pequenas de color marron-rojizo en ambas caras de la hoja.',
-      ),
-    ).toBeTruthy();
-    expect(await findAllByText('N/D')).toHaveLength(2);
-  });
-
-  it('shows the severity self-assessment guide for the stored diagnosis', async () => {
+  it('shows the same diagnosis summary and guide as the result', async () => {
     const { findByText } = await renderScanDetail();
 
+    expect(await findByText('Roya')).toBeTruthy();
+    expect(await findByText('Más o menos seguro')).toBeTruthy();
+    expect(await findByText('Compare con su hoja')).toBeTruthy();
     expect(await findByText('¿Qué hacer?')).toBeTruthy();
-    for (const level of SEVERITY_GUIDE.common_rust.levels) {
-      expect(await findByText(level.title)).toBeTruthy();
-    }
   });
 
-  it('does not promise an expert review before sending', async () => {
-    const { findByText, queryByText } = await renderScanDetail();
+  it('keeps the report form closed until asked', async () => {
+    const { findByLabelText, findByText, queryByText } = await renderScanDetail();
+    const open = await findByLabelText('¿No es correcto?');
+    expect(queryByText('¿Qué tiene la hoja?')).toBeNull();
 
+    await fireEvent.press(open);
+
+    expect(await findByText('¿Qué tiene la hoja?')).toBeTruthy();
     expect(await findByText('Su aviso queda guardado y nos ayuda a mejorar la app.')).toBeTruthy();
     expect(queryByText(/agrónomo/i)).toBeNull();
   });
 
-  it('submits feedback with the selected observed label and note', async () => {
-    const { findByText, getByPlaceholderText, getByLabelText } = await renderScanDetail();
-    await findByText('¿Dudas con el resultado?');
+  it('submits the class picked by its photo with the note', async () => {
+    const { findByLabelText, getByPlaceholderText, getByLabelText } = await renderScanDetail();
+    await fireEvent.press(await findByLabelText('¿No es correcto?'));
 
     await fireEvent.press(getByLabelText('Tizón'));
-    await fireEvent.changeText(
-      getByPlaceholderText(/pústulas parecen diferentes/),
-      'Veo insectos, no manchas',
-    );
-    await fireEvent.press(getByLabelText('Enviar Retroalimentación'));
+    await fireEvent.changeText(getByPlaceholderText('Si quiere, cuéntenos más'), 'Veo insectos');
+    await fireEvent.press(getByLabelText('Enviar aviso'));
 
     await waitFor(() =>
       expect(mockCreateCorrection).toHaveBeenCalledWith({
         scanId: 'scan-1',
         observedLabel: 'northern_corn_leaf_blight',
-        note: 'Veo insectos, no manchas',
+        note: 'Veo insectos',
       }),
     );
   });
 
-  it('hides the form and shows a pending badge once a correction exists', async () => {
-    const { findByText, queryByText } = await renderScanDetail();
-    await findByText('¿Dudas con el resultado?');
+  it.each([
+    ['pending', 'Guardado'],
+    ['reviewed', 'Revisado'],
+  ])('shows only the date and state of a %s report', async (status, wording) => {
+    const { findByLabelText, findByText, queryByText, queryByLabelText } = await renderScanDetail();
+    await findByLabelText('¿No es correcto?');
 
     await act(() => {
       correctionsSubscriber?.([
-        {
-          id: 'correction-1',
-          status: 'pending',
-          createdAt: new Date('2026-08-10T08:35:00'),
-        },
+        { id: 'correction-1', status, createdAt: new Date('2026-08-10T08:35:00') },
       ]);
     });
 
     expect(await findByText('Su aviso')).toBeTruthy();
-    expect(await findByText('Guardado')).toBeTruthy();
-    expect(await findByText('Usted avisó que no es correcto')).toBeTruthy();
+    expect(await findByText(wording)).toBeTruthy();
     expect(queryByText(/experto/i)).toBeNull();
-    expect(queryByText('¿Dudas con el resultado?')).toBeNull();
-  });
-
-  it('shows a reviewed timeline event when the correction status is reviewed', async () => {
-    const { findByText } = await renderScanDetail();
-    await findByText('¿Dudas con el resultado?');
-
-    await act(() => {
-      correctionsSubscriber?.([
-        {
-          id: 'correction-1',
-          status: 'reviewed',
-          createdAt: new Date('2026-08-10T08:35:00'),
-        },
-      ]);
-    });
-
-    expect(await findByText('Revisado')).toBeTruthy();
-    expect(await findByText('Revisado por un experto')).toBeTruthy();
+    expect(queryByLabelText('¿No es correcto?')).toBeNull();
   });
 });
 
 describe('ScanDetail sync feedback', () => {
-  beforeEach(() => {
-    jest.clearAllMocks();
-    jest.spyOn(Alert, 'alert').mockImplementation((...args) => mockAlert(...args));
-    mockTrySyncNow.mockResolvedValue({ status: 'synced', synced: 1, failed: 0 });
-    correctionsSubscriber = null;
-    mockGetScanById.mockResolvedValue(fakeScan);
-  });
+  beforeEach(resetMocks);
+
+  async function sendReport() {
+    const utils = await renderScanDetail();
+    await fireEvent.press(await utils.findByLabelText('¿No es correcto?'));
+    await fireEvent.press(utils.getByLabelText('Roya'));
+    await fireEvent.press(utils.getByLabelText('Enviar aviso'));
+    return utils;
+  }
 
   it('triggers a sync attempt after saving the correction', async () => {
-    const { findByLabelText, getByLabelText } = await renderScanDetail();
-
-    await fireEvent.press(getByLabelText('Roya'));
-    await fireEvent.press(await findByLabelText('Enviar Retroalimentación'));
+    await sendReport();
 
     await waitFor(() => expect(mockCreateCorrection).toHaveBeenCalled());
     await waitFor(() => expect(mockTrySyncNow).toHaveBeenCalledTimes(1));
@@ -164,10 +136,8 @@ describe('ScanDetail sync feedback', () => {
 
   it('tells the user to sign in when there is no session', async () => {
     mockTrySyncNow.mockResolvedValue({ status: 'unauthenticated', synced: 0, failed: 0 });
-    const { findByLabelText, getByLabelText, findByText } = await renderScanDetail();
 
-    await fireEvent.press(getByLabelText('Roya'));
-    await fireEvent.press(await findByLabelText('Enviar Retroalimentación'));
+    const { findByText } = await sendReport();
 
     expect(await findByText('Guardado en el dispositivo')).toBeTruthy();
     expect(await findByText(/Inicia sesión desde tu perfil/)).toBeTruthy();
