@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Modal, Pressable, Text, View } from 'react-native';
 import { Icon } from './Icon';
 
@@ -9,7 +10,10 @@ interface AppDialogProps {
   body: string;
   tone?: DialogTone;
   confirmLabel?: string;
+  cancelLabel?: string;
+  children?: ReactNode;
   onDismiss: () => void;
+  onCancel?: () => void;
 }
 
 const TONE_STYLE: Record<DialogTone, { icon: 'check-decagram' | 'cloud-upload-outline' | 'information-outline'; color: string; a11y: string }> = {
@@ -22,6 +26,9 @@ const TONE_STYLE: Record<DialogTone, { icon: 'check-decagram' | 'cloud-upload-ou
  * In-app dialog used instead of the OS alert, so messages follow the app's own
  * typography and palette.
  *
+ * With `onCancel` it asks for confirmation: the main button runs `onDismiss`,
+ * while the second button, the backdrop and the back button run `onCancel`.
+ *
  * @param {AppDialogProps} props Dialog content and dismissal handler.
  * @returns {JSX.Element|null} The dialog, or null while hidden.
  */
@@ -31,18 +38,22 @@ export function AppDialog({
   body,
   tone = 'info',
   confirmLabel = 'Entendido',
+  cancelLabel = 'No, volver',
+  children,
   onDismiss,
+  onCancel,
 }: AppDialogProps) {
   if (!visible) return null;
 
   const toneStyle = TONE_STYLE[tone];
+  const leave = onCancel ?? onDismiss;
 
   return (
-    <Modal visible transparent animationType="fade" onRequestClose={onDismiss}>
+    <Modal visible transparent animationType="fade" onRequestClose={leave}>
       <Pressable
         className="flex-1 items-center justify-center px-container-padding"
         style={{ backgroundColor: 'rgba(1, 45, 29, 0.45)' }}
-        onPress={onDismiss}
+        onPress={leave}
         accessibilityLabel="Cerrar diálogo"
       >
         <Pressable
@@ -64,6 +75,7 @@ export function AppDialog({
           </View>
 
           <Text className="font-body text-body-md text-on-surface-variant">{body}</Text>
+          {children}
 
           <Pressable
             className="mt-6 rounded-xl items-center justify-center"
@@ -76,6 +88,18 @@ export function AppDialog({
               {confirmLabel}
             </Text>
           </Pressable>
+
+          {onCancel ? (
+            <Pressable
+              className="mt-2 rounded-xl border-2 border-primary items-center justify-center"
+              style={{ minHeight: 48 }}
+              onPress={onCancel}
+              accessibilityRole="button"
+              accessibilityLabel={cancelLabel}
+            >
+              <Text className="font-body text-body-md text-primary">{cancelLabel}</Text>
+            </Pressable>
+          ) : null}
         </Pressable>
       </Pressable>
     </Modal>

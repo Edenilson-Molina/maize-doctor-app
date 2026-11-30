@@ -86,6 +86,7 @@ describe('ScanDetail', () => {
     await fireEvent.press(getByLabelText('Tizón'));
     await fireEvent.changeText(getByPlaceholderText('Si quiere, cuéntenos más'), 'Veo insectos');
     await fireEvent.press(getByLabelText('Enviar aviso'));
+    await fireEvent.press(getByLabelText('Sí, enviar'));
 
     await waitFor(() =>
       expect(mockCreateCorrection).toHaveBeenCalledWith({
@@ -94,6 +95,32 @@ describe('ScanDetail', () => {
         note: 'Veo insectos',
       }),
     );
+  });
+
+  it('asks for confirmation before sending', async () => {
+    const { findByLabelText, findByText, getByLabelText } = await renderScanDetail();
+    await fireEvent.press(await findByLabelText('¿No es correcto?'));
+    await fireEvent.press(getByLabelText('Tizón'));
+
+    await fireEvent.press(getByLabelText('Enviar aviso'));
+
+    expect(await findByText('¿Enviar su aviso?')).toBeTruthy();
+    expect(await findByText('Usted eligió: Tizón.')).toBeTruthy();
+    expect(getByLabelText('Foto de ejemplo: Tizón')).toBeTruthy();
+    expect(mockCreateCorrection).not.toHaveBeenCalled();
+  });
+
+  it('sends nothing and keeps the choice when the farmer goes back', async () => {
+    const { findByLabelText, getByLabelText, queryByText } = await renderScanDetail();
+    await fireEvent.press(await findByLabelText('¿No es correcto?'));
+    await fireEvent.press(getByLabelText('Tizón'));
+    await fireEvent.press(getByLabelText('Enviar aviso'));
+
+    await fireEvent.press(getByLabelText('No, volver'));
+
+    expect(queryByText('¿Enviar su aviso?')).toBeNull();
+    expect(mockCreateCorrection).not.toHaveBeenCalled();
+    expect(getByLabelText('Tizón').props.accessibilityState.selected).toBe(true);
   });
 
   it.each([
@@ -124,6 +151,7 @@ describe('ScanDetail sync feedback', () => {
     await fireEvent.press(await utils.findByLabelText('¿No es correcto?'));
     await fireEvent.press(utils.getByLabelText('Roya'));
     await fireEvent.press(utils.getByLabelText('Enviar aviso'));
+    await fireEvent.press(utils.getByLabelText('Sí, enviar'));
     return utils;
   }
 

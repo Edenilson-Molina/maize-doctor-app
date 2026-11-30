@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import type { DiagnosisClass } from '@/content/diagnosis';
+import { DIAGNOSIS_MAP, type DiagnosisClass } from '@/content/diagnosis';
 import { AppDialog, type DialogTone } from '@/components/AppDialog';
+import { ClassPhotoCard } from '@/components/ClassPhotoCard';
 import { ClassPicker } from '@/components/ClassPicker';
 import { DiagnosisSummary } from '@/components/DiagnosisSummary';
 import { Icon } from '@/components/Icon';
@@ -102,12 +103,14 @@ function ReportForm({ scanId }: { scanId: string }) {
   const [note, setNote] = useState('');
   const [observedLabel, setObservedLabel] = useState<DiagnosisClass | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isConfirming, setIsConfirming] = useState(false);
   const [dialog, setDialog] = useState<{ title: string; body: string; tone: DialogTone } | null>(
     null,
   );
 
   async function handleSubmit() {
     if (!observedLabel || isSubmitting) return;
+    setIsConfirming(false);
     setIsSubmitting(true);
     try {
       await createCorrection({ scanId, observedLabel, note: note.trim() || null });
@@ -157,7 +160,7 @@ function ReportForm({ scanId }: { scanId: string }) {
             textAlignVertical="top"
           />
           <Pressable
-            onPress={handleSubmit}
+            onPress={() => setIsConfirming(true)}
             disabled={!observedLabel || isSubmitting}
             accessibilityRole="button"
             accessibilityLabel="Enviar aviso"
@@ -181,6 +184,20 @@ function ReportForm({ scanId }: { scanId: string }) {
           </Text>
         </View>
       )}
+      {observedLabel ? (
+        <AppDialog
+          visible={isConfirming}
+          title="¿Enviar su aviso?"
+          body={`Usted eligió: ${DIAGNOSIS_MAP[observedLabel].label}.`}
+          confirmLabel="Sí, enviar"
+          onDismiss={handleSubmit}
+          onCancel={() => setIsConfirming(false)}
+        >
+          <View className="flex-row mt-3">
+            <ClassPhotoCard label={observedLabel} />
+          </View>
+        </AppDialog>
+      ) : null}
       <AppDialog
         visible={dialog !== null}
         title={dialog?.title ?? ''}
