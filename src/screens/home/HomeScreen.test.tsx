@@ -43,6 +43,21 @@ describe('HomeScreen', () => {
     expect(await findByText('Cobertura del Campo')).toBeTruthy();
   });
 
+  it('does not show a made-up field location', async () => {
+    const { findByText, queryByText } = await renderHomeScreen();
+
+    await findByText('Hola, Carlos');
+    expect(queryByText('Campo Norte, Sector B')).toBeNull();
+  });
+
+  it('opens the history tab from Ver todo', async () => {
+    const { findByLabelText } = await renderHomeScreen();
+
+    await fireEvent.press(await findByLabelText('Ver todo'));
+
+    expect(mockTabNavigate).toHaveBeenCalledWith('History');
+  });
+
   it('renders the interactive field coverage map with geolocalized scans', async () => {
     const { findByTestId } = await renderHomeScreen();
 

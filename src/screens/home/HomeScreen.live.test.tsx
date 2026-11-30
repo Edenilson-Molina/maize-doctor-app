@@ -48,7 +48,14 @@ jest.mock('@/services/weather/useWeather', () => ({
 
 jest.mock('@/components/AgroclimaticModal', () => ({ AgroclimaticModal: () => null }));
 
-jest.mock('@/components/FieldCoverageMap', () => ({ FieldCoverageMap: () => null }));
+const mockMapProps = jest.fn();
+
+jest.mock('@/components/FieldCoverageMap', () => ({
+  FieldCoverageMap: (props: unknown) => {
+    mockMapProps(props);
+    return null;
+  },
+}));
 
 const scan = (id: string, label: string) => ({
   id,
@@ -64,6 +71,12 @@ describe('HomeScreen with the database', () => {
   beforeEach(() => {
     mockListeners.length = 0;
     mockRows = [];
+  });
+
+  it('leaves the map empty when no saved scan has coordinates', async () => {
+    await render(<HomeScreen navigation={{ navigate: jest.fn() } as any} route={{} as any} />);
+
+    expect(mockMapProps).toHaveBeenLastCalledWith(expect.objectContaining({ scans: [] }));
   });
 
   it('shows a new scan without reopening the screen', async () => {

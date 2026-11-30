@@ -107,24 +107,7 @@ export function HomeScreen({ navigation }: Props) {
               imageUri: s.imageUri?.startsWith('dev://') ? null : s.imageUri,
             }));
 
-          if (mapped.length > 0) {
-            setGeoScans(mapped);
-          } else {
-            const mocks = getMockScans();
-            setGeoScans(
-              mocks
-                .filter((s) => typeof s.lat === 'number' && typeof s.lon === 'number')
-                .map((s) => ({
-                  id: s.id,
-                  label: s.label,
-                  confidence: s.confidence,
-                  createdAt: s.createdAt,
-                  lat: s.lat,
-                  lon: s.lon,
-                  imageUri: null,
-                })),
-            );
-          }
+          setGeoScans(mapped);
         }),
     ];
     return () => subscriptions.forEach((sub) => sub.unsubscribe());
@@ -142,12 +125,6 @@ export function HomeScreen({ navigation }: Props) {
         <Text className="font-hanken-bold text-[28px] leading-9 text-primary">
           Hola, {userName}
         </Text>
-        <View className="flex-row items-center mt-1">
-          <Icon name="map-marker" size={18} color="#717973" />
-          <Text className="font-inter text-body-md text-on-surface-variant ml-1">
-            Campo Norte, Sector B
-          </Text>
-        </View>
       </View>
 
       {/* FAB - Iniciar Nuevo Escaneo */}
@@ -257,7 +234,14 @@ export function HomeScreen({ navigation }: Props) {
         <Text className="font-hanken-semibold text-headline-sm text-primary">
           Escaneos Recientes
         </Text>
-        <Text className="font-jetbrains text-label-md text-surface-tint">Ver todo</Text>
+        <Pressable
+          onPress={() => tabNavigation.navigate('History')}
+          accessibilityRole="button"
+          accessibilityLabel="Ver todo"
+          className="min-h-touch-target justify-end pl-4"
+        >
+          <Text className="font-jetbrains text-label-md text-surface-tint">Ver todo</Text>
+        </Pressable>
       </View>
 
       {recentScans.length === 0 ? (
