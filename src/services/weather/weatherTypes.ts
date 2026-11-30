@@ -1,4 +1,4 @@
-export type SoilMoistureStatus = 'Seca' | 'Adecuada' | 'Exceso de Agua';
+export type SoilMoistureStatus = 'Seca' | 'Adecuada' | 'Exceso de Agua' | 'Sin dato';
 
 export type WeatherDataSource = 'live' | 'cached' | 'offline_default';
 

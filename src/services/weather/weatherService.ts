@@ -27,7 +27,7 @@ export function resetWeatherState(): void {
 
 export function classifySoilMoisture(volumetricMoisture?: number | null): SoilMoistureStatus {
   if (volumetricMoisture === null || volumetricMoisture === undefined) {
-    return 'Adecuada';
+    return 'Sin dato';
   }
   if (volumetricMoisture < 0.15) {
     return 'Seca';
@@ -133,71 +133,75 @@ export function getAgroclimaticGuidance(
       const val = data.temperature;
       const isRustRisk = val >= 20 && val <= 28;
       return {
-        title: 'Temperatura Ambiental',
+        title: 'Calor',
         metricLabel: 'Temperatura',
         currentValueDisplay: `${val} °C`,
         riskStatus: isRustRisk ? 'alert' : 'favorable',
-        statusBadge: isRustRisk ? 'Riesgo Térmico para Roya (20–28 °C)' : 'Rango Favorable',
+        statusBadge: isRustRisk ? 'Puede salir roya' : 'Calor sin peligro',
         agronomicDescription:
-          'Calor actual en la zona. Temperaturas entre 20 y 28 °C combinadas con humedad foliar favorecen fuertemente la germinación de esporas de hongos patógenos como la roya (Puccinia sorghi) y el tizón foliar.',
+          'Con 20 a 28 grados y hojas mojadas, la roya y el tizón crecen más rápido.',
         fieldRecommendation: isRustRisk
-          ? 'Revisa el envés de las hojas intermedias. Si notas pústulas aisladas, es el momento idóneo para aplicar preventivos biológicos (Bacillus subtilis) o silicio antes de que se extienda.'
-          : 'La temperatura no se encuentra en el rango de máxima proliferación fúngica. Continúa con monitoreo rutinario semanal.',
+          ? 'Revise las hojas de en medio, por las dos caras. Si ve granitos o manchas, tome una foto.'
+          : 'Siga revisando su maíz una vez por semana.',
       };
     }
     case 'humidity': {
       const val = data.humidity;
       const isHighHumidity = val > 80;
       return {
-        title: 'Humedad Relativa',
+        title: 'Humedad del aire',
         metricLabel: 'Humedad',
         currentValueDisplay: `${val} %`,
         riskStatus: isHighHumidity ? 'alert' : 'favorable',
-        statusBadge: isHighHumidity ? 'Humedad Crítica (>80 %)' : 'Humedad Estable',
+        statusBadge: isHighHumidity ? 'Mucha humedad' : 'Humedad normal',
         agronomicDescription:
-          'Porcentaje de vapor de agua en el aire. Si supera el 80 % de manera prolongada (con rocío foliar por más de 6 a 8 horas), se activa un riesgo elevado de ataque por hongos y bacterias foliares.',
+          'Si hay mucha humedad y la hoja pasa mojada varias horas, los hongos entran más fácil.',
         fieldRecommendation: isHighHumidity
-          ? 'Evita aplicar productos sistémicos sobre follaje mojado por rocío; el agua lavará el producto. Espera a que el sol y el aire sequen la hoja.'
-          : 'Humedad en rango moderado. Facilita el secado oportuno del follaje matutino y disminuye la ventana de infección.',
+          ? 'No aplique productos con la hoja mojada. Espere a que se seque.'
+          : 'La hoja se seca bien. Hay menos peligro de hongos.',
       };
     }
     case 'soil': {
       const status = data.soilStatus;
       const isAlert = status === 'Exceso de Agua';
-      const isWarning = status === 'Seca';
+      const isWarning = status === 'Seca' || status === 'Sin dato';
       return {
-        title: 'Humedad del Suelo',
-        metricLabel: 'Hum. Suelo',
+        title: 'Agua en la tierra',
+        metricLabel: 'Agua en la tierra',
         currentValueDisplay: status,
         riskStatus: isAlert ? 'alert' : isWarning ? 'warning' : 'favorable',
         statusBadge: isAlert
-          ? 'Suelo Encharcado / Anoxia'
-          : isWarning
-            ? 'Déficit Hídrico'
-            : 'Capacidad de Campo Adecuada',
+          ? 'Demasiada agua'
+          : status === 'Seca'
+            ? 'Tierra seca'
+            : status === 'Sin dato'
+              ? 'Sin dato'
+              : 'Agua suficiente',
         agronomicDescription:
-          'Te indica el estado hídrico en la zona radicular activa del maíz. Ayuda a regular los turnos de riego o identificar necesidad de drenaje en el lote.',
+          'Indica si la raíz del maíz tiene poca, suficiente o demasiada agua.',
         fieldRecommendation: isAlert
-          ? 'Suspende turnos de riego y abre zanjas de desagüe para evitar asfixia radicular y amarillamiento por lavado de nutrientes.'
-          : isWarning
-            ? 'La planta experimenta estrés hídrico, haciéndola más vulnerable al gusano cogollero. Programa un turno de riego o mantén cobertura de rastrojo.'
-            : 'Nivel hídrico óptimo para absorción de nutrientes y desarrollo foliar. Mantén el esquema habitual.',
+          ? 'No riegue. Abra zanjas para que salga el agua.'
+          : status === 'Seca'
+            ? 'Riegue si puede, o deje rastrojo sobre la tierra. Una planta con sed atrae más al gusano.'
+            : status === 'Sin dato'
+              ? 'Toque la tierra para saber si está seca o mojada.'
+              : 'Siga como hasta ahora.',
       };
     }
     case 'wind': {
       const val = data.windSpeed;
       const isHighWind = val > 15;
       return {
-        title: 'Velocidad del Viento',
+        title: 'Viento',
         metricLabel: 'Viento',
         currentValueDisplay: `${val} km/h`,
         riskStatus: isHighWind ? 'alert' : 'favorable',
-        statusBadge: isHighWind ? 'Viento No Apto (>15 km/h)' : 'Apto para Aspersión (<15 km/h)',
+        statusBadge: isHighWind ? 'No fumigue ahora' : 'Puede fumigar',
         agronomicDescription:
-          'Velocidad del aire en la zona. Vientos mayores a 15 km/h desaconsejan las aplicaciones foliares porque el viento desvía la gota (deriva) y acelera la dispersión de esporas entre parcelas.',
+          'Con viento fuerte, lo que se aplica se va a otro lado y las enfermedades viajan.',
         fieldRecommendation: isHighWind
-          ? 'No realices aspersiones foliares ahora. El viento arrastrará el producto fuera de la planta por deriva. Espera a las primeras horas de la mañana o al atardecer.'
-          : 'Condición excelente para aplicar biopreparados o nutrientes foliares con mínima deriva.',
+          ? 'Espere a que baje el viento, temprano en la mañana o al atardecer.'
+          : 'El viento está suave para aplicar.',
       };
     }
   }

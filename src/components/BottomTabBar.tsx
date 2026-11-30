@@ -15,7 +15,7 @@ const TAB_ICONS: Record<string, { active: IconName; inactive: IconName }> = {
 
 const TAB_LABELS: Record<string, string> = {
   Home: 'Inicio',
-  Scan: 'Escanear',
+  Scan: 'Revisar',
   History: 'Historial',
   Profile: 'Perfil',
 };

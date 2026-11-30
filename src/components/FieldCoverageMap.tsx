@@ -3,6 +3,7 @@ import { View, Text, Pressable, StyleSheet, Platform } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { DIAGNOSIS_MAP, type DiagnosisClass } from '@/content/diagnosis';
 import { Icon } from '@/components/Icon';
+import { STATUS_INFO } from '@/content/status';
 
 export interface MapScan {
   id: string;
@@ -33,9 +34,8 @@ function generateLeafletHtml(scans: MapScan[], initialMapType: 'satellite' | 'st
         id: s.id,
         lat: s.lat,
         lon: s.lon,
-        color: info.statusColor,
+        color: STATUS_INFO[info.status].color,
         label: info.label,
-        confidence: Math.round(s.confidence * 100),
       };
     })
   );
@@ -161,8 +161,7 @@ function generateLeafletHtml(scans: MapScan[], initialMapType: 'satellite' | 'st
       const m = L.marker([s.lat, s.lon], { icon: icon }).addTo(map);
 
       const popupHtml = '<div class="popup-title">' + s.label + '</div>' +
-        '<div class="popup-confidence">' + s.confidence + '% certeza</div>' +
-        '<div class="popup-action" onclick="window.notifyScan(\\'' + s.id + '\\')">Tocar para ver detalle &rsaquo;</div>';
+        '<div class="popup-action" onclick="window.notifyScan(\\'' + s.id + '\\')">Ver revisión &rsaquo;</div>';
 
       m.bindPopup(popupHtml);
 
@@ -252,9 +251,9 @@ export function FieldCoverageMap({
       {scans.length === 0 && (
         <View style={styles.emptyOverlay} pointerEvents="box-none">
           <Icon name="map-marker-off" size={28} color="#717973" />
-          <Text style={styles.emptyTitle}>Sin escaneos geolocalizados</Text>
+          <Text style={styles.emptyTitle}>Todavía no hay fotos en el mapa</Text>
           <Text style={styles.emptySubtitle}>
-            Toma fotos con GPS activo para visualizar la salud de tu campo
+            Active la ubicación al tomar la foto
           </Text>
         </View>
       )}
@@ -273,7 +272,7 @@ export function FieldCoverageMap({
             color="#1b4332"
           />
           <Text style={styles.mapTypeText}>
-            {mapType === 'satellite' ? 'Satelital' : 'Estándar'}
+            {mapType === 'satellite' ? 'Foto aérea' : 'Calles'}
           </Text>
         </Pressable>
       </View>
@@ -282,7 +281,7 @@ export function FieldCoverageMap({
       <View style={styles.bottomBadge}>
         <View style={styles.badgeDot} />
         <Text style={styles.badgeText}>
-          {scans.length} {scans.length === 1 ? 'escaneo geolocalizado' : 'escaneos geolocalizados'}
+          {scans.length} {scans.length === 1 ? 'foto en el mapa' : 'fotos en el mapa'}
         </Text>
       </View>
     </View>

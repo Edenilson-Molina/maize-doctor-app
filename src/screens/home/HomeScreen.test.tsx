@@ -38,9 +38,26 @@ describe('HomeScreen', () => {
     const { findByText } = await renderHomeScreen();
 
     expect(await findByText('Hola, Carlos')).toBeTruthy();
-    expect(await findByText('Temperatura')).toBeTruthy();
+    expect(await findByText('Calor')).toBeTruthy();
     expect(await findByText('Humedad')).toBeTruthy();
-    expect(await findByText('Cobertura del Campo')).toBeTruthy();
+    expect(await findByText('Dónde tomó sus fotos')).toBeTruthy();
+  });
+
+  it('shows a photo of each of the nine things it recognises', async () => {
+    const { findByText, getByLabelText, findByLabelText } = await renderHomeScreen();
+
+    expect(await findByText('¿Qué puede reconocer la app?')).toBeTruthy();
+    await fireEvent.press(getByLabelText('Ver ejemplo de Gusano cogollero'));
+
+    expect(await findByLabelText('Foto de ejemplo: Gusano cogollero')).toBeTruthy();
+  });
+
+  it('shows no invented weather figures without real data', async () => {
+    const { findAllByText, queryByText } = await renderHomeScreen();
+
+    expect(await findAllByText('Sin dato')).toHaveLength(4);
+    expect(queryByText('24°C')).toBeNull();
+    expect(queryByText('Cuidado')).toBeNull();
   });
 
   it('does not show a made-up field location', async () => {
@@ -64,10 +81,10 @@ describe('HomeScreen', () => {
     expect(await findByTestId('field-coverage-map')).toBeTruthy();
   });
 
-  it('navigates to Scan tab when Iniciar Nuevo Escaneo button is pressed', async () => {
+  it('navigates to Scan tab when the main button is pressed', async () => {
     const { findByLabelText } = await renderHomeScreen();
 
-    const fab = await findByLabelText('Iniciar Nuevo Escaneo');
+    const fab = await findByLabelText('Revisar una hoja');
     await fireEvent.press(fab);
 
     expect(mockTabNavigate).toHaveBeenCalledWith('Scan');
@@ -76,7 +93,7 @@ describe('HomeScreen', () => {
   it('navigates to ScanDetail when a recent scan card is pressed', async () => {
     const { findAllByLabelText } = await renderHomeScreen();
 
-    const scanCards = await findAllByLabelText(/Ver detalle de escaneo/);
+    const scanCards = await findAllByLabelText(/Ver revisión de/);
     expect(scanCards.length).toBeGreaterThan(0);
 
     await fireEvent.press(scanCards[0]);
@@ -93,7 +110,7 @@ describe('HomeScreen', () => {
     await fireEvent.press(tempCard);
 
     expect(await findByTestId('agroclimatic-modal')).toBeTruthy();
-    expect(await findByText('Criterio Agroclimático')).toBeTruthy();
+    expect(await findByText('¿Cómo está el tiempo para su maíz?')).toBeTruthy();
   });
 
   it('opens AgroclimaticModal when weather status badge is pressed', async () => {
