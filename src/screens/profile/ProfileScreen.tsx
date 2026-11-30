@@ -62,7 +62,7 @@ export function ProfileScreen() {
     .join(' ');
 
   const nextRankCopy = rank.nextRank
-    ? `Faltan ${rank.remainingToNextRank} fotos para el nivel '${rank.nextRank}'.`
+    ? `${rank.remainingToNextRank === 1 ? 'Falta 1 foto' : `Faltan ${rank.remainingToNextRank} fotos`} para el nivel '${rank.nextRank}'.`
     : 'Llegó al nivel más alto. ¡Gracias por su ayuda!';
 
   return (

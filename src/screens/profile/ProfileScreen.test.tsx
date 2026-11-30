@@ -86,6 +86,17 @@ describe('ProfileScreen', () => {
     expect(await findByText('Conocedor del campo')).toBeTruthy();
   });
 
+  it('uses the singular when one photo is missing', async () => {
+    mockGetImpactStats.mockResolvedValue({
+      totalScans: 9,
+      totalContributions: 0,
+      totalActivity: 9,
+    });
+    const { findByText } = await renderProfileScreen();
+
+    expect(await findByText("Falta 1 foto para el nivel 'Ayudante'.")).toBeTruthy();
+  });
+
   it('shows a maximum-rank message once the top tier is reached', async () => {
     mockGetImpactStats.mockResolvedValue({
       totalScans: 180,
