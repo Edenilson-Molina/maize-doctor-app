@@ -8,7 +8,7 @@ interface TopAppBarProps {
   onBack?: () => void;
 }
 
-export function TopAppBar({ title = 'DoctorMaiz', onBack }: TopAppBarProps) {
+export function TopAppBar({ title = 'DoctorMaíz', onBack }: TopAppBarProps) {
   const insets = useSafeAreaInsets();
 
   return (
@@ -18,7 +18,7 @@ export function TopAppBar({ title = 'DoctorMaiz', onBack }: TopAppBarProps) {
     >
       <View className="flex-row items-center">
         {onBack ? (
-          <Pressable onPress={onBack} className="mr-2" accessibilityLabel="Volver">
+          <Pressable onPress={onBack} className="mr-2 w-12 h-12 items-center justify-center" accessibilityLabel="Volver">
             <Icon name="arrow-left" size={24} color="#ffffff" />
           </Pressable>
         ) : null}

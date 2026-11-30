@@ -1,3 +1,5 @@
+import type { StatusKey } from './status';
+
 export type DiagnosisClass =
   | 'healthy'
   | 'common_rust'
@@ -23,101 +25,64 @@ export const DIAGNOSIS_CLASSES: DiagnosisClass[] = [
 
 export interface DiagnosisInfo {
   label: string;
-  description: string;
-  severity: 'none' | 'low' | 'medium' | 'high' | 'critical';
-  statusColor: string;
-  recommendations: string[];
+  looks: string;
+  scientificName: string | null;
+  status: StatusKey;
 }
 
 export const DIAGNOSIS_MAP: Record<DiagnosisClass, DiagnosisInfo> = {
   healthy: {
-    label: 'Sana',
-    description: 'Hoja sin signos visibles de enfermedad o deficiencia.',
-    severity: 'none',
-    statusColor: '#2d6a4f',
-    recommendations: [
-      'Continuar con el plan de fertilizacion actual.',
-      'Monitorear periodicamente para detectar cambios tempranos.',
-    ],
+    label: 'Hoja sana',
+    looks: 'Verde parejo, sin manchas',
+    scientificName: null,
+    status: 'ok',
   },
   common_rust: {
-    label: 'Roya Comun',
-    description: 'Puccinia sorghi — pustulas pequenas de color marron-rojizo en ambas caras de la hoja.',
-    severity: 'medium',
-    statusColor: '#d4a373',
-    recommendations: [
-      'Aplicar fungicida foliar a base de triazoles si la infeccion es temprana.',
-      'Considerar variedades resistentes para la proxima siembra. Confirmar con un especialista.',
-    ],
+    label: 'Roya',
+    looks: 'Granitos café rojizos en las dos caras de la hoja',
+    scientificName: 'Puccinia sorghi',
+    status: 'watch',
   },
   northern_corn_leaf_blight: {
-    label: 'Tizon Foliar del Norte',
-    description: 'Exserohilum turcicum — lesiones alargadas de color gris-verdoso en las hojas.',
-    severity: 'high',
-    statusColor: '#ba1a1a',
-    recommendations: [
-      'Aplicar fungicida de amplio espectro (estrobilurina + triazol).',
-      'Rotar cultivos y eliminar rastrojos infectados para reducir inoculo.',
-    ],
+    label: 'Tizón',
+    looks: 'Manchas grandes, largas y secas',
+    scientificName: 'Exserohilum turcicum',
+    status: 'act',
   },
   gray_leaf_spot: {
-    label: 'Mancha Gris de la Hoja',
-    description: 'Cercospora zeae-maydis — lesiones rectangulares grisaceas delimitadas por las nervaduras.',
-    severity: 'high',
-    statusColor: '#ba1a1a',
-    recommendations: [
-      'Aplicar fungicida foliar preventivo en etapas tempranas.',
-      'Mejorar el drenaje y espaciamiento entre plantas para reducir humedad foliar.',
-    ],
+    label: 'Mancha gris',
+    looks: 'Rayas grises entre las venas',
+    scientificName: 'Cercospora zeae-maydis',
+    status: 'act',
   },
   lethal_necrosis: {
-    label: 'Necrosis Letal del Maiz',
-    description: 'MLN (MCMV + SCMV) — marchitez progresiva, necrosis desde el apice hacia la base.',
-    severity: 'critical',
-    statusColor: '#ba1a1a',
-    recommendations: [
-      'No existe tratamiento quimico efectivo. Eliminar plantas infectadas para evitar propagacion.',
-      'Usar semilla certificada libre de virus y controlar vectores (trips, afidos). Consultar con autoridad fitosanitaria.',
-    ],
+    label: 'Necrosis letal',
+    looks: 'La planta se seca desde la punta',
+    scientificName: 'MCMV y SCMV',
+    status: 'act',
   },
   fall_armyworm: {
-    label: 'Gusano Cogollero',
-    description: 'Spodoptera frugiperda — daño de alimentacion en el cogollo con presencia de excremento.',
-    severity: 'high',
-    statusColor: '#ba1a1a',
-    recommendations: [
-      'Aplicar insecticida biologico (Bacillus thuringiensis) o quimico selectivo en etapas larvales tempranas.',
-      'Implementar monitoreo con trampas de feromonas para deteccion temprana.',
-    ],
+    label: 'Gusano cogollero',
+    looks: 'Hojas comidas y excremento en el cogollo',
+    scientificName: 'Spodoptera frugiperda',
+    status: 'act',
   },
   nitrogen_deficiency: {
-    label: 'Deficiencia de Nitrogeno',
-    description: 'Clorosis en forma de V desde la punta de las hojas inferiores.',
-    severity: 'medium',
-    statusColor: '#d4a373',
-    recommendations: [
-      'Aplicar fertilizante nitrogenado (urea o sulfato de amonio) en dosis fraccionada.',
-      'Realizar analisis de suelo para ajustar el plan de fertilizacion. Confirmar con un especialista.',
-    ],
+    label: 'Falta de nitrógeno',
+    looks: 'Amarillo en forma de V desde la punta',
+    scientificName: null,
+    status: 'watch',
   },
   phosphorus_deficiency: {
-    label: 'Deficiencia de Fosforo',
-    description: 'Coloracion purpura-rojiza en hojas inferiores y crecimiento lento.',
-    severity: 'medium',
-    statusColor: '#d4a373',
-    recommendations: [
-      'Aplicar fertilizante fosforado (superfosfato triple o DAP) cerca de la raiz.',
-      'Verificar pH del suelo — la disponibilidad de fosforo se reduce en suelos muy acidos o alcalinos. Confirmar con un especialista.',
-    ],
+    label: 'Falta de fósforo',
+    looks: 'Hoja morada',
+    scientificName: null,
+    status: 'watch',
   },
   potassium_deficiency: {
-    label: 'Deficiencia de Potasio',
-    description: 'Clorosis y necrosis marginal en hojas inferiores, comenzando desde los bordes.',
-    severity: 'medium',
-    statusColor: '#d4a373',
-    recommendations: [
-      'Aplicar cloruro de potasio (KCl) o sulfato de potasio (K2SO4).',
-      'Evitar exceso de nitrogeno sin potasio complementario para mantener el balance nutricional. Confirmar con un especialista.',
-    ],
+    label: 'Falta de potasio',
+    looks: 'La orilla de la hoja se pone amarilla y se seca',
+    scientificName: null,
+    status: 'watch',
   },
 };

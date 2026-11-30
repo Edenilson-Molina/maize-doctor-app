@@ -1,8 +1,10 @@
-import { useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, Text, View } from 'react-native';
-import { CameraView, useCameraPermissions, type CameraType, type FlashMode } from 'expo-camera';
+import { useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
+import { CameraView, useCameraPermissions, type FlashMode } from 'expo-camera';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import * as ImagePicker from 'expo-image-picker';
+import * as SecureStore from 'expo-secure-store';
+import { FramingExamples } from '@/components/FramingExamples';
 import { Icon } from '@/components/Icon';
 import { LeafOverlay } from './LeafOverlay';
 import { savePhotoFile } from '@/data/scanStorage';
@@ -17,9 +19,10 @@ import { getLatestWeather } from '@/services/weather/weatherService';
 
 type Props = NativeStackScreenProps<ScanStackParamList, 'ScanCamera'>;
 
+const HELP_SEEN_KEY = 'doctor_maiz_camera_help_seen';
+
 export function ScanScreen({ navigation }: Props) {
   const [permission, requestPermission] = useCameraPermissions();
-  const [facing, setFacing] = useState<CameraType>('back');
   const [flash, setFlash] = useState<FlashMode>('off');
   const [isSaving, setIsSaving] = useState(false);
   const [scanError, setScanError] = useState(false);
@@ -27,7 +30,21 @@ export function ScanScreen({ navigation }: Props) {
     width: 0,
     height: 0,
   });
+  const [isHelpVisible, setIsHelpVisible] = useState(false);
   const cameraRef = useRef<CameraView>(null);
+
+  useEffect(() => {
+    SecureStore.getItemAsync(HELP_SEEN_KEY)
+      .then((seen) => setIsHelpVisible(!seen))
+      .catch((error) => logger.warn('No se pudo leer si la ayuda ya se vio', error));
+  }, []);
+
+  function closeHelp() {
+    setIsHelpVisible(false);
+    SecureStore.setItemAsync(HELP_SEEN_KEY, '1').catch((error) =>
+      logger.warn('No se pudo recordar que la ayuda ya se vio', error),
+    );
+  }
 
   async function persistScan(imageUri: string, coords?: Coordinates | null) {
     setIsSaving(true);
@@ -179,18 +196,18 @@ export function ScanScreen({ navigation }: Props) {
   if (!permission.granted) {
     return (
       <View className="flex-1 bg-background items-center justify-center px-container-padding">
-        <Icon name="camera-off" size={48} color="#717973" />
+        <Icon name="camera-off" size={48} color="#414844" />
         <Text className="font-hanken-semibold text-headline-md text-on-surface mt-stack-sm text-center">
           Acceso a la cámara requerido
         </Text>
-        <Text className="font-inter text-body-md text-on-surface-variant mt-2 text-center">
-          DoctorMaiz necesita la cámara para escanear hojas de maíz.
+        <Text className="font-body text-body-md text-on-surface-variant mt-2 text-center">
+          DoctorMaíz necesita la cámara para escanear hojas de maíz.
         </Text>
         <Pressable
           onPress={requestPermission}
           className="bg-primary-container rounded-full px-8 py-3 mt-stack-md"
         >
-          <Text className="font-inter font-medium text-on-primary-container">
+          <Text className="font-body font-medium text-white">
             Permitir acceso a la cámara
           </Text>
         </Pressable>
@@ -203,7 +220,7 @@ export function ScanScreen({ navigation }: Props) {
       <CameraView
         ref={cameraRef}
         style={{ flex: 1 }}
-        facing={facing}
+        facing="back"
         flash={flash}
         onLayout={(e) => {
           const { width, height } = e.nativeEvent.layout;
@@ -211,66 +228,54 @@ export function ScanScreen({ navigation }: Props) {
         }}
       >
         <View className="flex-1 items-center justify-center">
-          <LeafOverlay />
+          <LeafOverlay isAnalyzing={isSaving} />
         </View>
 
-        {/* Banner superior de instrucciones */}
-        <View className="absolute top-6 left-container-padding right-28">
-          <View className="bg-black/60 px-4 py-2.5 rounded-xl border border-white/15">
-            <Text className="font-hanken-semibold text-label-md text-white">
-              Primer plano de una hoja
-            </Text>
-            <Text className="font-inter text-[12px] text-white/80 mt-0.5">
-              Acérquese a 20–30 cm y llene el marco. Evite suelo o sombras.
+        <View className="absolute top-4 left-container-padding right-24">
+          <View className="bg-black/75 px-4 py-3 rounded-xl">
+            <Text className="font-hanken-semibold text-body-lg text-white">
+              Acérquese hasta que la hoja llene la pantalla
             </Text>
           </View>
         </View>
 
-        <View className="absolute top-6 right-container-padding gap-stack-sm">
-          <Pressable
+        <View className="absolute top-4 right-3 gap-stack-sm">
+          <CameraButton
+            icon={flash === 'off' ? 'flash-off' : 'flash'}
+            title="Luz"
             onPress={() => setFlash((current) => (current === 'off' ? 'on' : 'off'))}
-            className="w-12 h-12 rounded-full bg-black/30 border border-white/20 items-center justify-center"
-          >
-            <Icon name={flash === 'off' ? 'flash-off' : 'flash'} size={22} color="#ffffff" />
-          </Pressable>
-          <Pressable
-            onPress={() => setFacing((current) => (current === 'back' ? 'front' : 'back'))}
-            className="w-12 h-12 rounded-full bg-black/30 border border-white/20 items-center justify-center"
-          >
-            <Icon name="camera-flip" size={22} color="#ffffff" />
-          </Pressable>
+          />
+          <CameraButton icon="help-circle-outline" title="Ayuda" onPress={() => setIsHelpVisible(true)} />
         </View>
 
-        <View className="absolute bottom-32 left-0 right-0 items-center px-container-padding">
-          <View className="bg-black/70 px-5 py-2 rounded-full border border-white/10">
-            <Text className="font-label-md text-label-md text-white text-center">
-              {isSaving
-                ? 'Analizando hoja…'
-                : scanError
-                  ? 'No se pudo analizar la foto. Intente de nuevo.'
-                  : 'Llene el marco guía con la hoja'}
-            </Text>
+        {isSaving || scanError ? (
+          <View className="absolute bottom-36 left-0 right-0 items-center px-container-padding">
+            <View className="bg-black/80 px-5 py-3 rounded-2xl">
+              <Text className="font-body text-body-lg text-white text-center">
+                {isSaving ? 'Analizando hoja…' : 'No se pudo. Tome la foto otra vez con más luz.'}
+              </Text>
+            </View>
           </View>
-        </View>
+        ) : null}
 
-        <View className="absolute bottom-0 left-0 right-0 h-32 flex-row items-center justify-around px-container-padding">
+        <View className="absolute bottom-0 left-0 right-0 h-32 flex-row items-center justify-around px-container-padding bg-black/40">
           <Pressable
             onPress={handlePickFromGallery}
             disabled={isSaving}
+            accessibilityRole="button"
             accessibilityLabel="Elegir de galería"
-            className="items-center gap-1"
+            className="w-20 items-center gap-1"
           >
-            <View className="w-12 h-12 rounded-xl border border-white/40 items-center justify-center">
-              <Icon name="image-multiple" size={22} color="#ffffff" />
+            <View className="w-12 h-12 rounded-xl border border-white/60 items-center justify-center">
+              <Icon name="image-multiple" size={24} color="#ffffff" />
             </View>
-            <Text className="font-label-md text-[10px] uppercase tracking-widest text-white/80">
-              Galería
-            </Text>
+            <Text className="font-body text-label-md text-white">Mis fotos</Text>
           </Pressable>
 
           <Pressable
             onPress={handleCapture}
             disabled={isSaving}
+            accessibilityRole="button"
             accessibilityLabel="Tomar foto"
             className="w-20 h-20 rounded-full border-4 border-white items-center justify-center"
           >
@@ -281,9 +286,57 @@ export function ScanScreen({ navigation }: Props) {
             )}
           </Pressable>
 
-          <View className="w-12 h-12" />
+          <View className="w-20" />
         </View>
       </CameraView>
+
+      {isHelpVisible ? (
+        <View className="absolute inset-0 bg-black/85">
+          <ScrollView
+            contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 20 }}
+          >
+            <View className="bg-surface-container-lowest rounded-2xl p-stack-md gap-stack-md">
+              <Text className="font-hanken-bold text-headline-md text-on-surface text-center">
+                ¿Cómo tomar la foto?
+              </Text>
+              <FramingExamples />
+              <Text className="font-body text-body-lg text-on-surface text-center">
+                Acérquese hasta que la hoja llene la pantalla y busque buena luz.
+              </Text>
+              <Pressable
+                onPress={closeHelp}
+                accessibilityRole="button"
+                accessibilityLabel="Entendido"
+                className="bg-primary rounded-full min-h-touch-target py-3 items-center justify-center"
+              >
+                <Text className="font-hanken-semibold text-body-lg text-on-primary">Entendido</Text>
+              </Pressable>
+            </View>
+          </ScrollView>
+        </View>
+      ) : null}
     </View>
+  );
+}
+
+function CameraButton({
+  icon,
+  title,
+  onPress,
+}: {
+  icon: 'flash' | 'flash-off' | 'help-circle-outline';
+  title: string;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={title}
+      className="w-16 min-h-touch-target py-1 rounded-2xl bg-black/60 items-center justify-center"
+    >
+      <Icon name={icon} size={24} color="#ffffff" />
+      <Text className="font-body text-label-md text-white">{title}</Text>
+    </Pressable>
   );
 }

@@ -156,6 +156,30 @@ jobs:
           fi
           echo "Bundle verificado: apunta a produccion, sin motor mock, con cliente de actualizaciones."
 
+      - name: Upload APK to the API
+        id: upload
+        env:
+          API_URL: ${{ vars.API_URL || 'https://api.maize-doctor.deras.dev' }}
+          ADMIN_TOKEN: ${{ secrets.RELEASE_ADMIN_TOKEN }}
+          APK_PATH: ${{ steps.apk.outputs.path }}
+        run: |
+          if [ -z "$ADMIN_TOKEN" ]; then
+            echo "::warning::Sin RELEASE_ADMIN_TOKEN: el APK no se subio a la API."
+            exit 0
+          fi
+
+          STATUS=$(curl -sS -o upload.json -w '%{http_code}' \
+            -X POST "$API_URL/app-releases/files" \
+            -H "Authorization: Bearer $ADMIN_TOKEN" \
+            -F "file=@$APK_PATH;type=application/vnd.android.package-archive")
+
+          echo "HTTP $STATUS"
+          cat upload.json
+          if [ "$STATUS" != "201" ]; then
+            echo "::error::La API rechazo el APK (HTTP $STATUS)"
+            exit 1
+          fi
+
       - name: Publish GitHub release
         id: release
         uses: softprops/action-gh-release@v2
@@ -176,7 +200,7 @@ jobs:
         env:
           API_URL: ${{ vars.API_URL || 'https://api.maize-doctor.deras.dev' }}
           ADMIN_TOKEN: ${{ secrets.RELEASE_ADMIN_TOKEN }}
-          DOWNLOAD_URL: https://github.com/${{ github.repository }}/releases/download/${{ steps.version.outputs.tag }}/${{ steps.version.outputs.apk }}
+          DOWNLOAD_URL: ${{ vars.API_URL || 'https://api.maize-doctor.deras.dev' }}/app-releases/files/${{ steps.version.outputs.apk }}
           MIN_SUPPORTED: ${{ inputs.min_supported_version_code || '1' }}
           VERSION_NAME: ${{ steps.version.outputs.name }}
           VERSION_CODE: ${{ steps.version.outputs.code }}
@@ -215,7 +239,7 @@ jobs:
       - name: Summary
         if: always()
         env:
-          DOWNLOAD_URL: https://github.com/${{ github.repository }}/releases/download/${{ steps.version.outputs.tag }}/${{ steps.version.outputs.apk }}
+          DOWNLOAD_URL: ${{ vars.API_URL || 'https://api.maize-doctor.deras.dev' }}/app-releases/files/${{ steps.version.outputs.apk }}
         run: |
           {
             echo "## APK ${{ steps.version.outputs.name }} (${{ steps.version.outputs.code }})"

@@ -15,6 +15,7 @@ import { ScanResult } from '@/screens/scan/ScanResult';
 import { HistoryScreen } from '@/screens/history/HistoryScreen';
 import { ScanDetail } from '@/screens/history/ScanDetail';
 import { ProfileScreen } from '@/screens/profile/ProfileScreen';
+import { LicensesScreen } from '@/screens/profile/LicensesScreen';
 import type {
   AuthStackParamList,
   AppTabParamList,
@@ -119,6 +120,14 @@ function AppTabsNavigator() {
         options={{ headerShown: false }}
       />
       <AppTabs.Screen name="Profile" component={ProfileScreen} />
+      <AppTabs.Screen
+        name="Licenses"
+        component={LicensesScreen}
+        options={({ navigation }) => ({
+          tabBarButton: () => null,
+          header: () => <TopAppBar onBack={() => navigation.navigate('Profile')} />,
+        })}
+      />
       <AppTabs.Screen
         name="Auth"
         component={AuthNavigator}

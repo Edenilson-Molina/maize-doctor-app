@@ -221,3 +221,22 @@ export function relativeMahalanobisDistance(
   const backgroundDistance = mahalanobisDistance(reduced, [backgroundMean], backgroundInvCovariance);
   return classDistance - backgroundDistance;
 }
+
+/**
+ * Puntua cuanto se aleja una imagen de una hoja de maiz con un filtro lineal sobre las
+ * caracteristicas de una etapa intermedia del modelo, calibrado por
+ * `maize-doctor-classifier/scripts/pipeline/train_leaf_gate.py`.
+ *
+ * @param {Float32Array} features Tercera salida del modelo, sin normalizar.
+ * @param {Float32Array} weights Pesos del filtro, misma longitud que `features`.
+ * @param {number} bias Termino independiente del filtro.
+ * @returns {number} Puntuacion; mayor significa menos parecida a una hoja de maiz.
+ */
+export function leafGateScore(features: Float32Array, weights: Float32Array, bias: number): number {
+  const normalized = l2Normalize(features);
+  let score = bias;
+  for (let i = 0; i < normalized.length; i++) {
+    score += weights[i] * normalized[i];
+  }
+  return score;
+}

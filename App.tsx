@@ -12,13 +12,9 @@ import {
   HankenGrotesk_700Bold,
 } from '@expo-google-fonts/hanken-grotesk';
 import {
-  Inter_400Regular,
-  Inter_500Medium,
-} from '@expo-google-fonts/inter';
-import {
-  JetBrainsMono_400Regular,
-  JetBrainsMono_500Medium,
-} from '@expo-google-fonts/jetbrains-mono';
+  AtkinsonHyperlegible_400Regular,
+  AtkinsonHyperlegible_700Bold,
+} from '@expo-google-fonts/atkinson-hyperlegible';
 import { AuthProvider } from '@/auth/AuthContext';
 import { RootNavigator } from '@/navigation/RootNavigator';
 import { startSyncListener } from '@/api/syncQueue';
@@ -32,10 +28,9 @@ export default function App() {
     HankenGrotesk: HankenGrotesk_400Regular,
     HankenGrotesk_600SemiBold,
     HankenGrotesk_700Bold,
-    Inter: Inter_400Regular,
-    Inter_500Medium,
-    JetBrainsMono: JetBrainsMono_400Regular,
-    JetBrainsMono_500Medium,
+    AtkinsonHyperlegible: AtkinsonHyperlegible_400Regular,
+    AtkinsonHyperlegible_400Regular,
+    AtkinsonHyperlegible_700Bold,
   });
 
   useEffect(() => {

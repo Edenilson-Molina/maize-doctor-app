@@ -12,6 +12,21 @@ const mockWeather: WeatherData = {
 };
 
 describe('AgroclimaticModal', () => {
+  it('shows no advice without real data', async () => {
+    const { findByText, queryByText } = await render(
+      <AgroclimaticModal
+        visible
+        onClose={jest.fn()}
+        selectedMetric="temperature"
+        weather={{ ...mockWeather, source: 'offline_default' }}
+      />,
+    );
+
+    expect(await findByText('Sin dato')).toBeTruthy();
+    expect(queryByText('25 °C')).toBeNull();
+    expect(queryByText('Qué hacer')).toBeNull();
+  });
+
   it('renders modal with guidance and switches tabs', async () => {
     const handleClose = jest.fn();
     const { findByText, findByTestId, findAllByText } = await render(
@@ -23,17 +38,17 @@ describe('AgroclimaticModal', () => {
       />
     );
 
-    expect(await findByText('Criterio Agroclimático')).toBeTruthy();
+    expect(await findByText('¿Cómo está el tiempo para su maíz?')).toBeTruthy();
     expect(await findByText('25 °C')).toBeTruthy();
-    expect(await findByText(/Puccinia sorghi/i)).toBeTruthy();
+    expect((await findAllByText(/roya/i)).length).toBeGreaterThan(0);
 
     // Switch to Wind tab
     const windTab = await findByTestId('tab-wind');
     await fireEvent.press(windTab);
 
     expect(await findByText('18 km/h')).toBeTruthy();
-    const elementsWithDeriva = await findAllByText(/deriva/i);
-    expect(elementsWithDeriva.length).toBeGreaterThan(0);
+    const elementsAboutWind = await findAllByText(/viento/i);
+    expect(elementsAboutWind.length).toBeGreaterThan(0);
 
     // Close button
     const closeBtn = await findByTestId('close-agroclimatic-modal');

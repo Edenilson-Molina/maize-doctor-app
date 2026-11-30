@@ -54,11 +54,25 @@ async function renderLoginScreen() {
 describe('LoginScreen', () => {
   it('renders all expected elements', async () => {
     const { getByText } = await renderLoginScreen();
-    expect(getByText('Iniciar Sesion')).toBeTruthy();
-    expect(getByText('Correo Electronico')).toBeTruthy();
+    expect(getByText('Iniciar sesión')).toBeTruthy();
+    expect(getByText('Correo electrónico')).toBeTruthy();
     expect(getByText('Entrar')).toBeTruthy();
-    expect(getByText('¿Olvido su contraseña?')).toBeTruthy();
     expect(getByText('Crear una cuenta nueva')).toBeTruthy();
+  });
+
+  it('says an account is not needed to review leaves', async () => {
+    const { getByText } = await renderLoginScreen();
+
+    expect(getByText('No necesita cuenta para revisar sus hojas.')).toBeTruthy();
+  });
+
+  it('does not offer or claim anything it cannot do', async () => {
+    const { queryByText } = await renderLoginScreen();
+
+    expect(queryByText('¿Olvido su contraseña?')).toBeNull();
+    expect(queryByText('Sistema en linea')).toBeNull();
+    expect(queryByText('RESILIENCIA & PRECISION')).toBeNull();
+    expect(queryByText(/© 2024/)).toBeNull();
   });
 
   it('shows validation errors when submitting empty form', async () => {
@@ -66,7 +80,7 @@ describe('LoginScreen', () => {
 
     fireEvent.press(getByText('Entrar'));
 
-    expect(await findByText('El correo es requerido.')).toBeTruthy();
-    expect(await findByText('La contraseña es requerida.')).toBeTruthy();
+    expect(await findByText('Escriba su correo.')).toBeTruthy();
+    expect(await findByText('Escriba su contraseña.')).toBeTruthy();
   });
 });

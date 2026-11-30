@@ -3,17 +3,17 @@ import { describeSyncOutcome, toneForOutcome } from './syncMessages';
 describe('describeSyncOutcome', () => {
   it('confirms the upload when everything synced', () => {
     const message = describeSyncOutcome({ status: 'synced', synced: 1, failed: 0 });
-    expect(message.title).toBe('Guardado y sincronizado');
+    expect(message.title).toBe('Guardado y enviado');
   });
 
   it('tells the user to sign in when there is no session', () => {
     const message = describeSyncOutcome({ status: 'unauthenticated', synced: 0, failed: 0 });
-    expect(message.body).toContain('Inicia sesión');
+    expect(message.body).toContain('Inicie sesión');
   });
 
   it('makes clear the record is kept on device when offline', () => {
     const message = describeSyncOutcome({ status: 'offline', synced: 0, failed: 0 });
-    expect(message.body).toContain('se enviará cuando vuelvas a tener internet');
+    expect(message.body).toContain('se enviará cuando vuelva a tener internet');
   });
 
   it('reports both counts on a partial sync', () => {

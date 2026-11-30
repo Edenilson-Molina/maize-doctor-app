@@ -1,19 +1,15 @@
 import { useEffect, useState } from 'react';
-import {
-  ActivityIndicator,
-  Image,
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { DIAGNOSIS_CLASSES, DIAGNOSIS_MAP, type DiagnosisClass } from '@/content/diagnosis';
+import { DIAGNOSIS_MAP, type DiagnosisClass } from '@/content/diagnosis';
 import { AppDialog, type DialogTone } from '@/components/AppDialog';
-import { ChipPicker } from '@/components/ChipPicker';
-import { SeverityGuide } from '@/components/SeverityGuide';
+import { ClassPhotoCard } from '@/components/ClassPhotoCard';
+import { ClassPicker } from '@/components/ClassPicker';
+import { DiagnosisSummary } from '@/components/DiagnosisSummary';
 import { Icon } from '@/components/Icon';
+import { ScanFacts } from '@/components/ScanFacts';
+import { SeverityGuide } from '@/components/SeverityGuide';
+import { certaintyOf } from '@/content/certainty';
 import { getScanById } from '@/data/queries/scanQueries';
 import { getMockScans } from '@/data/mockData';
 import { createCorrection, observeCorrectionsForScan } from '@/data/queries/correctionQueries';
@@ -25,21 +21,10 @@ import type { HistoryStackParamList } from '@/navigation/types';
 
 type Props = NativeStackScreenProps<HistoryStackParamList, 'ScanDetail'>;
 
-const OBSERVED_LABEL_OPTIONS = DIAGNOSIS_CLASSES.map((c) => ({
-  key: c,
-  label: DIAGNOSIS_MAP[c].label,
-}));
-
 export function ScanDetail({ route }: Props) {
   const { scanId } = route.params;
   const [scan, setScan] = useState<Scan | null>(null);
   const [corrections, setCorrections] = useState<Correction[]>([]);
-  const [note, setNote] = useState('');
-  const [observedLabel, setObservedLabel] = useState<DiagnosisClass | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [dialog, setDialog] = useState<{ title: string; body: string; tone: DialogTone } | null>(
-    null,
-  );
 
   useEffect(() => {
     getScanById(scanId)
@@ -47,16 +32,7 @@ export function ScanDetail({ route }: Props) {
       .catch(() => {
         const found = getMockScans().find((m) => m.id === scanId);
         if (found) {
-          setScan({
-            id: found.id,
-            imageUri: found.imageUri,
-            label: found.label,
-            confidence: found.confidence,
-            lat: found.lat,
-            lon: found.lon,
-            temperature: found.temperature,
-            humidity: found.humidity,
-          } as unknown as Scan);
+          setScan({ ...found, createdAt: new Date(found.createdAt) } as unknown as Scan);
         }
       });
     const subscription = observeCorrectionsForScan(scanId).subscribe(setCorrections);
@@ -71,11 +47,70 @@ export function ScanDetail({ route }: Props) {
     );
   }
 
-  const info = DIAGNOSIS_MAP[scan.label ?? 'healthy'];
+  const label = scan.label ?? 'healthy';
   const latestCorrection = corrections[0] ?? null;
+
+  return (
+    <ScrollView
+      className="flex-1 bg-background"
+      contentContainerClassName="px-container-padding pb-6"
+    >
+      <DiagnosisSummary
+        imageUri={scan.imageUri}
+        label={label}
+        confidence={scan.confidence}
+        distribution={scan.distribution}
+      />
+      <SeverityGuide label={label} isUnsure={scan.confidence !== null && certaintyOf(scan.confidence).key === 'low'} />
+      {latestCorrection ? (
+        <ReportState correction={latestCorrection} />
+      ) : (
+        <ReportForm scanId={scanId} />
+      )}
+      <ScanFacts
+        label={label}
+        createdAt={scan.createdAt}
+        temperature={scan.temperature}
+        humidity={scan.humidity}
+        hasPlace={scan.lat !== null && scan.lon !== null}
+      />
+    </ScrollView>
+  );
+}
+
+function ReportState({ correction }: { correction: Correction }) {
+  const date = correction.createdAt.toLocaleDateString('es-SV', {
+    day: 'numeric',
+    month: 'long',
+  });
+
+  return (
+    <View className="bg-surface-container rounded-xl p-4 border border-surface-dim mt-stack-md flex-row items-center gap-3">
+      <Icon name="flag" size={24} color="#1f5c40" />
+      <View className="flex-1">
+        <Text className="font-hanken-semibold text-body-lg text-on-surface">Su aviso</Text>
+        <Text className="font-body text-body-md text-on-surface-variant">{date}</Text>
+      </View>
+      <Text className="font-hanken-semibold text-body-md text-on-surface">
+        {correction.status === 'pending' ? 'Guardado' : 'Revisado'}
+      </Text>
+    </View>
+  );
+}
+
+function ReportForm({ scanId }: { scanId: string }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [note, setNote] = useState('');
+  const [observedLabel, setObservedLabel] = useState<DiagnosisClass | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isConfirming, setIsConfirming] = useState(false);
+  const [dialog, setDialog] = useState<{ title: string; body: string; tone: DialogTone } | null>(
+    null,
+  );
 
   async function handleSubmit() {
     if (!observedLabel || isSubmitting) return;
+    setIsConfirming(false);
     setIsSubmitting(true);
     try {
       await createCorrection({ scanId, observedLabel, note: note.trim() || null });
@@ -97,161 +132,72 @@ export function ScanDetail({ route }: Props) {
   }
 
   return (
-    <ScrollView
-      className="flex-1 bg-background"
-      contentContainerClassName="px-container-padding pb-6"
-    >
-      <View className="mt-stack-sm rounded-xl overflow-hidden border border-surface-variant shadow-sm">
-        <Image
-          source={{ uri: scan.imageUri }}
-          style={{ width: '100%', height: 256 }}
-          resizeMode="cover"
-        />
-        <View
-          className="absolute top-0 left-0 right-0 h-1"
-          style={{ backgroundColor: info.statusColor }}
-        />
-      </View>
-
-      <View className="flex-row justify-between items-start mt-stack-sm">
-        <View>
+    <View className="mt-stack-md">
+      {!isOpen ? (
+        <Pressable
+          onPress={() => setIsOpen(true)}
+          accessibilityRole="button"
+          accessibilityLabel="¿No es correcto?"
+          className="rounded-full border-2 border-primary min-h-touch-target py-3 items-center justify-center flex-row gap-2"
+        >
+          <Icon name="flag-outline" size={22} color="#012d1d" />
+          <Text className="font-hanken-semibold text-body-lg text-primary">¿No es correcto?</Text>
+        </Pressable>
+      ) : (
+        <View className="bg-surface-container-lowest rounded-xl p-stack-sm border border-surface-variant gap-stack-sm">
           <Text className="font-hanken-semibold text-headline-sm text-on-surface">
-            {info.label}
+            ¿Qué tiene la hoja?
           </Text>
-          <Text className="font-inter text-body-md text-on-surface-variant">
-            {info.description}
-          </Text>
-          {scan.lat !== null && scan.lon !== null && (
-            <View className="flex-row items-center gap-1 mt-1">
-              <Icon name="map-marker" size={14} color="#717973" />
-              <Text className="font-jetbrains text-[11px] text-on-surface-variant">
-                GPS: {scan.lat.toFixed(4)}, {scan.lon.toFixed(4)}
-              </Text>
-            </View>
-          )}
-        </View>
-        {scan.confidence !== null ? (
-          <View className="bg-surface-container-high rounded-full px-3 py-1.5 flex-row items-center gap-1">
-            <Icon name="memory" size={16} color="#012d1d" />
-            <Text className="font-jetbrains text-label-md text-primary">
-              {Math.round(scan.confidence * 100)}% Confianza
-            </Text>
-          </View>
-        ) : null}
-      </View>
-
-      <View className="flex-row gap-base mt-stack-sm">
-        <EnvironmentTile icon="water-percent" label="Humedad Lote" value={scan.humidity} unit="%" />
-        <EnvironmentTile
-          icon="thermometer"
-          label="Temp. Media"
-          value={scan.temperature}
-          unit="°C"
-        />
-      </View>
-
-      <SeverityGuide label={scan.label ?? 'healthy'} />
-
-      {!latestCorrection ? (
-        <View className="bg-secondary-container/20 rounded-xl p-stack-sm border border-secondary-container mt-stack-md gap-stack-sm">
-          <View className="flex-row items-center gap-2">
-            <Icon name="comment-question-outline" size={22} color="#7d562d" />
-            <Text className="font-hanken-semibold text-headline-sm text-on-surface">
-              ¿Dudas con el resultado?
-            </Text>
-          </View>
-          <Text className="font-inter text-body-md text-on-surface-variant">
-            Si el diagnóstico automático no coincide con su observación en campo, reporte un posible
-            falso positivo para mejorar la precisión del modelo.
-          </Text>
+          <ClassPicker selected={observedLabel} onSelect={setObservedLabel} />
           <TextInput
-            className="bg-surface-container-lowest border border-outline-variant rounded-lg p-3 font-inter text-body-md text-on-surface"
-            placeholder="Ej: Las pústulas parecen diferentes, o hay presencia de insectos no detectados..."
-            placeholderTextColor="#717973"
+            className="bg-surface-container-lowest border border-outline rounded-lg p-3 font-body text-body-md text-on-surface"
+            placeholder="Si quiere, cuéntenos más"
+            placeholderTextColor="#414844"
             value={note}
             onChangeText={setNote}
             multiline
             numberOfLines={3}
             textAlignVertical="top"
           />
-          <Text className="font-jetbrains text-label-md text-on-surface">
-            ¿Qué observó en campo?
-          </Text>
-          <ChipPicker
-            options={OBSERVED_LABEL_OPTIONS}
-            selectedKey={observedLabel}
-            onSelect={(key) => setObservedLabel(key as DiagnosisClass)}
-          />
           <Pressable
-            onPress={handleSubmit}
+            onPress={() => setIsConfirming(true)}
             disabled={!observedLabel || isSubmitting}
-            accessibilityLabel="Enviar Retroalimentación"
-            className="bg-primary rounded-full h-touch-target items-center justify-center flex-row gap-2 mt-2"
+            accessibilityRole="button"
+            accessibilityLabel="Enviar aviso"
+            accessibilityState={{ disabled: !observedLabel || isSubmitting }}
+            className="bg-primary rounded-full min-h-touch-target py-3 items-center justify-center flex-row gap-2"
             style={{ opacity: !observedLabel || isSubmitting ? 0.5 : 1 }}
           >
             {isSubmitting ? (
               <ActivityIndicator color="#ffffff" />
             ) : (
               <>
-                <Icon name="send" size={18} color="#ffffff" />
-                <Text className="font-jetbrains text-label-md text-on-primary">
-                  Enviar Retroalimentación
+                <Icon name="send" size={20} color="#ffffff" />
+                <Text className="font-hanken-semibold text-body-lg text-on-primary">
+                  {observedLabel ? 'Enviar aviso' : 'Falta elegir qué tiene la hoja'}
                 </Text>
               </>
             )}
           </Pressable>
-          <Text className="text-xs text-center text-on-surface-variant font-inter">
-            Un agrónomo humano revisará la imagen y enviará un veredicto final.
-          </Text>
-        </View>
-      ) : (
-        <View className="bg-surface-container rounded-lg p-3 border border-surface-dim mt-stack-md flex-row items-center justify-between">
-          <View className="flex-row items-center gap-2">
-            <Icon name="timer-sand" size={20} color="#7d562d" />
-            <Text className="font-jetbrains text-label-md text-on-surface font-semibold">
-              Estado de Validación
-            </Text>
-          </View>
-          <Text className="bg-secondary-container text-xs font-jetbrains font-bold uppercase tracking-wider px-2 py-1 rounded text-on-secondary-container">
-            {latestCorrection.status === 'pending' ? 'Pendiente' : 'Revisado'}
+          <Text className="font-body text-body-md text-on-surface-variant text-center">
+            Su aviso queda guardado y nos ayuda a mejorar la app.
           </Text>
         </View>
       )}
-
-      <View className="bg-surface-container-lowest rounded-xl p-stack-sm shadow-sm border border-surface-variant mt-stack-md">
-        <Text className="font-hanken-semibold text-headline-sm text-on-surface mb-stack-sm">
-          Historial del Registro
-        </Text>
-        <TimelineEvent
-          icon="robot-outline"
-          title={`IA diagnosticó ${info.label}`}
-          time={formatDateTime(scan.createdAt)}
-        />
-        {latestCorrection ? (
-          <TimelineEvent
-            icon="flag"
-            title="Agricultor reportó duda"
-            time={formatDateTime(latestCorrection.createdAt)}
-          />
-        ) : null}
-        {latestCorrection?.status === 'pending' ? (
-          <TimelineEvent
-            icon="timer-sand"
-            title="Esperando revisión de experto"
-            time="En proceso..."
-            muted
-            last
-          />
-        ) : null}
-        {latestCorrection?.status === 'reviewed' ? (
-          <TimelineEvent
-            icon="check-decagram"
-            title="Revisado por un experto"
-            time="Completado"
-            last
-          />
-        ) : null}
-      </View>
+      {observedLabel ? (
+        <AppDialog
+          visible={isConfirming}
+          title="¿Enviar su aviso?"
+          body={`Usted eligió: ${DIAGNOSIS_MAP[observedLabel].label}.`}
+          confirmLabel="Sí, enviar"
+          onDismiss={handleSubmit}
+          onCancel={() => setIsConfirming(false)}
+        >
+          <View className="flex-row mt-3">
+            <ClassPhotoCard label={observedLabel} />
+          </View>
+        </AppDialog>
+      ) : null}
       <AppDialog
         visible={dialog !== null}
         title={dialog?.title ?? ''}
@@ -259,65 +205,6 @@ export function ScanDetail({ route }: Props) {
         tone={dialog?.tone ?? 'info'}
         onDismiss={() => setDialog(null)}
       />
-    </ScrollView>
-  );
-}
-
-function EnvironmentTile({
-  icon,
-  label,
-  value,
-  unit,
-}: {
-  icon: string;
-  label: string;
-  value: number | null;
-  unit: string;
-}) {
-  return (
-    <View className="flex-1 bg-surface-container-low rounded-lg p-3 flex-row items-center gap-3">
-      <Icon name={icon as never} size={20} color="#7d562d" />
-      <View>
-        <Text className="font-jetbrains text-[11px] text-on-surface-variant">{label}</Text>
-        <Text className="font-inter font-semibold text-body-md text-on-surface">
-          {value === null ? 'N/D' : `${value}${unit}`}
-        </Text>
-      </View>
     </View>
   );
-}
-
-function TimelineEvent({
-  icon,
-  title,
-  time,
-  muted = false,
-  last = false,
-}: {
-  icon: string;
-  title: string;
-  time: string;
-  muted?: boolean;
-  last?: boolean;
-}) {
-  return (
-    <View
-      className={`flex-row gap-3 items-start ${last ? '' : 'mb-4'}`}
-      style={{ opacity: muted ? 0.6 : 1 }}
-    >
-      <View className="w-6 h-6 rounded-full bg-primary-container items-center justify-center">
-        <Icon name={icon as never} size={14} color="#86af99" />
-      </View>
-      <View>
-        <Text className="font-jetbrains text-label-md font-bold text-on-surface">{title}</Text>
-        <Text className="text-xs text-on-surface-variant font-inter mt-0.5">{time}</Text>
-      </View>
-    </View>
-  );
-}
-
-function formatDateTime(date: Date): string {
-  const day = date.toLocaleDateString('es-SV', { day: 'numeric', month: 'short' });
-  const time = date.toLocaleTimeString('es-SV', { hour: '2-digit', minute: '2-digit' });
-  return `${day}, ${time}`;
 }

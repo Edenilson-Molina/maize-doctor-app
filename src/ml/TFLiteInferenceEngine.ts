@@ -5,10 +5,11 @@ import type { InferenceEngine, InferenceResult } from './InferenceEngine';
 import { preprocessImage } from './preprocessImage';
 import { preprocessImageWithSkia } from './preprocessImageSkia';
 import { measure, recordMetric } from '@/lib/metrics';
-import { isUnrecognized, relativeMahalanobisDistance, softmax } from './imageTensor';
+import { isUnrecognized, leafGateScore, relativeMahalanobisDistance, softmax } from './imageTensor';
 import { decodeBase64ToFloat32Array } from './base64';
 import labelsData from '../../assets/model/labels.json';
 import oodStatsData from '../../assets/model/ood_stats.json';
+import leafGateData from '../../assets/model/leaf_gate.json';
 
 const INPUT_SIZE = 224;
 const LABELS = labelsData.labels as DiagnosisClass[];
@@ -53,6 +54,13 @@ function loadOodStats(): OodStats {
 }
 
 const OOD_STATS = loadOodStats();
+
+const LEAF_GATE = {
+  featureDim: leafGateData.feature_dim,
+  weights: decodeBase64ToFloat32Array(leafGateData.weights_b64),
+  bias: leafGateData.bias,
+  threshold: leafGateData.threshold,
+};
 
 /**
  * Resolves the bundled .tflite model to a `file://` URI.
@@ -145,6 +153,15 @@ export class TFLiteInferenceEngine implements InferenceEngine {
           `modelo declara ${featuresLength} en su segundo output.`,
       );
     }
+
+    const gateOutput = model.outputs[2];
+    const gateLength = gateOutput?.shape[gateOutput.shape.length - 1];
+    if (gateOutput?.dataType !== 'float32' || gateLength !== LEAF_GATE.featureDim) {
+      throw new Error(
+        `TFLiteInferenceEngine: el filtro de hoja espera un tercer output float32 de ` +
+          `${LEAF_GATE.featureDim} valores y el modelo declara ${gateLength ?? 'ninguno'}.`,
+      );
+    }
   }
 
   async predict(imageUri: string): Promise<InferenceResult> {
@@ -164,7 +181,9 @@ export class TFLiteInferenceEngine implements InferenceEngine {
     // runSync is synchronous, so this brackets the model call alone - no file IO,
     // no tensor building - which is the number worth comparing across devices.
     const inferenceStartedAt = Date.now();
-    const [logitsBuffer, featuresBuffer] = model.runSync([inputTensor.buffer as ArrayBuffer]);
+    const [logitsBuffer, featuresBuffer, gateBuffer] = model.runSync([
+      inputTensor.buffer as ArrayBuffer,
+    ]);
     recordMetric({
       stage: 'inference',
       durationMs: Date.now() - inferenceStartedAt,
@@ -193,12 +212,15 @@ export class TFLiteInferenceEngine implements InferenceEngine {
       OOD_STATS.pcaDim,
     );
     const isOutOfDomain = distance > OOD_STATS.threshold;
+    const isNotLeaf =
+      leafGateScore(new Float32Array(gateBuffer), LEAF_GATE.weights, LEAF_GATE.bias) >
+      LEAF_GATE.threshold;
 
     return {
       label: LABELS[bestIndex],
       confidence: probabilities[bestIndex],
       distribution,
-      isUnrecognized: isUnrecognized(probabilities) || isOutOfDomain,
+      isUnrecognized: isUnrecognized(probabilities) || isOutOfDomain || isNotLeaf,
     };
   }
 }

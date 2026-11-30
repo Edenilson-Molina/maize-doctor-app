@@ -2,6 +2,7 @@ import {
   buildInputTensor,
   isUnrecognized,
   l2Normalize,
+  leafGateScore,
   mahalanobisDistance,
   projectPCA,
   relativeMahalanobisDistance,
@@ -229,5 +230,13 @@ describe('relativeMahalanobisDistance', () => {
     // Proyectado: [0.6, 0.8]. classDistance=(0.6-0.5)^2+(0.8-0)^2=0.65
     // backgroundDistance=(0.6-0)^2+(0.8-0)^2=1.0 -> RMD=0.65-1.0=-0.35
     expect(distance).toBeCloseTo(-0.35, 5);
+  });
+});
+
+describe('leafGateScore', () => {
+  it('projects the L2-normalized vector onto the weights and adds the bias', () => {
+    const score = leafGateScore(new Float32Array([30, 40]), new Float32Array([1, 0]), 0.5);
+
+    expect(score).toBeCloseTo(1.1, 5);
   });
 });

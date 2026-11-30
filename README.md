@@ -1,10 +1,10 @@
-# DoctorMaiz | Expo + React Native + TypeScript
+# DoctorMaíz | Expo + React Native + TypeScript
 
 Aplicación móvil de diagnóstico de enfermedades, plagas y deficiencias nutricionales del maíz, desarrollada para agricultores de El Salvador. El diagnóstico corre **completamente en el dispositivo**, con funciones extras adicionales de sincronización opcional con un backend FastAPI.
 
 ## Descripción
 
-DoctorMaiz identifica 9 condiciones en hojas de maíz a partir de una fotografía, usando una CNN cuantizada que se ejecuta sobre la CPU del teléfono:
+DoctorMaíz identifica 9 condiciones en hojas de maíz a partir de una fotografía, usando una CNN cuantizada que se ejecuta sobre la CPU del teléfono:
 
 - **Hoja sana**
 - **Roya común** — *Puccinia sorghi*
@@ -25,21 +25,22 @@ El modelo se entrena y se exporta en [`maize-doctor-classifier`](https://github.
 | Arquitectura | `efficientnet_lite0` cuantizado a Int8 |
 | Tamaño | ~3.5 MB |
 | Entrada | 224 × 224 RGB, normalización ImageNet, tensor NCHW |
-| Salidas | logits `[1, 9]` + features pooled `[1, 1280]` |
-| Latencia de inferencia | ~60 ms (Motorola edge 40 neo, MediaTek Dimensity 7030) |
-| Macro F1 en test | 0.9468 sobre 5 015 imágenes retenidas |
+| Salidas | logits `[1, 9]`, features pooled `[1, 1280]` y features del bloque 5 `[1, 192]` |
+| Latencia de inferencia | 23 ms de mediana (Motorola edge 40 neo, MediaTek Dimensity 7030) |
+| Macro F1 en test | 0.9489 sobre 5 015 imágenes retenidas |
 
-Los tres artefactos viven en `assets/model/` y deben venir siempre del **mismo** directorio de export del pipeline:
+Los artefactos viven en `assets/model/` y deben venir siempre del **mismo** directorio de export del pipeline:
 
 - `model_int8.tflite` — el modelo activo, el único que entra al APK.
 - `labels.json` — nombre del modelo, `image_size` y el orden exacto de las 9 clases.
 - `ood_stats.json` — media PCA, covarianza y umbral del detector fuera de dominio.
+- `leaf_gate.json` — pesos, sesgo y umbral del filtro de hoja de maíz.
 
 Metro resuelve el `require` del `.tflite` en tiempo de compilación, así que el modelo activo se elige copiando archivos, no por configuración en runtime. Para hacerlo con verificación de hash se usa `make sync-mobile-model` desde el repositorio del clasificador. Detalle completo en [docs/modelos-y-actualizaciones.md](docs/modelos-y-actualizaciones.md).
 
 ### Detector fuera de dominio (OOD)
 
-Antes de mostrar un diagnóstico, `TFLiteInferenceEngine` calcula la **distancia de Mahalanobis relativa (RMD)** entre las features pooled de la imagen y los centroides por clase almacenados en `ood_stats.json`. Si la distancia supera el umbral calibrado, el resultado se marca `isUnrecognized` y la app indica que no reconoció la imagen en lugar de forzar una etiqueta. Así se evita diagnosticar fotos que no son hojas de maíz.
+Antes de mostrar un diagnóstico, `TFLiteInferenceEngine` calcula la **distancia de Mahalanobis relativa (RMD)** entre las features pooled de la imagen y los centroides por clase almacenados en `ood_stats.json`. Si la distancia supera el umbral calibrado, el resultado se marca `isUnrecognized` y la app indica que no reconoció la imagen en lugar de forzar una etiqueta. A esa regla se suma un filtro de hoja de maíz, una regresión logística sobre las features del bloque 5 almacenada en `leaf_gate.json`, que rechaza objetos, personas, suelo y otras plantas. Así se evita diagnosticar fotos que no son hojas de maíz.
 
 ## Guía de severidad
 
@@ -118,7 +119,7 @@ Con el development build ya instalado, sin recompilar nativo:
    npx expo start --dev-client
    ```
 
-3. Abrir la app "DoctorMaiz" ya instalada, que se conecta sola al Metro activo.
+3. Abrir la app "DoctorMaíz" ya instalada, que se conecta sola al Metro activo.
 
 4. Los cambios en `.ts`/`.tsx` recargan con Fast Refresh. Tras modificar `babel.config.js`, `metro.config.js` o `tailwind.config.js`, reiniciar con cache limpia:
    ```bash
@@ -176,6 +177,8 @@ src/
 
 ## Licencia
 
-Distribuido bajo la licencia MIT. Ver [LICENSE](LICENSE).
+Código propiedad de la Universidad de El Salvador, bajo licencia propietaria (todos los derechos reservados). Ver [LICENSE](LICENSE). Para adquirirlo se debe presentar una solicitud formal a la Escuela de Ingeniería de Sistemas Informáticos.
+
+El modelo incluido en `assets/model/` se rige por CC BY-NC-SA 4.0 ([MODEL_LICENSE.md](MODEL_LICENSE.md)). Las librerías, tipografías y datos de terceros se listan en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Proyecto académico desarrollado en la Universidad de El Salvador. Las dependencias de terceros conservan sus propias licencias.

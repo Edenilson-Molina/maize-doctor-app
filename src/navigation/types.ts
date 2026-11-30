@@ -38,5 +38,6 @@ export type AppTabParamList = {
   Scan: undefined;
   History: undefined;
   Profile: undefined;
+  Licenses: undefined;
   Auth: undefined;
 };

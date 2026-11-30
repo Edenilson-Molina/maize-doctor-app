@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { View, Text, ScrollView, Pressable } from 'react-native';
+import * as Application from 'expo-application';
 import { useNavigation } from '@react-navigation/native';
 import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { useAuth } from '@/auth/AuthContext';
@@ -46,8 +47,8 @@ export function ProfileScreen() {
       setDialog({ title: message.title, body: message.body, tone: toneForOutcome(outcome) });
     } catch {
       setDialog({
-        title: 'Sincronización fallida',
-        body: 'Tus aportes siguen guardados en este dispositivo.',
+        title: 'No se pudo enviar',
+        body: 'Todo sigue guardado en este teléfono.',
         tone: 'warning',
       });
     } finally {
@@ -56,9 +57,13 @@ export function ProfileScreen() {
     }
   }
 
+  const versionLabel = ['DoctorMaíz', Application.nativeApplicationVersion]
+    .filter(Boolean)
+    .join(' ');
+
   const nextRankCopy = rank.nextRank
-    ? `Faltan ${rank.remainingToNextRank} escaneos o contribuciones para el rango '${rank.nextRank}'.`
-    : '¡Alcanzaste el rango máximo! Gracias por tu aporte a la ciencia.';
+    ? `${rank.remainingToNextRank === 1 ? 'Falta 1 foto' : `Faltan ${rank.remainingToNextRank} fotos`} para el nivel '${rank.nextRank}'.`
+    : 'Llegó al nivel más alto. ¡Gracias por su ayuda!';
 
   return (
     <ScrollView
@@ -72,7 +77,7 @@ export function ProfileScreen() {
             className="w-24 h-24 rounded-full border-4 items-center justify-center overflow-hidden shadow-lg"
             style={{ borderColor: '#a5d0b9', backgroundColor: '#edeeef' }}
           >
-            <Icon name="account" size={56} color="#717973" />
+            <Icon name="account" size={56} color="#414844" />
           </View>
           <View
             className="absolute bottom-0 right-0 rounded-full p-1 border-2 border-surface items-center justify-center"
@@ -84,10 +89,6 @@ export function ProfileScreen() {
         <Text className="font-hanken-bold text-[28px] leading-9 text-on-surface mt-4 tracking-tight">
           {userName}
         </Text>
-        <View className="flex-row items-center mt-1">
-          <Icon name="map-marker" size={16} color="#717973" />
-          <Text className="font-inter text-body-md text-on-surface-variant ml-1">El Salvador</Text>
-        </View>
       </View>
 
       {/* Impacto Colectivo */}
@@ -95,7 +96,7 @@ export function ProfileScreen() {
         <View className="flex-row items-center mb-4">
           <Icon name="account-group" size={22} color="#012d1d" />
           <Text className="font-hanken-semibold text-headline-sm text-primary ml-2">
-            Impacto Colectivo
+            Su ayuda
           </Text>
         </View>
 
@@ -103,12 +104,12 @@ export function ProfileScreen() {
           {/* Metric 1 */}
           <View
             className="flex-1 bg-surface-container-low rounded-xl border border-outline-variant p-4 shadow-sm justify-between"
-            style={{ height: 120 }}
+            style={{ minHeight: 120 }}
           >
-            <Icon name="check-all" size={24} color="#012d1d" />
+            <Icon name="camera" size={24} color="#012d1d" />
             <View>
-              <Text className="font-jetbrains text-label-md text-on-surface-variant">
-                Imágenes Validadas
+              <Text className="font-body text-label-md text-on-surface-variant">
+                Fotos analizadas
               </Text>
               <Text className="font-hanken-semibold text-xl text-primary">
                 {totalScans}
@@ -119,12 +120,12 @@ export function ProfileScreen() {
           {/* Metric 2 */}
           <View
             className="flex-1 bg-surface-container-low rounded-xl border border-outline-variant p-4 shadow-sm justify-between"
-            style={{ height: 120 }}
+            style={{ minHeight: 120 }}
           >
             <Icon name="medal" size={24} color="#7d562d" />
             <View>
-              <Text className="font-jetbrains text-label-md text-on-surface-variant">
-                Nivel de Contribución
+              <Text className="font-body text-label-md text-on-surface-variant">
+                Su nivel
               </Text>
               <Text className="font-hanken-semibold text-xl text-secondary">
                 {rank.currentRank}
@@ -137,9 +138,9 @@ export function ProfileScreen() {
         <View className="rounded-xl p-5 overflow-hidden" style={{ backgroundColor: '#012d1d' }}>
           <View className="flex-row justify-between items-end mb-2">
             <Text className="font-hanken-semibold text-headline-sm" style={{ color: '#ffffff' }}>
-              Próximo Rango
+              Siguiente nivel
             </Text>
-            <Text className="font-jetbrains text-label-md" style={{ color: '#a5d0b9' }}>
+            <Text className="font-body text-label-md" style={{ color: '#a5d0b9' }}>
               {rank.progressPercent}%
             </Text>
           </View>
@@ -152,7 +153,7 @@ export function ProfileScreen() {
               style={{ width: `${rank.progressPercent}%`, backgroundColor: '#c1ecd4' }}
             />
           </View>
-          <Text className="mt-3 font-inter text-body-md" style={{ color: '#86af99' }}>
+          <Text className="mt-3 font-body text-body-md" style={{ color: '#c1ecd4' }}>
             {nextRankCopy}
           </Text>
         </View>
@@ -167,12 +168,12 @@ export function ProfileScreen() {
             <View className="flex-row items-center mb-1">
               <Icon name="alert-outline" size={22} color="#7d562d" />
               <Text className="font-hanken-semibold text-body-lg ml-3" style={{ color: '#7d562d' }}>
-                Revisa tu sesión
+                Revise su sesión
               </Text>
             </View>
-            <Text className="font-inter text-body-md text-on-surface-variant">
-              Tu contraseña de este dispositivo no coincide con la del servidor. Cierra sesión y
-              vuelve a entrar para mantener la sincronización activa.
+            <Text className="font-body text-body-md text-on-surface-variant">
+              Su contraseña de este teléfono no coincide con la del servidor. Cierre sesión y vuelva
+              a entrar para seguir enviando.
             </Text>
           </View>
         </View>
@@ -183,23 +184,21 @@ export function ProfileScreen() {
           <View className="bg-surface-container-low rounded-2xl border border-outline-variant p-4">
             <View className="flex-row items-center">
               <Icon name="cloud-upload-outline" size={22} color="#7d562d" />
-              <Text className="font-inter text-body-md text-on-surface ml-3 flex-1">
-                {pendingCount === 1
-                  ? '1 aporte sin sincronizar'
-                  : `${pendingCount} aportes sin sincronizar`}
+              <Text className="font-body text-body-md text-on-surface ml-3 flex-1">
+                {pendingCount === 1 ? '1 envío pendiente' : `${pendingCount} envíos pendientes`}
               </Text>
             </View>
             <Pressable
               className="mt-3 rounded-xl items-center justify-center"
-              style={{ height: 44, backgroundColor: isSyncing ? '#86af99' : '#012d1d' }}
+              style={{ minHeight: 48, backgroundColor: '#012d1d', opacity: isSyncing ? 0.7 : 1 }}
               onPress={handleSyncNow}
               disabled={isSyncing}
               accessibilityRole="button"
-              accessibilityLabel="Sincronizar ahora"
+              accessibilityLabel="Enviar ahora"
               accessibilityState={{ disabled: isSyncing }}
             >
-              <Text className="font-inter text-body-md" style={{ color: '#ffffff' }}>
-                {isSyncing ? 'Sincronizando...' : 'Sincronizar ahora'}
+              <Text className="font-body text-body-md" style={{ color: '#ffffff' }}>
+                {isSyncing ? 'Enviando...' : 'Enviar ahora'}
               </Text>
             </Pressable>
           </View>
@@ -209,13 +208,13 @@ export function ProfileScreen() {
       {/* Configuración */}
       <View className="mb-6">
         <Text className="font-hanken-semibold text-headline-sm text-on-surface mb-2 px-1">
-          Configuración
+          Su cuenta
         </Text>
         <View className="bg-surface-container-low rounded-2xl border border-outline-variant overflow-hidden">
           {isGuest ? (
             <Pressable
               className="flex-row items-center px-4"
-              style={{ height: 48 }}
+              style={{ minHeight: 48 }}
               onPress={() => navigation.navigate('Auth')}
               accessibilityRole="button"
               accessibilityLabel="Iniciar Sesión"
@@ -223,7 +222,7 @@ export function ProfileScreen() {
               <View className="flex-row items-center">
                 <Icon name="login" size={22} color="#012d1d" />
                 <Text
-                  className="font-inter text-lg ml-4"
+                  className="font-body text-lg ml-4"
                   style={{ color: '#012d1d', fontWeight: '600' }}
                 >
                   Iniciar Sesión
@@ -233,7 +232,7 @@ export function ProfileScreen() {
           ) : (
             <Pressable
               className="flex-row items-center px-4"
-              style={{ height: 48 }}
+              style={{ minHeight: 48 }}
               onPress={logout}
               accessibilityRole="button"
               accessibilityLabel="Cerrar Sesión"
@@ -241,7 +240,7 @@ export function ProfileScreen() {
               <View className="flex-row items-center">
                 <Icon name="logout" size={22} color="#ba1a1a" />
                 <Text
-                  className="font-inter text-lg ml-4"
+                  className="font-body text-lg ml-4"
                   style={{ color: '#ba1a1a', fontWeight: '600' }}
                 >
                   Cerrar Sesión
@@ -251,19 +250,26 @@ export function ProfileScreen() {
           )}
         </View>
         {isGuest ? (
-          <Text className="font-inter text-body-md text-on-surface-variant px-1 mt-2">
-            Tu cuenta solo sirve para sincronizar tus aportes cuando haya internet. Puedes escanear y
-            revisar tu historial sin iniciar sesión.
+          <Text className="font-body text-body-md text-on-surface-variant px-1 mt-2">
+            No necesita cuenta para revisar sus hojas. La cuenta solo sirve para enviar sus fotos y
+            avisos cuando haya internet.
           </Text>
         ) : null}
       </View>
 
+      <Pressable
+        className="flex-row items-center justify-center mb-4 min-h-touch-target"
+        onPress={() => navigation.navigate('Licenses')}
+        accessibilityRole="button"
+        accessibilityLabel="Licencias y créditos"
+      >
+        <Icon name="file-document-outline" size={20} color="#012d1d" />
+        <Text className="font-body text-body-md text-primary ml-2">Licencias y créditos</Text>
+      </Pressable>
+
       {/* Version Info */}
       <View className="items-center pb-6">
-        <Text className="font-jetbrains text-label-md text-outline">DoctorMaiz v1.0.0 (Dev)</Text>
-        <Text className="font-jetbrains text-label-md text-outline-variant mt-0.5">
-          Agri-Precision Engine 1.0.0
-        </Text>
+        <Text className="font-body text-label-md text-on-surface-variant">{versionLabel}</Text>
       </View>
       <AppDialog
         visible={dialog !== null}

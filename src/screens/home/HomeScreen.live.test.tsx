@@ -43,12 +43,19 @@ jest.mock('@/auth/AuthContext', () => ({
 }));
 
 jest.mock('@/services/weather/useWeather', () => ({
-  useWeather: () => ({ weather: { temperature: 28, humidity: 65, source: 'live' }, refreshWeather: jest.fn() }),
+  useWeather: () => ({ weather: { temperature: 28, humidity: 65, windSpeed: 8, soilStatus: 'Sin dato', source: 'live' }, refreshWeather: jest.fn() }),
 }));
 
 jest.mock('@/components/AgroclimaticModal', () => ({ AgroclimaticModal: () => null }));
 
-jest.mock('@/components/FieldCoverageMap', () => ({ FieldCoverageMap: () => null }));
+const mockMapProps = jest.fn();
+
+jest.mock('@/components/FieldCoverageMap', () => ({
+  FieldCoverageMap: (props: unknown) => {
+    mockMapProps(props);
+    return null;
+  },
+}));
 
 const scan = (id: string, label: string) => ({
   id,
@@ -66,17 +73,33 @@ describe('HomeScreen with the database', () => {
     mockRows = [];
   });
 
+  it('words the weather risk when the reading is real', async () => {
+    const { findByText, queryByText } = await render(
+      <HomeScreen navigation={{ navigate: jest.fn() } as any} route={{} as any} />,
+    );
+
+    expect(await findByText('28 °C')).toBeTruthy();
+    expect(await findByText('Tiempo de hoy')).toBeTruthy();
+    expect(queryByText('Sin dato')).toBeTruthy();
+  });
+
+  it('leaves the map empty when no saved scan has coordinates', async () => {
+    await render(<HomeScreen navigation={{ navigate: jest.fn() } as any} route={{} as any} />);
+
+    expect(mockMapProps).toHaveBeenLastCalledWith(expect.objectContaining({ scans: [] }));
+  });
+
   it('shows a new scan without reopening the screen', async () => {
     const { queryByLabelText } = await render(
       <HomeScreen navigation={{ navigate: jest.fn() } as any} route={{} as any} />,
     );
-    expect(queryByLabelText(/Ver detalle de escaneo Roya Comun/)).toBeNull();
+    expect(queryByLabelText(/Ver revisión de Roya/)).toBeNull();
 
     mockRows = [scan('scan-new', 'common_rust')];
     await act(async () => {
       mockListeners.forEach((listener) => listener(mockRows));
     });
 
-    expect(queryByLabelText(/Ver detalle de escaneo Roya Comun/)).toBeTruthy();
+    expect(queryByLabelText(/Ver revisión de Roya/)).toBeTruthy();
   });
 });

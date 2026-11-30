@@ -2,12 +2,12 @@
 layout: home
 
 hero:
-  name: "DoctorMaiz"
+  name: "DoctorMaíz"
   text: "Enfermedades, Plagas y Deficiencias en Maíz"
   tagline: "Sistema de clasificación de enfermedades foliares, plagas y deficiencias nutricionales para pequeños productores de maíz en El Salvador, con inferencia completamente offline en dispositivos Android de gama media/baja."
   image:
     src: /logo.svg
-    alt: DoctorMaiz
+    alt: DoctorMaíz
   actions:
     - theme: brand
       text: Ver Datasets

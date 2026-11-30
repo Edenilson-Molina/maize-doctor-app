@@ -1,13 +1,13 @@
 <#
 .SYNOPSIS
-    Script de compilación para el Manual de Usuario en LaTeX de Doctor Maíz.
+    Script de compilación para el Manual de Usuario en LaTeX de DoctorMaíz.
 #>
 
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $ScriptDir
 
 Write-Host "========================================================" -ForegroundColor Green
-Write-Host "  Compilando Manual de Usuario - Doctor Maíz (LaTeX)" -ForegroundColor Green
+Write-Host "  Compilando Manual de Usuario - DoctorMaíz (LaTeX)" -ForegroundColor Green
 Write-Host "========================================================" -ForegroundColor Green
 
 if (-not (Get-Command pdflatex -ErrorAction SilentlyContinue)) {
