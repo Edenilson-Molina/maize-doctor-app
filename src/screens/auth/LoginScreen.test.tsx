@@ -57,8 +57,16 @@ describe('LoginScreen', () => {
     expect(getByText('Iniciar Sesion')).toBeTruthy();
     expect(getByText('Correo Electronico')).toBeTruthy();
     expect(getByText('Entrar')).toBeTruthy();
-    expect(getByText('¿Olvido su contraseña?')).toBeTruthy();
     expect(getByText('Crear una cuenta nueva')).toBeTruthy();
+  });
+
+  it('does not offer or claim anything it cannot do', async () => {
+    const { queryByText } = await renderLoginScreen();
+
+    expect(queryByText('¿Olvido su contraseña?')).toBeNull();
+    expect(queryByText('Sistema en linea')).toBeNull();
+    expect(queryByText('RESILIENCIA & PRECISION')).toBeNull();
+    expect(queryByText(/© 2024/)).toBeNull();
   });
 
   it('shows validation errors when submitting empty form', async () => {
