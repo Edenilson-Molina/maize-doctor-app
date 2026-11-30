@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { View, Text, ScrollView, Pressable } from 'react-native';
+import * as Application from 'expo-application';
 import { useNavigation } from '@react-navigation/native';
 import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { useAuth } from '@/auth/AuthContext';
@@ -56,6 +57,10 @@ export function ProfileScreen() {
     }
   }
 
+  const versionLabel = ['DoctorMaíz', Application.nativeApplicationVersion]
+    .filter(Boolean)
+    .join(' ');
+
   const nextRankCopy = rank.nextRank
     ? `Faltan ${rank.remainingToNextRank} escaneos o contribuciones para el rango '${rank.nextRank}'.`
     : '¡Alcanzaste el rango máximo! Gracias por tu aporte a la ciencia.';
@@ -108,7 +113,7 @@ export function ProfileScreen() {
             <Icon name="check-all" size={24} color="#012d1d" />
             <View>
               <Text className="font-jetbrains text-label-md text-on-surface-variant">
-                Imágenes Validadas
+                Fotos analizadas
               </Text>
               <Text className="font-hanken-semibold text-xl text-primary">
                 {totalScans}
@@ -270,10 +275,7 @@ export function ProfileScreen() {
 
       {/* Version Info */}
       <View className="items-center pb-6">
-        <Text className="font-jetbrains text-label-md text-outline">DoctorMaíz v1.0.0 (Dev)</Text>
-        <Text className="font-jetbrains text-label-md text-outline-variant mt-0.5">
-          Agri-Precision Engine 1.0.0
-        </Text>
+        <Text className="font-jetbrains text-label-md text-outline">{versionLabel}</Text>
       </View>
       <AppDialog
         visible={dialog !== null}

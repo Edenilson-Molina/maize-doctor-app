@@ -10,6 +10,14 @@ jest.mock('expo-secure-store', () => ({
   deleteItemAsync: jest.fn().mockResolvedValue(undefined),
 }));
 
+let mockVersion: string | null = '1.4.2';
+
+jest.mock('expo-application', () => ({
+  get nativeApplicationVersion() {
+    return mockVersion;
+  },
+}));
+
 const mockGetImpactStats = jest.fn();
 const mockGetPendingSyncCount = jest.fn();
 const mockTrySyncNow = jest.fn();
@@ -107,6 +115,42 @@ describe('ProfileScreen', () => {
       ),
     ).toBeTruthy();
     expect(queryByText('Cerrar Sesión')).toBeNull();
+  });
+});
+
+describe('ProfileScreen facts', () => {
+  beforeEach(() => {
+    mockVersion = '1.4.2';
+    mockGetImpactStats.mockResolvedValue({
+      totalScans: 0,
+      totalContributions: 0,
+      totalActivity: 0,
+    });
+    mockGetPendingSyncCount.mockResolvedValue(0);
+    mockHasMismatch.mockResolvedValue(false);
+  });
+
+  it('labels the scan count as analysed photos', async () => {
+    const { findByText, queryByText } = await renderProfileScreen();
+
+    expect(await findByText('Fotos analizadas')).toBeTruthy();
+    expect(queryByText('Imágenes Validadas')).toBeNull();
+  });
+
+  it('shows the installed version', async () => {
+    const { findByText, queryByText } = await renderProfileScreen();
+
+    expect(await findByText('DoctorMaíz 1.4.2')).toBeTruthy();
+    expect(queryByText(/Agri-Precision/)).toBeNull();
+  });
+
+  it('shows only the name when the version is unknown', async () => {
+    mockVersion = null;
+
+    const { findByText, queryByText } = await renderProfileScreen();
+
+    expect(await findByText('DoctorMaíz')).toBeTruthy();
+    expect(queryByText(/null/)).toBeNull();
   });
 });
 
