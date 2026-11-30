@@ -76,6 +76,13 @@ describe('ScanDetail', () => {
     }
   });
 
+  it('does not promise an expert review before sending', async () => {
+    const { findByText, queryByText } = await renderScanDetail();
+
+    expect(await findByText('Su aviso queda guardado y nos ayuda a mejorar la app.')).toBeTruthy();
+    expect(queryByText(/agrónomo/i)).toBeNull();
+  });
+
   it('submits feedback with the selected observed label and note', async () => {
     const { findByText, getByPlaceholderText, getByLabelText } = await renderScanDetail();
     await findByText('¿Dudas con el resultado?');
@@ -110,9 +117,10 @@ describe('ScanDetail', () => {
       ]);
     });
 
-    expect(await findByText('Estado de Validación')).toBeTruthy();
-    expect(await findByText('Pendiente')).toBeTruthy();
-    expect(await findByText('Esperando revisión de experto')).toBeTruthy();
+    expect(await findByText('Su aviso')).toBeTruthy();
+    expect(await findByText('Guardado')).toBeTruthy();
+    expect(await findByText('Usted avisó que no es correcto')).toBeTruthy();
+    expect(queryByText(/experto/i)).toBeNull();
     expect(queryByText('¿Dudas con el resultado?')).toBeNull();
   });
 

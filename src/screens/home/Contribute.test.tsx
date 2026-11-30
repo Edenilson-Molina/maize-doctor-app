@@ -52,6 +52,13 @@ describe('Contribute', () => {
     expect(submitButton.props.accessibilityState.disabled).toBe(true);
   });
 
+  it('does not promise an expert validation', async () => {
+    const { findByText, queryByText } = await renderContribute();
+
+    expect(await findByText('Gracias. Su foto ayuda a mejorar la app.')).toBeTruthy();
+    expect(queryByText(/expertos/i)).toBeNull();
+  });
+
   it('shows a real local contribution count instead of a fake global number', async () => {
     mockGetContributionCount.mockResolvedValue(3);
     const { findByText } = await renderContribute();

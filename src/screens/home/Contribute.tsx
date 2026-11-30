@@ -195,7 +195,7 @@ export function Contribute({ navigation }: Props) {
         )}
       </Pressable>
       <Text className="text-xs text-center text-on-surface-variant font-inter mt-2">
-        Tu contribución será validada por expertos agrónomos.
+        Gracias. Su foto ayuda a mejorar la app.
       </Text>
       <AppDialog
         visible={dialog !== null}

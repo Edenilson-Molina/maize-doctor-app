@@ -201,7 +201,7 @@ export function ScanDetail({ route }: Props) {
             )}
           </Pressable>
           <Text className="text-xs text-center text-on-surface-variant font-inter">
-            Un agrónomo humano revisará la imagen y enviará un veredicto final.
+            Su aviso queda guardado y nos ayuda a mejorar la app.
           </Text>
         </View>
       ) : (
@@ -209,11 +209,11 @@ export function ScanDetail({ route }: Props) {
           <View className="flex-row items-center gap-2">
             <Icon name="timer-sand" size={20} color="#7d562d" />
             <Text className="font-jetbrains text-label-md text-on-surface font-semibold">
-              Estado de Validación
+              Su aviso
             </Text>
           </View>
           <Text className="bg-secondary-container text-xs font-jetbrains font-bold uppercase tracking-wider px-2 py-1 rounded text-on-secondary-container">
-            {latestCorrection.status === 'pending' ? 'Pendiente' : 'Revisado'}
+            {latestCorrection.status === 'pending' ? 'Guardado' : 'Revisado'}
           </Text>
         </View>
       )}
@@ -230,17 +230,9 @@ export function ScanDetail({ route }: Props) {
         {latestCorrection ? (
           <TimelineEvent
             icon="flag"
-            title="Agricultor reportó duda"
+            title="Usted avisó que no es correcto"
             time={formatDateTime(latestCorrection.createdAt)}
-          />
-        ) : null}
-        {latestCorrection?.status === 'pending' ? (
-          <TimelineEvent
-            icon="timer-sand"
-            title="Esperando revisión de experto"
-            time="En proceso..."
-            muted
-            last
+            last={latestCorrection.status !== 'reviewed'}
           />
         ) : null}
         {latestCorrection?.status === 'reviewed' ? (
@@ -291,20 +283,15 @@ function TimelineEvent({
   icon,
   title,
   time,
-  muted = false,
   last = false,
 }: {
   icon: string;
   title: string;
   time: string;
-  muted?: boolean;
   last?: boolean;
 }) {
   return (
-    <View
-      className={`flex-row gap-3 items-start ${last ? '' : 'mb-4'}`}
-      style={{ opacity: muted ? 0.6 : 1 }}
-    >
+    <View className={`flex-row gap-3 items-start ${last ? '' : 'mb-4'}`}>
       <View className="w-6 h-6 rounded-full bg-primary-container items-center justify-center">
         <Icon name={icon as never} size={14} color="#86af99" />
       </View>
