@@ -65,6 +65,14 @@ jest.mock('./LeafOverlay', () => {
   return { LeafOverlay: () => <RNView testID="leaf-overlay" /> };
 });
 
+const mockGetItem = jest.fn().mockResolvedValue('1');
+const mockSetItem = jest.fn().mockResolvedValue(undefined);
+
+jest.mock('expo-secure-store', () => ({
+  getItemAsync: (...args: unknown[]) => mockGetItem(...args),
+  setItemAsync: (...args: unknown[]) => mockSetItem(...args),
+}));
+
 const Stack = createNativeStackNavigator<ScanStackParamList>();
 
 async function renderScanScreen() {
@@ -227,8 +235,52 @@ describe('ScanScreen', () => {
 
     fireEvent.press(getByLabelText('Tomar foto'));
 
-    expect(await findByText('No se pudo analizar la foto. Intente de nuevo.')).toBeTruthy();
+    expect(await findByText('No se pudo. Tome la foto otra vez con más luz.')).toBeTruthy();
     expect(queryByText(/ScanResult:/)).toBeNull();
+  });
+});
+
+describe('ScanScreen guidance', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    mockPermission = { granted: true };
+    mockGetItem.mockResolvedValue('1');
+  });
+
+  it('gives one instruction without measurements', async () => {
+    const { findByText, queryByText } = await renderScanScreen();
+
+    expect(await findByText('Acérquese hasta que la hoja llene la pantalla')).toBeTruthy();
+    expect(queryByText(/\bcm\b|marco/i)).toBeNull();
+    expect(queryByText('Así sí')).toBeNull();
+  });
+
+  it('names its buttons and has no front camera switch', async () => {
+    const { findByText, queryByLabelText } = await renderScanScreen();
+
+    expect(await findByText('Luz')).toBeTruthy();
+    expect(await findByText('Ayuda')).toBeTruthy();
+    expect(await findByText('Mis fotos')).toBeTruthy();
+    expect(queryByLabelText('Cambiar de cámara')).toBeNull();
+  });
+
+  it('shows the framing examples the first time and remembers they were seen', async () => {
+    mockGetItem.mockResolvedValue(null);
+    const { findByText, getByLabelText, queryByText } = await renderScanScreen();
+    expect(await findByText('Así sí')).toBeTruthy();
+
+    await fireEvent.press(getByLabelText('Entendido'));
+
+    expect(queryByText('Así sí')).toBeNull();
+    expect(mockSetItem).toHaveBeenCalledWith('doctor_maiz_camera_help_seen', '1');
+  });
+
+  it('opens the examples again from Ayuda', async () => {
+    const { findByLabelText, findByText } = await renderScanScreen();
+
+    await fireEvent.press(await findByLabelText('Ayuda'));
+
+    expect(await findByText('Así no')).toBeTruthy();
   });
 });
 
