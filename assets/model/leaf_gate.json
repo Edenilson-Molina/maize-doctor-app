@@ -1,0 +1,99 @@
+{
+  "block": 5,
+  "percentile": 99.0,
+  "model_sha256": "6ad8e44f24e7fee97739d78d9d9f14bc12b22f3e0c5857fa6b40c5ca78b584bc",
+  "split_manifest_sha256": "0db3ff3ecd3b7674df9fb5e6c207239db92c3690d916a6fd5a9dd650dad8afe8",
+  "maize_train_samples": 6000,
+  "negative_samples": {
+    "animales": {
+      "fit": 90,
+      "reserved": 22
+    },
+    "arroz": {
+      "fit": 240,
+      "reserved": 60
+    },
+    "cana": {
+      "fit": 240,
+      "reserved": 60
+    },
+    "flores": {
+      "fit": 400,
+      "reserved": 100
+    },
+    "frijol": {
+      "fit": 209,
+      "reserved": 52
+    },
+    "interiores": {
+      "fit": 240,
+      "reserved": 60
+    },
+    "macetas": {
+      "fit": 311,
+      "reserved": 78
+    },
+    "manos": {
+      "fit": 73,
+      "reserved": 18
+    },
+    "objetos": {
+      "fit": 400,
+      "reserved": 100
+    },
+    "otras_hojas": {
+      "fit": 578,
+      "reserved": 144
+    },
+    "personas": {
+      "fit": 240,
+      "reserved": 60
+    },
+    "sorgo_maleza": {
+      "fit": 240,
+      "reserved": 60
+    },
+    "suelo": {
+      "fit": 240,
+      "reserved": 60
+    }
+  },
+  "metrics": {
+    "maize_test_rejected": 0.008773678963110668,
+    "reserved_rejected": {
+      "animales": 0.9545454545454546,
+      "arroz": 0.8166666666666667,
+      "cana": 0.9666666666666667,
+      "flores": 0.97,
+      "frijol": 0.9807692307692307,
+      "interiores": 0.9833333333333333,
+      "macetas": 0.9871794871794872,
+      "manos": 1.0,
+      "objetos": 0.91,
+      "otras_hojas": 0.9444444444444444,
+      "personas": 0.9833333333333333,
+      "sorgo_maleza": 0.9666666666666667,
+      "suelo": 1.0
+    },
+    "unseen_category_rejected": {
+      "animales": 0.9888888888888889,
+      "arroz": 0.12083333333333333,
+      "cana": 0.3,
+      "flores": 0.945,
+      "frijol": 0.8181818181818182,
+      "interiores": 0.9833333333333333,
+      "macetas": 0.9581993569131833,
+      "manos": 1.0,
+      "objetos": 0.93,
+      "otras_hojas": 0.8494809688581315,
+      "personas": 0.9791666666666666,
+      "sorgo_maleza": 0.8666666666666667,
+      "suelo": 0.9875
+    }
+  },
+  "schema_version": 1,
+  "feature_dim": 192,
+  "weights_b64": "ZQxTQBMWFb/AeG8/WQugwPPgHT9eNdTAUeA5wEp400Av6HNAo0SCwOmw9D7PQwS+CBqvQIJ/hUC2Gx3Aj4Tfv5tmrb1nZ81APYZ3PPANHMAORAu/KHy4Pc7SmMAc0i3A36OAQGc0i0ACk+7AyzyfQNC//j+8d/3Ai2uPv3vhUkAd2yPAHQmXPjmxAcFTRHFAazu6QFNYosBpmkxA71q/v2J9LkC6DqI+Fi2WwJE62z+vC5U/UFwqwHznjkBrPjk/0LgzwJSuij973czAYzO9wJ2AJj/+0Nq+AGgFwVP4cUB0V4DAlPcFPSSJ/z/LS7rASG0lQUWlzkARqazApyDhwPrJXEAh1ONAuwGjP6aRFECGddC/QBCjQHdSAUCSwZtA4JOcQEMGbz8khzlAP4vnvxQV2D9LZR1AykU9QDzmEEG4O41AFNBXQNX5xj+ub2nALgSRP1IDsz5EudzARfzovzw3B8BDGEfALQUEQB+M1EDIVhJAgkcQQNuEBUBXsIE/t12GwLh7XkCmAhlArCucwHkv2sCh9MS/xCXpQIKtAUBfPufAiCj+Pzwk2r9BtPW9yGfyP4Lpkb+Hd3RAl7ujQJAlx780rO+/Kf4CQNONYcArbYhAbuq0QMFsnD4Wd8XAwMjPP5sQB8HxaG/Au9ugv92BNMBBPoLAZ4wDP1H0kL6EQ0ZABxwSvvigiMAAj1ZAWoXfP3Kcf0DUUd2/vjzbP138W8AjwlBAyrIMPLEhC7+sKNG/akvNQNc1nz82iqe/qx6DQMPj4L8lARTA1n0qQLTT9cDKGcc/ioOZQE/X30Dgv84/ImgkP8gk3z9im1+/3YhuP4823z/qNXNABymCPleczMDYqxxAmCewP4U0qUDVCcq/vowIQDcswsBEzyzAKoVGPxWmfUDiAh1Bc9gQP8ymdkBwP9FAsNTLP8jcmL9Aar1AGyLCQC2mtb92PTfAZeswwIORT0AAKztAbNg4wBsdlb/lujpAtL08QIp1rEBKO4k8WfCVwMxBZkBcVDQ+",
+  "bias": -1.5713722043968084,
+  "threshold": 1.2134057401244274
+}
