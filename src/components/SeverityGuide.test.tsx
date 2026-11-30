@@ -29,7 +29,6 @@ describe('SeverityGuide', () => {
 
     expect(await findByText(level.signs[0])).toBeTruthy();
     expect(await findByText(level.actions[0])).toBeTruthy();
-    expect(await findByText(level.scientificScale)).toBeTruthy();
   });
 
   it('collapses a level when it is pressed twice', async () => {
@@ -77,6 +76,43 @@ describe('SeverityGuide', () => {
     await fireEvent.press(getByLabelText(`Nivel 2: ${level.title}`));
 
     expect(await findByText(SEVERITY_EXPERT_NOTE)).toBeTruthy();
+  });
+
+  it('keeps the scientific scale behind Más información', async () => {
+    const level = SEVERITY_GUIDE.common_rust.levels[0];
+    const { findByText, getByLabelText, queryByText } = await render(
+      <SeverityGuide label="common_rust" />,
+    );
+
+    await fireEvent.press(getByLabelText(`Nivel 1: ${level.title}`));
+    expect(queryByText(level.scientificScale)).toBeNull();
+    await fireEvent.press(getByLabelText('Más información'));
+
+    expect(await findByText(level.scientificScale)).toBeTruthy();
+  });
+
+  it('asks what to do and draws each level', async () => {
+    const { findByText, getByTestId } = await render(<SeverityGuide label="common_rust" />);
+
+    expect(await findByText('¿Qué hacer?')).toBeTruthy();
+    expect(getByTestId('severity-leaf-mild')).toBeTruthy();
+    expect(getByTestId('severity-leaf-critical')).toBeTruthy();
+  });
+
+  it('shows what to do for a healthy leaf without pressing anything', async () => {
+    const { findByText } = await render(<SeverityGuide label="healthy" />);
+
+    expect(await findByText(SEVERITY_GUIDE.healthy.levels[0].actions[0])).toBeTruthy();
+  });
+
+  it('describes damage without percentages or centimetres', () => {
+    for (const cls of DIAGNOSIS_CLASSES) {
+      for (const level of SEVERITY_GUIDE[cls].levels) {
+        for (const text of [level.extent, ...level.signs]) {
+          expect(text).not.toMatch(/%|\bcm\b|herrumbre|forma de puro|cabeza de alfiler|perdigón/);
+        }
+      }
+    }
   });
 
   it('renders the two monitoring states for a healthy leaf', async () => {

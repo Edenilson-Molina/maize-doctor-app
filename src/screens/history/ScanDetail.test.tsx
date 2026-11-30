@@ -70,7 +70,7 @@ describe('ScanDetail', () => {
   it('shows the severity self-assessment guide for the stored diagnosis', async () => {
     const { findByText } = await renderScanDetail();
 
-    expect(await findByText('¿Qué tan avanzado está?')).toBeTruthy();
+    expect(await findByText('¿Qué hacer?')).toBeTruthy();
     for (const level of SEVERITY_GUIDE.common_rust.levels) {
       expect(await findByText(level.title)).toBeTruthy();
     }

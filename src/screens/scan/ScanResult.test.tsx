@@ -39,7 +39,7 @@ describe('ScanResult', () => {
 
       expect(await findByText(info.label)).toBeTruthy();
       expect(await findByText(info.description)).toBeTruthy();
-      expect(await findByText('¿Qué tan avanzado está?')).toBeTruthy();
+      expect(await findByText('¿Qué hacer?')).toBeTruthy();
       expect(queryByText('Recomendaciones')).toBeNull();
     },
   );
@@ -89,7 +89,7 @@ describe('ScanResult', () => {
   it('shows the severity self-assessment guide for the diagnosed class', async () => {
     const { findByText } = await renderResult(buildParams('common_rust'));
 
-    expect(await findByText('¿Qué tan avanzado está?')).toBeTruthy();
+    expect(await findByText('¿Qué hacer?')).toBeTruthy();
     expect(await findByText(SEVERITY_DISCLAIMER)).toBeTruthy();
     for (const level of SEVERITY_GUIDE.common_rust.levels) {
       expect(await findByText(level.title)).toBeTruthy();
@@ -100,7 +100,7 @@ describe('ScanResult', () => {
     const params = { ...buildParams('common_rust'), isUnrecognized: true };
     const { queryByText } = await renderResult(params);
 
-    expect(queryByText('¿Qué tan avanzado está?')).toBeNull();
+    expect(queryByText('¿Qué hacer?')).toBeNull();
   });
 
   it('shows N/D for missing environmental readings', async () => {

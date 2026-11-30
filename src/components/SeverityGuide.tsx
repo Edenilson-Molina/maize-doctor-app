@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Icon } from './Icon';
+import { MoreInfo } from './MoreInfo';
+import { SeverityLeaf } from './SeverityLeaf';
 import {
   SEVERITY_DISCLAIMER,
   SEVERITY_EXPERT_NOTE,
@@ -13,9 +15,17 @@ interface SeverityGuideProps {
   label: DiagnosisClass;
 }
 
+/**
+ * "What to do" card: the farmer picks the damage level and sees its actions.
+ *
+ * A healthy leaf opens on its first level, which is safe to assume.
+ *
+ * @param {SeverityGuideProps} props Diagnosed class.
+ * @returns {JSX.Element} The guide card.
+ */
 export function SeverityGuide({ label }: SeverityGuideProps) {
   const { levels } = SEVERITY_GUIDE[label];
-  const [openKey, setOpenKey] = useState<string | null>(null);
+  const [openKey, setOpenKey] = useState<string | null>(label === 'healthy' ? 'optimal' : null);
 
   return (
     <View
@@ -23,10 +33,8 @@ export function SeverityGuide({ label }: SeverityGuideProps) {
       style={{ borderLeftWidth: 4, borderLeftColor: '#3f6653' }}
     >
       <View className="flex-row items-center gap-2">
-        <Icon name="stairs" size={22} color="#3f6653" />
-        <Text className="font-hanken-semibold text-headline-sm text-on-surface">
-          ¿Qué tan avanzado está?
-        </Text>
+        <Icon name="hand-back-right-outline" size={24} color="#1f5c40" />
+        <Text className="font-hanken-semibold text-headline-sm text-on-surface">¿Qué hacer?</Text>
       </View>
       <Text className="font-inter text-body-md text-on-surface-variant mt-2 mb-stack-sm">
         {SEVERITY_DISCLAIMER}
@@ -62,55 +70,64 @@ function SeverityRow({
 }) {
   return (
     <View
-      className="rounded-lg border border-outline-variant mb-2 overflow-hidden"
-      style={{ backgroundColor: isOpen ? '#f3f4f5' : '#ffffff' }}
+      className="rounded-lg border mb-2 overflow-hidden"
+      style={{
+        backgroundColor: isOpen ? '#f3f4f5' : '#ffffff',
+        borderColor: level.accentColor,
+        borderWidth: isOpen ? 2 : 1,
+      }}
     >
       <Pressable
         onPress={onToggle}
         accessibilityRole="button"
         accessibilityState={{ expanded: isOpen }}
         accessibilityLabel={`Nivel ${position}: ${level.title}`}
-        className="flex-row items-center gap-3 p-3"
+        className="flex-row items-center gap-3 p-3 min-h-touch-target"
       >
-        <View
-          className="w-7 h-7 rounded-full items-center justify-center"
-          style={{ backgroundColor: level.accentColor }}
-        >
-          <Text className="font-jetbrains text-label-md text-white">{position}</Text>
-        </View>
+        <SeverityLeaf level={level.key} />
         <View className="flex-1">
-          <Text className="font-hanken-semibold text-body-md text-on-surface">{level.title}</Text>
-          <Text className="font-inter text-sm text-on-surface-variant mt-0.5">{level.extent}</Text>
+          <Text className="font-hanken-semibold text-body-lg text-on-surface">{level.title}</Text>
+          <Text className="font-inter text-body-md text-on-surface-variant mt-0.5">
+            {level.extent}
+          </Text>
         </View>
-        <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} size={22} color="#414844" />
+        <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} size={24} color="#414844" />
       </Pressable>
 
       {isOpen ? (
         <View className="px-3 pb-3 gap-stack-sm">
+          <SeverityDetail title="Qué hacer" icon="check-circle-outline" items={level.actions} />
           <SeverityDetail title="Qué se ve" icon="eye-outline" items={level.signs} />
-          <SeverityDetail title="Qué hacer" icon="hand-back-right-outline" items={level.actions} />
-          <Text className="font-jetbrains text-[11px] text-on-surface-variant opacity-80">
-            {level.scientificScale}
-          </Text>
+          <MoreInfo>
+            <Text className="font-inter text-label-md text-on-surface-variant">
+              {level.scientificScale}
+            </Text>
+          </MoreInfo>
         </View>
       ) : null}
     </View>
   );
 }
 
-function SeverityDetail({ title, icon, items }: { title: string; icon: string; items: string[] }) {
+function SeverityDetail({
+  title,
+  icon,
+  items,
+}: {
+  title: string;
+  icon: 'check-circle-outline' | 'eye-outline';
+  items: string[];
+}) {
   return (
     <View>
       <View className="flex-row items-center gap-2 mb-1">
-        <Icon name={icon as never} size={16} color="#7d562d" />
-        <Text className="font-jetbrains text-label-md text-on-surface uppercase tracking-wider">
-          {title}
-        </Text>
+        <Icon name={icon} size={20} color="#1f5c40" />
+        <Text className="font-hanken-semibold text-body-md text-on-surface">{title}</Text>
       </View>
       {items.map((item) => (
         <View key={item} className="flex-row gap-2 items-start mb-1">
-          <Text className="font-inter text-body-md text-on-surface-variant">•</Text>
-          <Text className="flex-1 font-inter text-body-md text-on-surface-variant">{item}</Text>
+          <Text className="font-inter text-body-md text-on-surface">•</Text>
+          <Text className="flex-1 font-inter text-body-md text-on-surface">{item}</Text>
         </View>
       ))}
     </View>
