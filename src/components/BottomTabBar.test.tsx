@@ -29,7 +29,7 @@ describe('BottomTabBar', () => {
     const { queryByText } = await renderTabBar(['Home', 'Scan', 'History', 'Profile']);
 
     expect(queryByText('Inicio')).toBeTruthy();
-    expect(queryByText('Escanear')).toBeTruthy();
+    expect(queryByText('Revisar')).toBeTruthy();
     expect(queryByText('Historial')).toBeTruthy();
     expect(queryByText('Perfil')).toBeTruthy();
   });

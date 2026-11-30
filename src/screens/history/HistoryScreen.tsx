@@ -1,13 +1,17 @@
 import { useEffect, useState, useMemo } from 'react';
-import { View, Text, FlatList, TextInput, Pressable, SectionList } from 'react-native';
+import { View, Text, FlatList, Image, Pressable, SectionList } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { database, hasNativeModule } from '@/data/database';
 import { Q } from '@nozbe/watermelondb';
 import { DIAGNOSIS_MAP, DIAGNOSIS_CLASSES, type DiagnosisClass } from '@/content/diagnosis';
 import { Icon } from '@/components/Icon';
 import { ScanThumbnail } from '@/components/ScanThumbnail';
+import { StatusBadge } from '@/components/StatusBadge';
+import { CLASS_PHOTOS } from '@/content/classPhotos';
 import { getMockScans } from '@/data/mockData';
-import type { HistoryStackParamList } from '@/navigation/types';
+import type { AppTabParamList, HistoryStackParamList } from '@/navigation/types';
 
 type Props = NativeStackScreenProps<HistoryStackParamList, 'HistoryList'>;
 
@@ -46,16 +50,16 @@ function groupByDate(scans: ScanRow[]): ScanSection[] {
   }
 
   const sections: ScanSection[] = [];
-  if (recent.length > 0) sections.push({ title: 'Actividad Reciente', data: recent });
-  if (lastWeek.length > 0) sections.push({ title: 'Semana Pasada', data: lastWeek });
-  if (older.length > 0) sections.push({ title: 'Anteriores', data: older });
+  if (recent.length > 0) sections.push({ title: 'Hoy', data: recent });
+  if (lastWeek.length > 0) sections.push({ title: 'Esta semana', data: lastWeek });
+  if (older.length > 0) sections.push({ title: 'Antes', data: older });
   return sections;
 }
 
 export function HistoryScreen({ navigation }: Props) {
   const [scans, setScans] = useState<ScanRow[]>([]);
-  const [search, setSearch] = useState('');
-  const [activeFilter, setActiveFilter] = useState<string | null>(null);
+  const [activeFilter, setActiveFilter] = useState<DiagnosisClass | null>(null);
+  const tabNavigation = useNavigation<BottomTabNavigationProp<AppTabParamList>>();
 
   useEffect(() => {
     if (!hasNativeModule) {
@@ -95,83 +99,32 @@ export function HistoryScreen({ navigation }: Props) {
     return () => sub.unsubscribe();
   }, []);
 
-  const filtered = useMemo(() => {
-    let result = scans;
-
-    if (activeFilter && activeFilter !== 'all') {
-      result = result.filter((s) => s.label === activeFilter);
-    }
-
-    if (search.trim()) {
-      const term = search.toLowerCase();
-      result = result.filter((s) => DIAGNOSIS_MAP[s.label].label.toLowerCase().includes(term));
-    }
-
-    return result;
-  }, [scans, activeFilter, search]);
+  const filtered = useMemo(
+    () => (activeFilter ? scans.filter((s) => s.label === activeFilter) : scans),
+    [scans, activeFilter],
+  );
 
   const sections = useMemo(() => groupByDate(filtered), [filtered]);
 
-  const filterChips = [
-    { key: 'all', label: 'Todos' },
-    ...DIAGNOSIS_CLASSES.map((c) => ({ key: c, label: DIAGNOSIS_MAP[c].label })),
-  ];
-
   return (
     <View className="flex-1 bg-background">
-      {/* Search & Filters */}
-      <View className="px-container-padding pt-3 bg-background">
-        {/* Search bar */}
-        <View className="flex-row items-center bg-surface-container-low rounded-lg border border-outline-variant px-4 h-12 shadow-sm">
-          <Icon name="magnify" size={20} color="#717973" />
-          <TextInput
-            className="flex-1 ml-3 font-inter text-body-md text-on-surface"
-            placeholder="Buscar escaneos pasados..."
-            placeholderTextColor="#717973"
-            value={search}
-            onChangeText={setSearch}
-            autoCapitalize="none"
-          />
-          {search.length > 0 && (
-            <Pressable onPress={() => setSearch('')} hitSlop={8}>
-              <Icon name="close-circle" size={18} color="#717973" />
-            </Pressable>
-          )}
-        </View>
-
-        {/* Filter chips */}
+      <View className="pt-3">
         <FlatList
           horizontal
-          data={filterChips}
-          keyExtractor={(item) => item.key}
+          data={[null, ...DIAGNOSIS_CLASSES]}
+          keyExtractor={(item) => item ?? 'all'}
           showsHorizontalScrollIndicator={false}
-          className="mt-3 mb-2"
-          renderItem={({ item }) => {
-            const isActive = activeFilter === item.key || (!activeFilter && item.key === 'all');
-            return (
-              <Pressable
-                onPress={() => setActiveFilter(item.key === 'all' ? null : item.key)}
-                className="mr-3 rounded-full px-5 justify-center"
-                style={{
-                  height: 40,
-                  backgroundColor: isActive ? '#012d1d' : '#e1e3e4',
-                  borderWidth: isActive ? 0 : 1,
-                  borderColor: '#c1c8c2',
-                }}
-              >
-                <Text
-                  className="font-jetbrains text-label-md"
-                  style={{ color: isActive ? '#ffffff' : '#414844' }}
-                >
-                  {item.label}
-                </Text>
-              </Pressable>
-            );
-          }}
+          contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 8 }}
+          renderItem={({ item }) => (
+            <FilterChip
+              label={item}
+              isActive={activeFilter === item}
+              onPress={() => setActiveFilter(item)}
+            />
+          )}
         />
       </View>
 
-      {/* Scan List */}
       <SectionList
         sections={sections}
         keyExtractor={(item) => item.id}
@@ -182,15 +135,33 @@ export function HistoryScreen({ navigation }: Props) {
           </Text>
         )}
         ListEmptyComponent={
-          <View className="items-center py-16">
-            <Icon name="clipboard-text-outline" size={48} color="#717973" />
-            <Text className="font-inter text-body-md text-on-surface-variant mt-3">
-              No se encontraron escaneos
+          <View className="items-center py-16 gap-4">
+            <Icon name="leaf" size={56} color="#3f6653" />
+            <Text className="font-body text-body-lg text-on-surface text-center">
+              {scans.length === 0
+                ? 'Todavía no ha revisado ninguna hoja.'
+                : 'No hay revisiones de este tipo.'}
             </Text>
+            {scans.length === 0 ? (
+              <Pressable
+                onPress={() => tabNavigation.navigate('Scan')}
+                accessibilityRole="button"
+                accessibilityLabel="Revisar una hoja"
+                className="bg-primary rounded-full min-h-touch-target px-8 py-3 flex-row items-center gap-2"
+              >
+                <Icon name="camera" size={22} color="#ffffff" />
+                <Text className="font-hanken-semibold text-body-lg text-on-primary">
+                  Revisar una hoja
+                </Text>
+              </Pressable>
+            ) : null}
           </View>
         }
         renderItem={({ item }) => (
-          <Pressable onPress={() => navigation.navigate('ScanDetail', { scanId: item.id })}>
+          <Pressable
+            onPress={() => navigation.navigate('ScanDetail', { scanId: item.id })}
+            accessibilityRole="button"
+          >
             <HistoryScanCard scan={item} />
           </Pressable>
         )}
@@ -199,93 +170,71 @@ export function HistoryScreen({ navigation }: Props) {
   );
 }
 
-function HistoryScanCard({ scan }: { scan: ScanRow }) {
-  const info = DIAGNOSIS_MAP[scan.label];
-  const dateStr = new Date(scan.createdAt).toLocaleDateString('es-SV', {
-    day: 'numeric',
-    month: 'short',
-  });
-  const timeStr = new Date(scan.createdAt).toLocaleTimeString('es-SV', {
-    hour: '2-digit',
-    minute: '2-digit',
-  });
-  const confPercent = `${(scan.confidence * 100).toFixed(0)}% Conf.`;
-
-  const badgeStyle = getBadgeStyle(scan.label, info);
-  const recommendation = getRecommendation(scan.label);
+function FilterChip({
+  label,
+  isActive,
+  onPress,
+}: {
+  label: DiagnosisClass | null;
+  isActive: boolean;
+  onPress: () => void;
+}) {
+  const title = label ? DIAGNOSIS_MAP[label].label : 'Todas';
 
   return (
-    <View
-      className="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden flex-row mb-3 relative"
-      style={{ height: 120 }}
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={label ? `Ver solo ${title}` : 'Ver todas'}
+      accessibilityState={{ selected: isActive }}
+      className="mr-3 flex-row items-center gap-2 rounded-full pl-1.5 pr-4 min-h-touch-target border-2"
+      style={{
+        backgroundColor: isActive ? '#012d1d' : '#ffffff',
+        borderColor: isActive ? '#012d1d' : '#c1c8c2',
+      }}
     >
-      {/* Left color strip */}
-      <View
-        className="absolute top-0 left-0 w-1 h-full"
-        style={{ backgroundColor: info.statusColor }}
-      />
-
-      {/* Image thumbnail */}
-      <View className="w-[100px] h-full">
-        <ScanThumbnail uri={scan.imageUri} size={36} />
-      </View>
-
-      {/* Content */}
-      <View className="flex-1 p-3 justify-between">
-        <View>
-          <View className="flex-row justify-between items-start">
-            <View className="flex-1 mr-2">
-              <Text className="font-hanken-semibold text-[18px] leading-tight text-on-surface">
-                {info.label}
-              </Text>
-              <Text className="font-inter text-sm text-on-surface-variant mt-0.5">
-                {dateStr} • {timeStr}
-              </Text>
-            </View>
-            <View className="rounded-md px-2 py-1" style={{ backgroundColor: badgeStyle.bg }}>
-              <Text className="font-jetbrains text-[11px]" style={{ color: badgeStyle.text }}>
-                {confPercent}
-              </Text>
-            </View>
-          </View>
+      {label ? (
+        <Image source={CLASS_PHOTOS[label]} style={{ width: 36, height: 36, borderRadius: 18 }} />
+      ) : (
+        <View className="w-9 h-9 items-center justify-center">
+          <Icon name="view-grid" size={22} color={isActive ? '#ffffff' : '#012d1d'} />
         </View>
-
-        {/* Recommendation */}
-        <View className="flex-row items-center mt-1">
-          <Icon name={recommendation.icon as never} size={16} color={info.statusColor} />
-          <Text
-            className="font-inter text-sm ml-1"
-            style={{ color: info.statusColor, fontWeight: '500' }}
-            numberOfLines={1}
-          >
-            {recommendation.text}
-          </Text>
-        </View>
-      </View>
-    </View>
+      )}
+      <Text
+        className="font-body text-body-md"
+        style={{ color: isActive ? '#ffffff' : '#191c1d' }}
+      >
+        {title}
+      </Text>
+    </Pressable>
   );
 }
 
-function getBadgeStyle(label: DiagnosisClass, info: { severity: string }) {
-  if (label === 'healthy') {
-    return { bg: '#1b4332', text: '#86af99' };
-  }
-  if (info.severity === 'critical' || info.severity === 'high') {
-    return { bg: '#ffdad6', text: '#93000a' };
-  }
-  return { bg: '#ffca98', text: '#7a532a' };
-}
+function HistoryScanCard({ scan }: { scan: ScanRow }) {
+  const info = DIAGNOSIS_MAP[scan.label];
+  const date = new Date(scan.createdAt).toLocaleDateString('es-SV', {
+    day: 'numeric',
+    month: 'long',
+  });
 
-function getRecommendation(label: DiagnosisClass): { icon: string; text: string } {
-  if (label === 'healthy') {
-    return { icon: 'check-circle-outline', text: 'Desarrollo óptimo del cultivo' };
-  }
-  const info = DIAGNOSIS_MAP[label];
-  if (info.severity === 'critical' || info.severity === 'high') {
-    return { icon: 'alert-circle-outline', text: 'Requiere atención inmediata' };
-  }
-  return {
-    icon: 'alert-outline',
-    text: info.recommendations[0] ?? 'Aplicar tratamiento preventivo',
-  };
+  return (
+    <View
+      className="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex-row mb-3"
+      style={{ minHeight: 120 }}
+    >
+      <View className="w-[100px]">
+        <View
+          testID="history-thumbnail"
+          style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 }}
+        >
+          <ScanThumbnail uri={scan.imageUri} size={36} />
+        </View>
+      </View>
+      <View className="flex-1 p-3 gap-2">
+        <Text className="font-hanken-semibold text-body-lg text-on-surface">{info.label}</Text>
+        <StatusBadge status={info.status} />
+        <Text className="font-body text-body-md text-on-surface-variant">{date}</Text>
+      </View>
+    </View>
+  );
 }

@@ -34,7 +34,7 @@ export function FormInput({
     <View className="mb-4">
       <View className="flex-row items-center mb-1.5">
         {icon && <Icon name={icon} size={18} color="#414844" />}
-        <Text className="font-jetbrains-medium text-label-md text-on-surface-variant ml-1.5">
+        <Text className="font-body-bold text-label-md text-on-surface-variant ml-1.5">
           {label}
         </Text>
       </View>
@@ -44,9 +44,9 @@ export function FormInput({
         } bg-surface-container-lowest`}
       >
         <TextInput
-          className="flex-1 font-inter text-body-md text-on-surface py-3"
+          className="flex-1 font-body text-body-md text-on-surface py-3"
           placeholder={placeholder}
-          placeholderTextColor="#717973"
+          placeholderTextColor="#414844"
           value={value}
           onChangeText={onChangeText}
           secureTextEntry={secureTextEntry && !isSecureVisible}
@@ -58,13 +58,13 @@ export function FormInput({
             <Icon
               name={isSecureVisible ? 'eye-off-outline' : 'eye-outline'}
               size={22}
-              color="#717973"
+              color="#414844"
             />
           </Pressable>
         )}
       </View>
       {error && (
-        <Text className="font-inter text-xs text-error mt-1 ml-1">{error}</Text>
+        <Text className="font-body text-label-md text-error mt-1 ml-1">{error}</Text>
       )}
     </View>
   );

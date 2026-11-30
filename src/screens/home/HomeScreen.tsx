@@ -14,7 +14,10 @@ import { useAuth } from '@/auth/AuthContext';
 import type { HomeStackParamList, AppTabParamList } from '@/navigation/types';
 import { useWeather } from '@/services/weather/useWeather';
 import { AgroclimaticModal } from '@/components/AgroclimaticModal';
-import type { AgroclimaticMetric } from '@/services/weather/weatherTypes';
+import { ClassGallery } from '@/components/ClassGallery';
+import { StatusBadge } from '@/components/StatusBadge';
+import { getAgroclimaticGuidance, isFreshWeather } from '@/services/weather/weatherService';
+import type { AgroclimaticMetric, WeatherData } from '@/services/weather/weatherTypes';
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'HomeMain'>;
 
@@ -107,24 +110,7 @@ export function HomeScreen({ navigation }: Props) {
               imageUri: s.imageUri?.startsWith('dev://') ? null : s.imageUri,
             }));
 
-          if (mapped.length > 0) {
-            setGeoScans(mapped);
-          } else {
-            const mocks = getMockScans();
-            setGeoScans(
-              mocks
-                .filter((s) => typeof s.lat === 'number' && typeof s.lon === 'number')
-                .map((s) => ({
-                  id: s.id,
-                  label: s.label,
-                  confidence: s.confidence,
-                  createdAt: s.createdAt,
-                  lat: s.lat,
-                  lon: s.lon,
-                  imageUri: null,
-                })),
-            );
-          }
+          setGeoScans(mapped);
         }),
     ];
     return () => subscriptions.forEach((sub) => sub.unsubscribe());
@@ -142,128 +128,89 @@ export function HomeScreen({ navigation }: Props) {
         <Text className="font-hanken-bold text-[28px] leading-9 text-primary">
           Hola, {userName}
         </Text>
-        <View className="flex-row items-center mt-1">
-          <Icon name="map-marker" size={18} color="#717973" />
-          <Text className="font-inter text-body-md text-on-surface-variant ml-1">
-            Campo Norte, Sector B
-          </Text>
-        </View>
       </View>
 
-      {/* FAB - Iniciar Nuevo Escaneo */}
       <Pressable
         onPress={() => tabNavigation.navigate('Scan')}
-        accessibilityLabel="Iniciar Nuevo Escaneo"
+        accessibilityRole="button"
+        accessibilityLabel="Revisar una hoja"
         className="bg-primary-container rounded-3xl p-8 items-center my-4 shadow-lg"
       >
-        <Icon name="scan-helper" size={48} color="#86af99" />
-        <Text className="font-hanken-semibold text-headline-md text-on-primary-container mt-3">
-          Iniciar Nuevo Escaneo
-        </Text>
-        <Text className="font-jetbrains text-label-md text-on-primary-container/80 text-center mt-1">
-          Detección de plagas y enfermedades asistida por IA
+        <Icon name="camera" size={56} color="#ffffff" />
+        <Text className="font-hanken-bold text-headline-md text-white mt-3">Revisar una hoja</Text>
+        <Text className="font-body text-body-md text-white text-center mt-1">
+          Tome una foto y sepa qué tiene su maíz
         </Text>
       </Pressable>
 
-      {/* Environmental Metrics 2x2 */}
+      <ClassGallery />
+
       <View className="flex-row mb-4">
-        <EnvironmentCard
-          icon="thermometer"
-          value={`${weather.temperature}°C`}
-          label="Temperatura"
-          color="#7d562d"
-          onPress={() => setSelectedMetric('temperature')}
-        />
+        <WeatherCard metric="temperature" weather={weather} onPress={setSelectedMetric} />
         <View className="w-gutter" />
-        <EnvironmentCard
-          icon="water-outline"
-          value={`${weather.humidity}%`}
-          label="Humedad"
-          color="#3f6653"
-          onPress={() => setSelectedMetric('humidity')}
-        />
+        <WeatherCard metric="humidity" weather={weather} onPress={setSelectedMetric} />
       </View>
       <View className="flex-row mb-3">
-        <EnvironmentCard
-          icon="grass"
-          value={weather.soilStatus}
-          label="Hum. Suelo"
-          color="#ffca98"
-          onPress={() => setSelectedMetric('soil')}
-        />
+        <WeatherCard metric="soil" weather={weather} onPress={setSelectedMetric} />
         <View className="w-gutter" />
-        <EnvironmentCard
-          icon="weather-windy"
-          value={`${weather.windSpeed} km/h`}
-          label="Viento"
-          color="#717973"
-          onPress={() => setSelectedMetric('wind')}
-        />
+        <WeatherCard metric="wind" weather={weather} onPress={setSelectedMetric} />
       </View>
 
-      {/* Weather status caption */}
       <Pressable
         onPress={() => setSelectedMetric('temperature')}
         accessibilityRole="button"
-        accessibilityLabel="Información sobre fuente de datos climáticos y criterio agronómico"
         testID="weather-status-badge"
-        className="flex-row items-center justify-center mb-6 py-1.5 px-3.5 self-center rounded-full bg-surface-container-lowest border border-surface-variant/70 active:bg-surface-variant/30"
+        className="items-center justify-center mb-6 min-h-touch-target self-center px-4"
       >
-        <View
-          className="w-2.5 h-2.5 rounded-full mr-2"
-          style={{
-            backgroundColor:
-              weather.source === 'live'
-                ? '#52B788'
-                : weather.source === 'cached'
-                  ? '#D4A373'
-                  : '#A0AEC0',
-          }}
-        />
-        <Text className="font-jetbrains text-[11px] text-on-surface-variant">
+        <Text className="font-body text-body-md text-on-surface-variant">
           {weather.source === 'live'
-            ? 'Clima en vivo (GPS) • Tocar para criterio'
+            ? 'Tiempo de hoy'
             : weather.source === 'cached'
-              ? 'Guardado en memoria • Modo sin conexión'
-              : 'Valores de referencia • Sin conexión'}
+              ? 'Sin internet: dato antiguo'
+              : 'Sin internet'}
         </Text>
       </Pressable>
 
-      {/* Science Banner */}
       <Pressable
         onPress={() => navigation.navigate('Contribute')}
+        accessibilityRole="button"
+        accessibilityLabel="Ayúdenos con sus fotos"
         className="flex-row items-center rounded-xl p-5 mb-6"
         style={{ backgroundColor: '#00452e' }}
       >
-        <View className="rounded-full p-3 mr-4" style={{ backgroundColor: '#95d4b3' }}>
-          <Icon name="database-outline" size={28} color="#002d1c" />
+        <View className="rounded-full p-3 mr-4" style={{ backgroundColor: '#b1f0ce' }}>
+          <Icon name="camera-plus" size={28} color="#002d1c" />
         </View>
         <View className="flex-1">
-          <Text className="font-hanken-semibold text-headline-sm" style={{ color: '#75b393' }}>
-            ¡Sé parte de la Ciencia!
+          <Text className="font-hanken-semibold text-headline-sm text-white">
+            Ayúdenos con sus fotos
           </Text>
-          <Text
-            className="font-inter text-body-md mt-0.5"
-            style={{ color: 'rgba(117,179,147,0.9)' }}
-          >
-            Contribuye con tus fotos al Dataset Nacional y ayuda a mejorar nuestra IA.
+          <Text className="font-body text-body-md text-white mt-0.5">
+            Con sus fotos la app aprende a reconocer mejor.
           </Text>
         </View>
-        <Icon name="chevron-right" size={24} color="#75b393" />
+        <Icon name="chevron-right" size={24} color="#ffffff" />
       </Pressable>
 
       {/* Recent Scans */}
       <View className="flex-row justify-between items-end mb-3">
         <Text className="font-hanken-semibold text-headline-sm text-primary">
-          Escaneos Recientes
+          Revisiones recientes
         </Text>
-        <Text className="font-jetbrains text-label-md text-surface-tint">Ver todo</Text>
+        <Pressable
+          onPress={() => tabNavigation.navigate('History')}
+          accessibilityRole="button"
+          accessibilityLabel="Ver todo"
+          className="min-h-touch-target justify-end pl-4"
+        >
+          <Text className="font-body text-label-md text-surface-tint">Ver todo</Text>
+        </Pressable>
       </View>
 
       {recentScans.length === 0 ? (
         <View className="bg-surface-container-lowest rounded-xl p-6 items-center border border-surface-variant">
-          <Text className="font-inter text-body-md text-on-surface-variant">
-            No hay escaneos registrados aun.
+          <Text className="font-body text-body-md text-on-surface-variant">
+            Todavía no ha revisado ninguna hoja.
           </Text>
         </View>
       ) : (
@@ -281,7 +228,7 @@ export function HomeScreen({ navigation }: Props) {
       {/* Field Map */}
       <View className="mt-6 mb-2">
         <Text className="font-hanken-semibold text-headline-sm text-primary mb-3">
-          Cobertura del Campo
+          Dónde tomó sus fotos
         </Text>
         <FieldCoverageMap
           scans={geoScans}
@@ -300,75 +247,90 @@ export function HomeScreen({ navigation }: Props) {
   );
 }
 
-function EnvironmentCard({
-  icon,
-  value,
-  label,
-  color,
+const WEATHER_CARDS: Record<
+  AgroclimaticMetric,
+  { title: string; testID: string; icon: 'thermometer' | 'water-outline' | 'grass' | 'weather-windy' }
+> = {
+  temperature: { title: 'Temperatura', testID: 'weather-card-temperatura', icon: 'thermometer' },
+  humidity: { title: 'Humedad', testID: 'weather-card-humedad', icon: 'water-outline' },
+  soil: { title: 'Agua en la tierra', testID: 'weather-card-tierra', icon: 'grass' },
+  wind: { title: 'Viento', testID: 'weather-card-viento', icon: 'weather-windy' },
+};
+
+const RISK_STYLES = {
+  favorable: { label: 'Bien', icon: 'check-circle', color: '#1f5c40' },
+  warning: { label: 'Atención', icon: 'alert-circle', color: '#6b4514' },
+  alert: { label: 'Cuidado', icon: 'alert', color: '#93000a' },
+} as const;
+
+/**
+ * Weather tile that says in words whether the reading is a risk. Without a real
+ * reading it shows "Sin dato" and no risk.
+ *
+ * @param {{metric: AgroclimaticMetric, weather: WeatherData, onPress: Function}} props Reading to show.
+ * @returns {JSX.Element} The tile.
+ */
+function WeatherCard({
+  metric,
+  weather,
   onPress,
 }: {
-  icon: string;
-  value: string;
-  label: string;
-  color: string;
-  onPress?: () => void;
+  metric: AgroclimaticMetric;
+  weather: WeatherData;
+  onPress: (metric: AgroclimaticMetric) => void;
 }) {
+  const card = WEATHER_CARDS[metric];
+  const guidance = getAgroclimaticGuidance(metric, weather);
+  const hasData =
+    weather.source !== 'offline_default' && guidance.currentValueDisplay !== 'Sin dato';
+  const value = hasData ? guidance.currentValueDisplay : 'Sin dato';
+  const risk = hasData && isFreshWeather(weather) ? RISK_STYLES[guidance.riskStatus] : null;
+
   return (
     <Pressable
-      onPress={onPress}
+      onPress={() => onPress(metric)}
       accessibilityRole="button"
-      accessibilityLabel={`Métrica climática ${label}: ${value}. Tocar para ver criterio agronómico.`}
-      testID={`weather-card-${label.toLowerCase().replace(/[^a-z0-9]/g, '')}`}
-      className="flex-1 bg-surface-container-lowest rounded-xl border border-surface-variant p-4 items-center justify-center shadow-sm active:bg-surface-variant/20"
+      accessibilityLabel={`${card.title}: ${value}${risk ? `, ${risk.label}` : ''}`}
+      testID={card.testID}
+      className="flex-1 bg-surface-container-lowest rounded-xl border border-surface-variant p-3 items-center shadow-sm"
     >
-      <Icon name={icon as never} size={28} color={color} />
-      <Text className="font-hanken-semibold text-headline-sm text-on-surface mt-2">{value}</Text>
-      <Text className="font-jetbrains text-label-md text-on-surface-variant mt-0.5">{label}</Text>
+      <Icon name={card.icon} size={28} color="#1f5c40" />
+      <Text className="font-body text-label-md text-on-surface-variant mt-1 text-center">
+        {card.title}
+      </Text>
+      <Text className="font-hanken-semibold text-headline-sm text-on-surface">{value}</Text>
+      {risk ? (
+        <View className="flex-row items-center gap-1 mt-1">
+          <Icon name={risk.icon} size={18} color={risk.color} />
+          <Text className="font-hanken-semibold text-body-md" style={{ color: risk.color }}>
+            {risk.label}
+          </Text>
+        </View>
+      ) : null}
     </Pressable>
   );
 }
 
 function ScanCard({ scan, onPress }: { scan: ScanSummary; onPress?: () => void }) {
   const info = DIAGNOSIS_MAP[scan.label];
-  const timeAgo = getTimeAgo(scan.createdAt);
-  const confPercent = `${(scan.confidence * 100).toFixed(0)}%`;
-
-  const badgeColor =
-    scan.label === 'healthy'
-      ? { bg: 'rgba(177,240,206,0.3)', text: '#3f6653' }
-      : info.severity === 'critical' || info.severity === 'high'
-        ? { bg: 'rgba(255,218,214,0.5)', text: '#ba1a1a' }
-        : { bg: 'rgba(255,202,152,0.3)', text: '#7d562d' };
 
   return (
     <Pressable
       onPress={onPress}
-      accessibilityLabel={`Ver detalle de escaneo ${info.label}`}
+      accessibilityRole="button"
+      accessibilityLabel={`Ver revisión de ${info.label}`}
       className="bg-surface-container-lowest rounded-xl border border-surface-variant overflow-hidden shadow-sm active:opacity-90"
       style={{ width: '100%' }}
     >
-      {/* Image thumbnail */}
-      <View className="h-28 relative">
+      <View className="h-28">
         <ScanThumbnail uri={scan.imageUri} size={40} />
-        {/* Status strip top */}
-        <View
-          className="absolute top-0 left-0 right-0 h-1"
-          style={{ backgroundColor: info.statusColor }}
-        />
       </View>
-      {/* Info */}
-      <View className="p-3">
-        <View className="flex-row justify-between items-center">
-          <Text className="font-jetbrains text-label-md text-on-surface" numberOfLines={1}>
-            {info.label}
-          </Text>
-          <View className="rounded-full px-2 py-0.5" style={{ backgroundColor: badgeColor.bg }}>
-            <Text className="font-jetbrains text-[11px]" style={{ color: badgeColor.text }}>
-              {confPercent}
-            </Text>
-          </View>
-        </View>
-        <Text className="font-inter text-sm text-on-surface-variant mt-0.5">{timeAgo}</Text>
+      <View className="p-3 gap-1">
+        <Text className="font-hanken-semibold text-body-lg text-on-surface">{info.label}</Text>
+        <StatusBadge status={info.status} />
+        <Text className="font-body text-body-md text-on-surface-variant">
+          {getTimeAgo(scan.createdAt)}
+        </Text>
       </View>
     </Pressable>
   );
@@ -378,7 +340,7 @@ function getTimeAgo(timestamp: number): string {
   const diff = Date.now() - timestamp;
   const hours = Math.floor(diff / (1000 * 60 * 60));
   if (hours < 1) return 'Hace unos minutos';
-  if (hours < 24) return `Hace ${hours}h`;
+  if (hours < 24) return hours === 1 ? 'Hace 1 hora' : `Hace ${hours} horas`;
   const days = Math.floor(hours / 24);
   if (days === 1) return 'Ayer';
   if (days < 7) return `Hace ${days} días`;

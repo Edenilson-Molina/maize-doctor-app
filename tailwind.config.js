@@ -84,10 +84,8 @@ module.exports = {
         'hanken': ['HankenGrotesk'],
         'hanken-bold': ['HankenGrotesk_700Bold'],
         'hanken-semibold': ['HankenGrotesk_600SemiBold'],
-        'inter': ['Inter'],
-        'inter-medium': ['Inter_500Medium'],
-        'jetbrains': ['JetBrainsMono'],
-        'jetbrains-medium': ['JetBrainsMono_500Medium'],
+        'body': ['AtkinsonHyperlegible'],
+        'body-bold': ['AtkinsonHyperlegible_700Bold'],
       },
       fontSize: {
         'display-lg': ['32px', { lineHeight: '40px', fontWeight: '700' }],

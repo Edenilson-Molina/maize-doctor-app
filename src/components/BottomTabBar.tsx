@@ -15,7 +15,7 @@ const TAB_ICONS: Record<string, { active: IconName; inactive: IconName }> = {
 
 const TAB_LABELS: Record<string, string> = {
   Home: 'Inicio',
-  Scan: 'Escanear',
+  Scan: 'Revisar',
   History: 'Historial',
   Profile: 'Perfil',
 };
@@ -53,13 +53,13 @@ export function BottomTabBar({ state, navigation }: BottomTabBarProps) {
             <Icon
               name={icons ? (isFocused ? icons.active : icons.inactive) : 'help-circle-outline'}
               size={24}
-              color={isFocused ? '#1b4332' : '#717973'}
+              color={isFocused ? '#1b4332' : '#414844'}
             />
             <Text
-              className={`text-xs mt-1 ${
+              className={`text-label-md mt-1 ${
                 isFocused
                   ? 'font-hanken-semibold text-primary-container'
-                  : 'font-inter text-outline'
+                  : 'font-body text-on-surface-variant'
               }`}
             >
               {label}

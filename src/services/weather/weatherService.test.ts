@@ -28,8 +28,8 @@ describe('weatherService', () => {
 
   describe('classifySoilMoisture', () => {
     it('handles null/undefined returning Adecuada', () => {
-      expect(classifySoilMoisture(null)).toBe('Adecuada');
-      expect(classifySoilMoisture(undefined)).toBe('Adecuada');
+      expect(classifySoilMoisture(null)).toBe('Sin dato');
+      expect(classifySoilMoisture(undefined)).toBe('Sin dato');
     });
 
     it('classifies dry soil below 0.15', () => {
@@ -120,8 +120,8 @@ describe('weatherService', () => {
     it('provides correct guidance for rust-risk temperature (20-28°C)', () => {
       const guidance = getAgroclimaticGuidance('temperature', sampleData);
       expect(guidance.riskStatus).toBe('alert');
-      expect(guidance.statusBadge).toContain('Roya');
-      expect(guidance.agronomicDescription).toContain('Puccinia sorghi');
+      expect(guidance.statusBadge).toContain('roya');
+      expect(guidance.agronomicDescription).toContain('roya');
     });
 
     it('provides favorable status for temperature outside rust range', () => {
@@ -134,28 +134,28 @@ describe('weatherService', () => {
       const guidance = getAgroclimaticGuidance('humidity', sampleData);
       expect(guidance.riskStatus).toBe('alert');
       expect(guidance.currentValueDisplay).toBe('85 %');
-      expect(guidance.fieldRecommendation).toContain('rocío');
+      expect(guidance.fieldRecommendation).toContain('mojada');
     });
 
     it('identifies soil moisture excess and warning', () => {
       const guidanceExcess = getAgroclimaticGuidance('soil', sampleData);
       expect(guidanceExcess.riskStatus).toBe('alert');
-      expect(guidanceExcess.statusBadge).toContain('Encharcado');
+      expect(guidanceExcess.statusBadge).toContain('Demasiada agua');
 
       const guidanceDry = getAgroclimaticGuidance('soil', { ...sampleData, soilStatus: 'Seca' });
       expect(guidanceDry.riskStatus).toBe('warning');
-      expect(guidanceDry.statusBadge).toContain('Déficit');
+      expect(guidanceDry.statusBadge).toContain('Tierra seca');
     });
 
     it('warns when wind is above 15 km/h for spray drift', () => {
       const guidanceWind = getAgroclimaticGuidance('wind', sampleData);
       expect(guidanceWind.riskStatus).toBe('alert');
-      expect(guidanceWind.statusBadge).toContain('No Apto');
-      expect(guidanceWind.fieldRecommendation).toContain('deriva');
+      expect(guidanceWind.statusBadge).toContain('No fumigue');
+      expect(guidanceWind.fieldRecommendation).toContain('viento');
 
       const safeWind = getAgroclimaticGuidance('wind', { ...sampleData, windSpeed: 8 });
       expect(safeWind.riskStatus).toBe('favorable');
-      expect(safeWind.statusBadge).toContain('Apto');
+      expect(safeWind.statusBadge).toContain('Puede fumigar');
     });
   });
 });

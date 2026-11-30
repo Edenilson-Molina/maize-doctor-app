@@ -56,16 +56,16 @@ export function RegisterScreen({ navigation }: Props) {
       >
         <View className="items-center mb-6">
           <Logo size={80} />
-          <Text className="font-hanken-bold text-display-lg text-on-surface mt-4">Crea tu cuenta</Text>
-          <Text className="font-inter text-body-md text-on-surface-variant mt-2 text-center">
-            Unete a la plataforma lider en diagnostico agricola de precision.
+          <Text className="font-hanken-bold text-[32px] leading-10 text-on-surface mt-4">Cree su cuenta</Text>
+          <Text className="font-body text-body-md text-on-surface-variant mt-2 text-center">
+            No necesita cuenta para revisar sus hojas.
           </Text>
         </View>
 
         <View className="bg-surface-container-lowest rounded-xl p-6 mb-6">
           <FormInput
-            label="Nombre Completo"
-            placeholder="Ej. Juan Perez"
+            label="Nombre completo"
+            placeholder="Ej. Juan Pérez"
             value={name}
             onChangeText={(t) => {
               setName(t);
@@ -77,7 +77,7 @@ export function RegisterScreen({ navigation }: Props) {
           />
 
           <FormInput
-            label="Correo Electronico"
+            label="Correo electrónico"
             placeholder="usuario@campo.com"
             value={email}
             onChangeText={(t) => {
@@ -104,7 +104,7 @@ export function RegisterScreen({ navigation }: Props) {
           />
 
           <FormInput
-            label="Confirmar Contraseña"
+            label="Repita la contraseña"
             placeholder="........"
             value={confirmPassword}
             onChangeText={(t) => {
@@ -118,7 +118,7 @@ export function RegisterScreen({ navigation }: Props) {
 
           {serverError ? (
             <View className="bg-error-container rounded-lg p-3 mb-4">
-              <Text className="font-inter text-sm text-on-error-container">{serverError}</Text>
+              <Text className="font-body text-label-md text-on-error-container">{serverError}</Text>
             </View>
           ) : null}
 
@@ -130,7 +130,7 @@ export function RegisterScreen({ navigation }: Props) {
             disabled={isSubmitting}
           >
             <Text className="font-hanken-bold text-body-lg text-on-primary mr-2">
-              Registrarse
+              Crear cuenta
             </Text>
           </Pressable>
         </View>
@@ -139,9 +139,9 @@ export function RegisterScreen({ navigation }: Props) {
           className="flex-row justify-center mb-6"
           onPress={() => navigation.navigate('Login')}
         >
-          <Text className="font-inter text-body-md text-on-surface">¿Ya tienes cuenta? </Text>
+          <Text className="font-body text-body-md text-on-surface">¿Ya tiene cuenta? </Text>
           <Text className="font-hanken-bold text-body-md text-on-surface underline">
-            Inicia sesion
+            Inicie sesión
           </Text>
         </Pressable>
       </ScrollView>

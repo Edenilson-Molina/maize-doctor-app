@@ -12,7 +12,7 @@ export const AUTHORS =
   'Josias Abner Rivas Fuentes, David Alejandro Deras Cerros y Elmer Edenilson Rosales Molina';
 
 export const MODEL_NOTICE =
-  'El modelo que diagnostica las hojas se distribuye bajo Creative Commons Atribución-NoComercial-CompartirIgual 4.0 (CC BY-NC-SA 4.0). Puedes compartirlo con atribución, sin fines comerciales y bajo la misma licencia.';
+  'El modelo que diagnostica las hojas se distribuye bajo Creative Commons Atribución-NoComercial-CompartirIgual 4.0 (CC BY-NC-SA 4.0). Puede compartirlo con atribución, sin fines comerciales y bajo la misma licencia.';
 
 export const MODEL_LICENSE_URL = 'https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.es';
 
@@ -85,5 +85,53 @@ export const DATA_SOURCES: DataSource[] = [
     author: 'Workspace david-deras (Roboflow)',
     license: 'CC BY 4.0',
     url: 'https://universe.roboflow.com/david-deras/maize-deficiency-scanner-z2whz',
+  },
+];
+
+export interface PhotoCredit {
+  source: string;
+  author: string;
+  license: string;
+  url: string;
+  photos: string[];
+}
+
+export const PHOTO_CHANGES_NOTICE =
+  'Las fotos de ejemplo se recortaron y se redujeron. Sus autores no respaldan esta aplicación.';
+
+export const PHOTO_CREDITS: PhotoCredit[] = [
+  {
+    source: 'Corn Leaf',
+    author: 'Labonis Workspace',
+    license: 'CC BY 4.0',
+    url: 'https://universe.roboflow.com/labonis-workspace/corn-leaf-hd9iy',
+    photos: [
+      'healthy',
+      'fall_armyworm',
+      'nitrogen_deficiency',
+      'phosphorus_deficiency',
+      'potassium_deficiency',
+    ],
+  },
+  {
+    source: 'Maize Crop Disease (Leaf)',
+    author: 'Abebe Adege (2026)',
+    license: 'CC BY 4.0',
+    url: 'https://doi.org/10.17632/6w6gsvghfw.1',
+    photos: ['common_rust', 'lethal_necrosis'],
+  },
+  {
+    source: 'Maize Leaf',
+    author: 'Workspace david-deras (Roboflow)',
+    license: 'CC BY 4.0',
+    url: 'https://universe.roboflow.com/david-deras/maize-leaf-7zwoi-he5vd',
+    photos: ['gray_leaf_spot'],
+  },
+  {
+    source: 'Maize, Beans and Tomatoes Image Dataset for Africa',
+    author: 'osutokaggle y autores de TOM2024, Makerere, NUST y YEESI Lab',
+    license: 'CC BY 4.0 y CC0 1.0',
+    url: 'https://www.kaggle.com/datasets/osutokaggle/maize-beans-and-tomatoes-image-dataset-for-africa',
+    photos: ['northern_corn_leaf_blight'],
   },
 ];

@@ -17,7 +17,10 @@ export interface SeverityGuide {
 }
 
 export const SEVERITY_DISCLAIMER =
-  'La app no mide qué tan avanzado está el daño. Compare su hoja con estas descripciones y elija la que más se le parezca.';
+  'La app no mide cuánto daño hay. Toque la descripción que más se parezca a su hoja.';
+
+export const SEVERITY_EXPERT_NOTE =
+  'Antes de comprar o aplicar un producto, confirme con un técnico agrícola.';
 
 const MILD_COLOR = '#2d6a4f';
 const MODERATE_COLOR = '#d4a373';
@@ -29,7 +32,7 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'optimal',
         title: 'Todo en orden',
-        extent: 'Sin señales de enfermedad ni de falta de nutrientes',
+        extent: 'Sin manchas ni hojas dañadas',
         accentColor: MILD_COLOR,
         scientificScale:
           'Estado Óptimo: Vigor Pleno — 0 % de síntomas patológicos o estrés nutricional.',
@@ -47,13 +50,13 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'watch',
         title: 'Sana, pero con riesgo alrededor',
-        extent: 'La hoja está bien, pero el clima o los lotes vecinos son un riesgo',
+        extent: 'La hoja está bien, pero hay peligro cerca',
         accentColor: MODERATE_COLOR,
         scientificScale:
           'Estado Preventivo: Alerta Agroclimática — tejido asintomático bajo condiciones de alto riesgo microclimático.',
         signs: [
           'La hoja no tiene ningún síntoma.',
-          'Pero hay humedad arriba del 90 %, lloviznas seguidas o rocío que dura toda la mañana.',
+          'Pero hay mucha humedad, lloviznas seguidas o rocío que dura toda la mañana.',
           'O ya hay focos de enfermedad en parcelas cercanas.',
         ],
         actions: [
@@ -70,12 +73,12 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'mild',
         title: 'Apenas empieza',
-        extent: 'Menos del 2 % de la hoja con manchas',
+        extent: 'Pocos granitos, casi toda la hoja está verde',
         accentColor: MILD_COLOR,
         scientificScale:
           'Escala Cobb modificada (Peterson et al., 1948): < 1 % a 2 % del área foliar afectada.',
         signs: [
-          'Puntitos café o color herrumbre, del tamaño de una cabeza de alfiler.',
+          'Granitos café rojizos, muy pequeños.',
           'Aparecen sueltos y en las dos caras de las hojas de abajo.',
           'La piel de la hoja todavía se ve casi entera.',
         ],
@@ -88,7 +91,7 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'moderate',
         title: 'Ya se está extendiendo',
-        extent: 'Entre el 3 % y el 15 % de la hoja de la mazorca y las de al lado',
+        extent: 'Muchos granitos que ya forman franjas',
         accentColor: MODERATE_COLOR,
         scientificScale:
           'Escala Cobb modificada: 3 % a 15 % del área foliar afectada en la hoja de la mazorca.',
@@ -106,7 +109,7 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'critical',
         title: 'Daño grave',
-        extent: 'Más del 15 %, y puede pasar del 35 % de la hoja',
+        extent: 'La hoja está llena y empieza a secarse',
         accentColor: CRITICAL_COLOR,
         scientificScale: 'Escala Cobb modificada: > 15 % a 35 %+ del área foliar afectada.',
         signs: [
@@ -127,12 +130,12 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'mild',
         title: 'Apenas empieza',
-        extent: 'Entre el 0.5 % y el 5 % de la hoja',
+        extent: 'Pocas manchas largas, solo en hojas de abajo',
         accentColor: MILD_COLOR,
         scientificScale: 'Escala Vieira et al. (2014): 0.5 % a 5.0 % del área foliar afectada.',
         signs: [
-          'Manchas alargadas en forma de puro, de 2.5 a 5 cm de largo.',
-          'De color verde grisáceo o pajizo.',
+          'Manchas largas, del largo de un dedo o menos.',
+          'De color verde gris o color paja.',
           'Solo en las hojas de más abajo.',
         ],
         actions: [
@@ -144,11 +147,11 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'moderate',
         title: 'Ya se está extendiendo',
-        extent: 'Entre el 5 % y el 25 % de la hoja',
+        extent: 'Varias manchas que se juntan',
         accentColor: MODERATE_COLOR,
         scientificScale: 'Escala Vieira et al. (2014): 5.1 % a 25.0 % del área foliar afectada.',
         signs: [
-          'Manchas de 5 a 15 cm que se van uniendo entre sí.',
+          'Manchas más largas que un dedo que se van juntando.',
           'El centro de la mancha se pone oscuro por el moho.',
           'Ya hay daño en las hojas pegadas a la mazorca.',
         ],
@@ -161,7 +164,7 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'critical',
         title: 'Daño grave',
-        extent: 'Más del 25 %, y puede pasar del 66 % de la hoja',
+        extent: 'Casi toda la hoja está seca',
         accentColor: CRITICAL_COLOR,
         scientificScale: 'Escala Vieira et al. (2014): > 25.0 % a 66 %+ del área foliar afectada.',
         signs: [
@@ -182,11 +185,11 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'mild',
         title: 'Apenas empieza',
-        extent: 'Menos del 2.5 % de la hoja',
+        extent: 'Pocas rayas, solo en hojas de abajo',
         accentColor: MILD_COLOR,
         scientificScale: 'Escala Brito et al. (2007): < 2.5 % del área foliar afectada.',
         signs: [
-          'Manchitas café o amarillas, angostas, de 1 a 2 cm de largo.',
+          'Rayitas café o amarillas, angostas y cortas.',
           'Van encajonadas entre las venas de la hoja.',
           'Solo en las hojas viejas de abajo.',
         ],
@@ -199,11 +202,11 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'moderate',
         title: 'Ya se está extendiendo',
-        extent: 'Entre el 2.6 % y el 15 % de la hoja',
+        extent: 'Muchas rayas, ya en hojas de en medio',
         accentColor: MODERATE_COLOR,
         scientificScale: 'Escala Brito et al. (2007): 2.6 % a 15.0 % del área foliar afectada.',
         signs: [
-          'Manchas claramente rectangulares de 2 a 6 cm, con los bordes rectos pegados a las venas.',
+          'Rayas rectas y más largas, pegadas a las venas.',
           'Con el rocío se ven grises y opacas.',
           'Ya hay daño en las hojas de en medio.',
         ],
@@ -216,7 +219,7 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'critical',
         title: 'Daño grave',
-        extent: 'Más del 15 %, y puede pasar del 40 % de la hoja',
+        extent: 'Las rayas se juntan y la hoja se seca',
         accentColor: CRITICAL_COLOR,
         scientificScale: 'Escala Brito et al. (2007): > 15.0 % a 40 %+ del área foliar afectada.',
         signs: [
@@ -237,7 +240,7 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'mild',
         title: 'Apenas empieza',
-        extent: 'Grado 2 de 5 en la escala internacional',
+        extent: 'Rayas amarillas en las hojas nuevas',
         accentColor: MILD_COLOR,
         scientificScale:
           'Escala CIMMYT (Wangai et al., 2012): grado 2 — moteado suave, estrías finas.',
@@ -255,7 +258,7 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'moderate',
         title: 'Ya se está extendiendo',
-        extent: 'Grados 3 y 4 de 5 en la escala internacional',
+        extent: 'Hojas amarillas y planta pequeña',
         accentColor: MODERATE_COLOR,
         scientificScale: 'Escala CIMMYT: grados 3 a 4 — clorosis severa y necrosis marginal.',
         signs: [
@@ -272,7 +275,7 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'critical',
         title: 'Daño grave',
-        extent: 'Grado 5 de 5: la planta se muere',
+        extent: 'La planta se está muriendo',
         accentColor: CRITICAL_COLOR,
         scientificScale: 'Escala CIMMYT: grado 5 — necrosis apical total y muerte de la planta.',
         signs: [
@@ -293,13 +296,13 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'mild',
         title: 'Apenas empieza',
-        extent: 'Grados 1 a 3 de 9 en la escala internacional',
+        extent: 'Raspones y agujeritos',
         accentColor: MILD_COLOR,
         scientificScale:
           'Escala Davis et al. (1992): grados 1 a 3 — raspado y perforaciones menores a 1.3 cm.',
         signs: [
           'Ventanitas transparentes donde el gusanito raspó la hoja sin atravesarla.',
-          'Agujeritos del tamaño de un perdigón.',
+          'Agujeritos como la cabeza de un fósforo.',
           'Casi no se ve excremento.',
         ],
         actions: [
@@ -311,7 +314,7 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'moderate',
         title: 'Ya se está extendiendo',
-        extent: 'Grados 4 a 6 de 9 en la escala internacional',
+        extent: 'Agujeros grandes y excremento',
         accentColor: MODERATE_COLOR,
         scientificScale:
           'Escala Davis et al. (1992): grados 4 a 6 — lesiones mayores a 2.5 cm y excremento abundante.',
@@ -329,13 +332,13 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'critical',
         title: 'Daño grave',
-        extent: 'Grados 7 a 9 de 9: el cogollo está destruido',
+        extent: 'El cogollo está destruido',
         accentColor: CRITICAL_COLOR,
         scientificScale:
           'Escala Davis et al. (1992): grados 7 a 9 — desgarro total del cogollo y meristemo devorado.',
         signs: [
           'Cogollo deshilachado, molido y con pudrición húmeda.',
-          'Gusanos grandes de más de 3 cm barrenando el tallo.',
+          'Gusanos grandes metidos en el tallo.',
           'La planta perdió su eje central.',
         ],
         actions: [
@@ -352,7 +355,7 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'mild',
         title: 'Apenas empieza',
-        extent: 'Menos del 15 % del follaje amarillento',
+        extent: 'Poco amarillo, solo en hojas de abajo',
         accentColor: MILD_COLOR,
         scientificScale:
           'Guía Iowa State University Extension: clorosis basal < 15 % del dosel foliar.',
@@ -369,7 +372,7 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'moderate',
         title: 'Ya se está extendiendo',
-        extent: 'Entre el 15 % y el 40 % del follaje',
+        extent: 'Amarillo en varias hojas',
         accentColor: MODERATE_COLOR,
         scientificScale:
           'Guía Iowa State University Extension: amarillamiento en "V" en 15 % a 40 % del dosel.',
@@ -387,7 +390,7 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'critical',
         title: 'Daño grave',
-        extent: 'Más del 40 % del follaje, con las hojas de abajo secas',
+        extent: 'Hojas de abajo y de en medio secas',
         accentColor: CRITICAL_COLOR,
         scientificScale:
           'Guía Iowa State University Extension: > 40 % del dosel con desecación total de hojas inferiores.',
@@ -410,7 +413,7 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'mild',
         title: 'Apenas empieza',
-        extent: 'Puntas moradas en las hojas de abajo, con la planta todavía chica',
+        extent: 'Puntas moradas en hojas de abajo',
         accentColor: MILD_COLOR,
         scientificScale:
           'Guía Iowa State University Extension: pigmentación en puntas de hojas basales en estadios V2-V4.',
@@ -427,7 +430,7 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'moderate',
         title: 'Ya se está extendiendo',
-        extent: 'Morado en el tallo y en varias hojas de abajo y de en medio',
+        extent: 'Morado en el tallo y en varias hojas',
         accentColor: MODERATE_COLOR,
         scientificScale:
           'Guía Iowa State University Extension: coloración violácea en tallo y hojas basales o medias.',
@@ -444,7 +447,7 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'critical',
         title: 'Daño grave',
-        extent: 'Plantas raquíticas y floración despareja',
+        extent: 'Plantas muy pequeñas',
         accentColor: CRITICAL_COLOR,
         scientificScale:
           'Guía Iowa State University Extension: plantas raquíticas con asincronía floral pronunciada.',
@@ -467,7 +470,7 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'mild',
         title: 'Apenas empieza',
-        extent: 'Bordes amarillos en las hojas de más abajo',
+        extent: 'Orillas amarillas en hojas de abajo',
         accentColor: MILD_COLOR,
         scientificScale: 'Guía IPNI: clorosis marginal en hojas basales inferiores.',
         signs: [
@@ -483,7 +486,7 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'moderate',
         title: 'Ya se está extendiendo',
-        extent: 'Bordes quemados en las hojas de abajo y de en medio',
+        extent: 'Orillas secas en hojas de abajo y de en medio',
         accentColor: MODERATE_COLOR,
         scientificScale:
           'Guía IPNI: necrosis de bordes foliares en hojas del tercio basal y medio.',
@@ -501,7 +504,7 @@ export const SEVERITY_GUIDE: Record<DiagnosisClass, SeverityGuide> = {
       {
         key: 'critical',
         title: 'Daño grave',
-        extent: 'El quemado avanza al centro de la hoja y los tallos se doblan',
+        extent: 'Lo seco llega al centro y el tallo se dobla',
         accentColor: CRITICAL_COLOR,
         scientificScale:
           'Guía IPNI: necrosis que avanza al centro foliar, con tallos de médula hueca y acame.',

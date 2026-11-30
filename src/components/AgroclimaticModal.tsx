@@ -5,7 +5,7 @@ import {
   type AgroclimaticMetric,
   type WeatherData,
 } from '@/services/weather/weatherTypes';
-import { getAgroclimaticGuidance } from '@/services/weather/weatherService';
+import { getAgroclimaticGuidance, isFreshWeather } from '@/services/weather/weatherService';
 
 interface AgroclimaticModalProps {
   visible: boolean;
@@ -17,7 +17,7 @@ interface AgroclimaticModalProps {
 const METRIC_TABS: Array<{ id: AgroclimaticMetric; label: string; icon: string }> = [
   { id: 'temperature', label: 'Temperatura', icon: 'thermometer' },
   { id: 'humidity', label: 'Humedad', icon: 'water-outline' },
-  { id: 'soil', label: 'Suelo', icon: 'grass' },
+  { id: 'soil', label: 'Tierra', icon: 'grass' },
   { id: 'wind', label: 'Viento', icon: 'weather-windy' },
 ];
 
@@ -36,6 +36,7 @@ export function AgroclimaticModal({
   }, [visible, selectedMetric]);
 
   const guidance = getAgroclimaticGuidance(activeMetric, weather);
+  const hasData = isFreshWeather(weather);
 
   const badgeTheme =
     guidance.riskStatus === 'alert'
@@ -62,25 +63,25 @@ export function AgroclimaticModal({
               </View>
               <View className="flex-1">
                 <Text className="font-hanken-semibold text-headline-sm text-primary">
-                  Criterio Agroclimático
+                  ¿Cómo está el tiempo para su maíz?
                 </Text>
-                <Text className="font-jetbrains text-label-sm text-on-surface-variant">
+                <Text className="font-body text-label-md text-on-surface-variant">
                   {weather.source === 'live'
-                    ? 'Lectura en vivo vía GPS'
+                    ? 'Tiempo de hoy'
                     : weather.source === 'cached'
-                      ? 'Lectura guardada (Modo sin conexión)'
-                      : 'Valores agronómicos de referencia'}
+                      ? 'Sin internet: dato antiguo'
+                      : 'Sin internet'}
                 </Text>
               </View>
             </View>
 
             <Pressable
               onPress={onClose}
-              accessibilityLabel="Cerrar ventana de criterio climático"
+              accessibilityLabel="Cerrar ventana del tiempo"
               testID="close-agroclimatic-modal"
               className="p-2 rounded-full active:bg-surface-variant/40"
             >
-              <Icon name="close" size={24} color="#717973" />
+              <Icon name="close" size={24} color="#414844" />
             </Pressable>
           </View>
 
@@ -93,7 +94,7 @@ export function AgroclimaticModal({
                   key={tab.id}
                   onPress={() => setActiveMetric(tab.id)}
                   testID={`tab-${tab.id}`}
-                  accessibilityLabel={`Ver criterio de ${tab.label}`}
+                  accessibilityLabel={`Ver ${tab.label}`}
                   className={`flex-1 py-2 px-1 items-center rounded-xl ${
                     isSelected ? 'bg-primary' : 'bg-transparent'
                   }`}
@@ -104,8 +105,8 @@ export function AgroclimaticModal({
                     color={isSelected ? '#FFFFFF' : '#4A5568'}
                   />
                   <Text
-                    className={`font-jetbrains text-[11px] mt-1 ${
-                      isSelected ? 'text-white font-bold' : 'text-on-surface-variant'
+                    className={`font-body text-label-md mt-1 ${
+                      isSelected ? 'font-body-bold text-white' : 'text-on-surface-variant'
                     }`}
                     numberOfLines={1}
                   >
@@ -116,59 +117,73 @@ export function AgroclimaticModal({
             })}
           </View>
 
-          <ScrollView showsVerticalScrollIndicator={false} className="mb-2">
-            {/* Value & Badge Card */}
-            <View
-              className="p-4 rounded-2xl border mb-4"
-              style={{ backgroundColor: badgeTheme.bg, borderColor: badgeTheme.border }}
+          {!hasData ? (
+            <View className="p-4 mb-4 rounded-2xl bg-surface-container-low">
+              <Text className="font-hanken-semibold text-headline-md text-on-surface">Sin dato</Text>
+              <Text className="font-body text-body-md text-on-surface mt-1">
+                Conéctese a internet y active la ubicación para ver el tiempo de hoy.
+              </Text>
+            </View>
+          ) : null}
+
+          {hasData ? (
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              className="mb-2"
             >
-              <View className="flex-row justify-between items-center mb-1.5">
-                <Text className="font-hanken-semibold text-headline-md text-on-surface">
-                  {guidance.currentValueDisplay}
-                </Text>
-                <View
-                  className="px-2.5 py-1 rounded-full border"
-                  style={{ backgroundColor: badgeTheme.bg, borderColor: badgeTheme.border }}
-                >
-                  <Text
-                    className="font-jetbrains text-label-sm font-semibold"
-                    style={{ color: badgeTheme.text }}
+              {/* Value & Badge Card */}
+              <View
+                className="p-4 rounded-2xl border mb-4"
+                style={{ backgroundColor: badgeTheme.bg, borderColor: badgeTheme.border }}
+              >
+                <View className="flex-row justify-between items-center mb-1.5">
+                  <Text className="font-hanken-semibold text-headline-md text-on-surface">
+                    {guidance.currentValueDisplay}
+                  </Text>
+                  <View
+                    className="px-2.5 py-1 rounded-full border"
+                    style={{ backgroundColor: badgeTheme.bg, borderColor: badgeTheme.border }}
                   >
-                    {guidance.statusBadge}
+                    <Text
+                      className="font-body text-label-md font-body-bold"
+                      style={{ color: badgeTheme.text }}
+                    >
+                      {guidance.statusBadge}
+                    </Text>
+                  </View>
+                </View>
+                <Text className="font-body text-label-md text-on-surface-variant">
+                  {guidance.title}
+                </Text>
+              </View>
+
+              {/* Agronomic Meaning (Section 4.1 from manual) */}
+              <View className="bg-surface-container-lowest p-4 rounded-2xl border border-surface-variant mb-3">
+                <View className="flex-row items-center mb-2">
+                  <Icon name="book-open-page-variant-outline" size={20} color="#2D6A4F" />
+                  <Text className="font-hanken-semibold text-body-lg text-primary ml-2">
+                    Qué significa
                   </Text>
                 </View>
-              </View>
-              <Text className="font-jetbrains text-label-sm text-on-surface-variant">
-                Variable evaluada: {guidance.title}
-              </Text>
-            </View>
-
-            {/* Agronomic Meaning (Section 4.1 from manual) */}
-            <View className="bg-surface-container-lowest p-4 rounded-2xl border border-surface-variant mb-3">
-              <View className="flex-row items-center mb-2">
-                <Icon name="book-open-page-variant-outline" size={20} color="#2D6A4F" />
-                <Text className="font-hanken-semibold text-body-lg text-primary ml-2">
-                  Qué Significa en el Cultivo
+                <Text className="font-body text-body-md text-on-surface leading-5">
+                  {guidance.agronomicDescription}
                 </Text>
               </View>
-              <Text className="font-inter text-body-md text-on-surface leading-5">
-                {guidance.agronomicDescription}
-              </Text>
-            </View>
 
-            {/* Field Recommendation */}
-            <View className="bg-surface-container-lowest p-4 rounded-2xl border border-surface-variant mb-4">
-              <View className="flex-row items-center mb-2">
-                <Icon name="shield-check-outline" size={20} color="#D4A373" />
-                <Text className="font-hanken-semibold text-body-lg text-on-surface ml-2">
-                  Recomendación Práctica en Lote
+              {/* Field Recommendation */}
+              <View className="bg-surface-container-lowest p-4 rounded-2xl border border-surface-variant mb-4">
+                <View className="flex-row items-center mb-2">
+                  <Icon name="shield-check-outline" size={20} color="#D4A373" />
+                  <Text className="font-hanken-semibold text-body-lg text-on-surface ml-2">
+                    Qué hacer
+                  </Text>
+                </View>
+                <Text className="font-body text-body-md text-on-surface leading-5">
+                  {guidance.fieldRecommendation}
                 </Text>
               </View>
-              <Text className="font-inter text-body-md text-on-surface leading-5">
-                {guidance.fieldRecommendation}
-              </Text>
-            </View>
-          </ScrollView>
+            </ScrollView>
+          ) : null}
 
           {/* Action Button */}
           <Pressable

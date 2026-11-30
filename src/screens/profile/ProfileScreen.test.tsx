@@ -10,6 +10,14 @@ jest.mock('expo-secure-store', () => ({
   deleteItemAsync: jest.fn().mockResolvedValue(undefined),
 }));
 
+let mockVersion: string | null = '1.4.2';
+
+jest.mock('expo-application', () => ({
+  get nativeApplicationVersion() {
+    return mockVersion;
+  },
+}));
+
 const mockGetImpactStats = jest.fn();
 const mockGetPendingSyncCount = jest.fn();
 const mockTrySyncNow = jest.fn();
@@ -62,7 +70,7 @@ describe('ProfileScreen', () => {
     expect(await findByText('Nuevo')).toBeTruthy();
     expect(await findByText('0%')).toBeTruthy();
     expect(
-      await findByText("Faltan 10 escaneos o contribuciones para el rango 'Contribuidor'."),
+      await findByText("Faltan 10 fotos para el nivel 'Ayudante'."),
     ).toBeTruthy();
   });
 
@@ -75,7 +83,18 @@ describe('ProfileScreen', () => {
     const { findByText } = await renderProfileScreen();
 
     expect(await findByText('45')).toBeTruthy();
-    expect(await findByText('Experto de Campo')).toBeTruthy();
+    expect(await findByText('Conocedor del campo')).toBeTruthy();
+  });
+
+  it('uses the singular when one photo is missing', async () => {
+    mockGetImpactStats.mockResolvedValue({
+      totalScans: 9,
+      totalContributions: 0,
+      totalActivity: 9,
+    });
+    const { findByText } = await renderProfileScreen();
+
+    expect(await findByText("Falta 1 foto para el nivel 'Ayudante'.")).toBeTruthy();
   });
 
   it('shows a maximum-rank message once the top tier is reached', async () => {
@@ -86,9 +105,9 @@ describe('ProfileScreen', () => {
     });
     const { findByText } = await renderProfileScreen();
 
-    expect(await findByText('Master Field')).toBeTruthy();
+    expect(await findByText('Maestro del campo')).toBeTruthy();
     expect(
-      await findByText('¡Alcanzaste el rango máximo! Gracias por tu aporte a la ciencia.'),
+      await findByText('Llegó al nivel más alto. ¡Gracias por su ayuda!'),
     ).toBeTruthy();
   });
 
@@ -103,10 +122,46 @@ describe('ProfileScreen', () => {
     expect(await findByText('Iniciar Sesión')).toBeTruthy();
     expect(
       await findByText(
-        'Tu cuenta solo sirve para sincronizar tus aportes cuando haya internet. Puedes escanear y revisar tu historial sin iniciar sesión.',
+        'No necesita cuenta para revisar sus hojas. La cuenta solo sirve para enviar sus fotos y avisos cuando haya internet.',
       ),
     ).toBeTruthy();
     expect(queryByText('Cerrar Sesión')).toBeNull();
+  });
+});
+
+describe('ProfileScreen facts', () => {
+  beforeEach(() => {
+    mockVersion = '1.4.2';
+    mockGetImpactStats.mockResolvedValue({
+      totalScans: 0,
+      totalContributions: 0,
+      totalActivity: 0,
+    });
+    mockGetPendingSyncCount.mockResolvedValue(0);
+    mockHasMismatch.mockResolvedValue(false);
+  });
+
+  it('labels the scan count as analysed photos', async () => {
+    const { findByText, queryByText } = await renderProfileScreen();
+
+    expect(await findByText('Fotos analizadas')).toBeTruthy();
+    expect(queryByText('Imágenes Validadas')).toBeNull();
+  });
+
+  it('shows the installed version', async () => {
+    const { findByText, queryByText } = await renderProfileScreen();
+
+    expect(await findByText('DoctorMaíz 1.4.2')).toBeTruthy();
+    expect(queryByText(/Agri-Precision/)).toBeNull();
+  });
+
+  it('shows only the name when the version is unknown', async () => {
+    mockVersion = null;
+
+    const { findByText, queryByText } = await renderProfileScreen();
+
+    expect(await findByText('DoctorMaíz')).toBeTruthy();
+    expect(queryByText(/null/)).toBeNull();
   });
 });
 
@@ -129,7 +184,7 @@ describe('ProfileScreen pending sync', () => {
 
     const { findByText } = await renderProfileScreen();
 
-    expect(await findByText('2 aportes sin sincronizar')).toBeTruthy();
+    expect(await findByText('2 envíos pendientes')).toBeTruthy();
   });
 
   it('uses the singular wording for a single pending record', async () => {
@@ -137,7 +192,7 @@ describe('ProfileScreen pending sync', () => {
 
     const { findByText } = await renderProfileScreen();
 
-    expect(await findByText('1 aporte sin sincronizar')).toBeTruthy();
+    expect(await findByText('1 envío pendiente')).toBeTruthy();
   });
 
   it('hides the pending row when everything is synced', async () => {
@@ -146,7 +201,7 @@ describe('ProfileScreen pending sync', () => {
     const { queryByText, findByText } = await renderProfileScreen();
 
     await findByText('Nuevo');
-    expect(queryByText(/sin sincronizar/)).toBeNull();
+    expect(queryByText(/pendiente/)).toBeNull();
   });
 
   it('retries the sync and reports the result when tapped', async () => {
@@ -154,10 +209,10 @@ describe('ProfileScreen pending sync', () => {
 
     const { findByLabelText, findByText } = await renderProfileScreen();
 
-    await fireEvent.press(await findByLabelText('Sincronizar ahora'));
+    await fireEvent.press(await findByLabelText('Enviar ahora'));
 
     await waitFor(() => expect(mockTrySyncNow).toHaveBeenCalledTimes(1));
-    expect(await findByText('Guardado y sincronizado')).toBeTruthy();
+    expect(await findByText('Guardado y enviado')).toBeTruthy();
   });
 });
 

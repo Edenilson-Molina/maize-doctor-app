@@ -32,7 +32,7 @@ describe('FieldCoverageMap', () => {
   it('renders the badge count with the correct number of scans', async () => {
     const { getByText } = await render(<FieldCoverageMap scans={MOCK_SCANS} />);
 
-    expect(getByText('2 escaneos geolocalizados')).toBeTruthy();
+    expect(getByText('2 fotos en el mapa')).toBeTruthy();
   });
 
   it('toggles map type between satellite and standard when button is pressed', async () => {
@@ -40,16 +40,16 @@ describe('FieldCoverageMap', () => {
       <FieldCoverageMap scans={MOCK_SCANS} />
     );
 
-    expect(getByText('Satelital')).toBeTruthy();
+    expect(getByText('Foto aérea')).toBeTruthy();
     await fireEvent.press(getByLabelText('Cambiar tipo de mapa'));
-    expect(await findByText('Estándar')).toBeTruthy();
+    expect(await findByText('Calles')).toBeTruthy();
   });
 
   it('shows empty state overlay when there are no scans', async () => {
     const { getByText, queryByTestId } = await render(<FieldCoverageMap scans={[]} />);
 
-    expect(getByText('Sin escaneos geolocalizados')).toBeTruthy();
-    expect(getByText('0 escaneos geolocalizados')).toBeTruthy();
+    expect(getByText('Todavía no hay fotos en el mapa')).toBeTruthy();
+    expect(getByText('0 fotos en el mapa')).toBeTruthy();
     expect(queryByTestId('map-marker-scan-1')).toBeNull();
   });
 

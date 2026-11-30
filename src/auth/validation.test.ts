@@ -9,14 +9,14 @@ import {
 
 describe('validateEmail', () => {
   it('returns error for empty email', () => {
-    expect(validateEmail('')).toBe('El correo es requerido.');
-    expect(validateEmail('   ')).toBe('El correo es requerido.');
+    expect(validateEmail('')).toBe('Escriba su correo.');
+    expect(validateEmail('   ')).toBe('Escriba su correo.');
   });
 
   it('returns error for invalid format', () => {
-    expect(validateEmail('invalid')).toBe('Formato de correo invalido.');
-    expect(validateEmail('test@')).toBe('Formato de correo invalido.');
-    expect(validateEmail('@test.com')).toBe('Formato de correo invalido.');
+    expect(validateEmail('invalid')).toBe('El correo está incompleto.');
+    expect(validateEmail('test@')).toBe('El correo está incompleto.');
+    expect(validateEmail('@test.com')).toBe('El correo está incompleto.');
   });
 
   it('returns undefined for valid email', () => {
@@ -27,12 +27,12 @@ describe('validateEmail', () => {
 
 describe('validatePassword', () => {
   it('returns error for empty password', () => {
-    expect(validatePassword('')).toBe('La contraseña es requerida.');
+    expect(validatePassword('')).toBe('Escriba su contraseña.');
   });
 
   it('returns error for short password', () => {
     expect(validatePassword('12345')).toBe(
-      'La contraseña debe tener al menos 6 caracteres.'
+      'La contraseña necesita 6 letras o números, o más.'
     );
   });
 
@@ -44,11 +44,11 @@ describe('validatePassword', () => {
 
 describe('validateName', () => {
   it('returns error for empty name', () => {
-    expect(validateName('')).toBe('El nombre es requerido.');
+    expect(validateName('')).toBe('Escriba su nombre.');
   });
 
   it('returns error for single character', () => {
-    expect(validateName('A')).toBe('El nombre debe tener al menos 2 caracteres.');
+    expect(validateName('A')).toBe('El nombre necesita 2 letras o más.');
   });
 
   it('returns undefined for valid name', () => {
@@ -73,12 +73,12 @@ describe('validateLoginForm', () => {
 describe('validateRegisterForm', () => {
   it('returns error when passwords do not match', () => {
     const errors = validateRegisterForm('Juan', 'test@test.com', '123456', '654321');
-    expect(errors.confirmPassword).toBe('Las contraseñas no coinciden.');
+    expect(errors.confirmPassword).toBe('Las contraseñas no son iguales.');
   });
 
   it('returns error when confirm password is empty', () => {
     const errors = validateRegisterForm('Juan', 'test@test.com', '123456', '');
-    expect(errors.confirmPassword).toBe('Confirme su contraseña.');
+    expect(errors.confirmPassword).toBe('Repita su contraseña.');
   });
 
   it('returns no errors for valid input', () => {

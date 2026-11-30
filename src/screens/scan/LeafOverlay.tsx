@@ -1,4 +1,4 @@
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -13,18 +13,26 @@ const LEAF_WIDTH = 260;
 const LEAF_HEIGHT = 320;
 const FRAME_SIZE = 32;
 
-export function LeafOverlay() {
+/**
+ * Leaf-shaped guide over the camera preview. The sweeping line only runs while
+ * a photo is being analysed.
+ *
+ * @param {{isAnalyzing: boolean}} props Whether the analysis is in progress.
+ * @returns {JSX.Element} The overlay.
+ */
+export function LeafOverlay({ isAnalyzing }: { isAnalyzing: boolean }) {
   const scanLinePosition = useSharedValue(0);
 
   useEffect(() => {
+    if (!isAnalyzing) return;
     scanLinePosition.value = withRepeat(
       withSequence(
-        withTiming(1, { duration: 1500, easing: Easing.inOut(Easing.ease) }),
-        withTiming(0, { duration: 1500, easing: Easing.inOut(Easing.ease) }),
+        withTiming(1, { duration: 900, easing: Easing.inOut(Easing.ease) }),
+        withTiming(0, { duration: 900, easing: Easing.inOut(Easing.ease) }),
       ),
       -1,
     );
-  }, [scanLinePosition]);
+  }, [isAnalyzing, scanLinePosition]);
 
   const scanLineStyle = useAnimatedStyle(() => ({
     transform: [{ translateY: scanLinePosition.value * (LEAF_HEIGHT - 2) }],
@@ -37,11 +45,6 @@ export function LeafOverlay() {
       className="items-center justify-center"
       style={{ width: LEAF_WIDTH, height: LEAF_HEIGHT }}
     >
-      <View className="absolute -top-8 px-3 py-1 rounded-full bg-black/60 border border-white/20">
-        <Text className="font-jetbrains text-[11px] text-white/90 tracking-wider">
-          Llene el marco con la hoja
-        </Text>
-      </View>
       <View
         style={{
           width: LEAF_WIDTH,
@@ -55,21 +58,23 @@ export function LeafOverlay() {
           overflow: 'hidden',
         }}
       >
-        <Animated.View
-          style={[
-            {
-              position: 'absolute',
-              left: 0,
-              right: 0,
-              height: 2,
-              backgroundColor: '#a5d0b9',
-              shadowColor: '#a5d0b9',
-              shadowOpacity: 0.9,
-              shadowRadius: 8,
-            },
-            scanLineStyle,
-          ]}
-        />
+        {isAnalyzing ? (
+          <Animated.View
+            style={[
+              {
+                position: 'absolute',
+                left: 0,
+                right: 0,
+                height: 2,
+                backgroundColor: '#a5d0b9',
+                shadowColor: '#a5d0b9',
+                shadowOpacity: 0.9,
+                shadowRadius: 8,
+              },
+              scanLineStyle,
+            ]}
+          />
+        ) : null}
       </View>
 
       <View
