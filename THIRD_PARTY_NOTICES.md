@@ -4,14 +4,11 @@ La licencia del repositorio no cubre ni restringe el material listado aquí.
 
 ## Librerías
 
-La lista de paquetes npm de producción, con su licencia, está en
-`src/content/thirdPartyLicenses.json` y se muestra en la aplicación (Perfil > Licencias y créditos).
-Se regenera con `npm run licenses`.
+La lista de paquetes npm de producción, con su licencia, está en `src/content/thirdPartyLicenses.json` y se muestra en la aplicación (Perfil > Licencias y créditos > Licencias de código abierto). Se regenera con `npm run licenses`.
 
 ## Tipografías
 
-Hanken Grotesk y Atkinson Hyperlegible se distribuyen bajo la
-[SIL Open Font License 1.1](https://openfontlicense.org/).
+Hanken Grotesk y Atkinson Hyperlegible se distribuyen bajo la [SIL Open Font License 1.1](https://openfontlicense.org/).
 
 ## Datos con los que se entrenó el modelo
 
@@ -29,14 +26,9 @@ Hanken Grotesk y Atkinson Hyperlegible se distribuyen bajo la
 | [Maize Leaf](https://universe.roboflow.com/dung-pham-wxktq/maize-leaf-7zwoi) | Dung Pham (Roboflow) | CC BY 4.0 | 331 |
 | [Maize Deficiency Scanner](https://universe.roboflow.com/maize-scanner/maize-deficiency-scanner) | Maize Scanner (Roboflow) | CC BY 4.0 | 158 |
 
-Textos de las licencias: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
-[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/),
-[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) y
-[Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+Textos de las licencias: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) y [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
-**Cambios realizados:** selección de clases, armonización de etiquetas, depuración de duplicados y
-reorganización. El modelo se distribuye según `MODEL_LICENSE.md`. Ninguno de los autores originales
-respalda este proyecto.
+**Cambios realizados:** selección de clases, armonización de etiquetas, depuración de duplicados y reorganización. El modelo se distribuye según `MODEL_LICENSE.md`. Ninguno de los autores originales respalda este proyecto.
 
 ## Fotos de ejemplo de la aplicación
 

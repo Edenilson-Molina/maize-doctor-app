@@ -16,6 +16,7 @@ import { HistoryScreen } from '@/screens/history/HistoryScreen';
 import { ScanDetail } from '@/screens/history/ScanDetail';
 import { ProfileScreen } from '@/screens/profile/ProfileScreen';
 import { LicensesScreen } from '@/screens/profile/LicensesScreen';
+import { OpenSourceLicensesScreen } from '@/screens/profile/OpenSourceLicensesScreen';
 import type {
   AuthStackParamList,
   AppTabParamList,
@@ -126,6 +127,14 @@ function AppTabsNavigator() {
         options={({ navigation }) => ({
           tabBarButton: () => null,
           header: () => <TopAppBar onBack={() => navigation.navigate('Profile')} />,
+        })}
+      />
+      <AppTabs.Screen
+        name="OpenSourceLicenses"
+        component={OpenSourceLicensesScreen}
+        options={({ navigation }) => ({
+          tabBarButton: () => null,
+          header: () => <TopAppBar onBack={() => navigation.navigate('Licenses')} />,
         })}
       />
       <AppTabs.Screen

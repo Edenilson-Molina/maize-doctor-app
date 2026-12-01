@@ -1,5 +1,7 @@
-import { useState } from 'react';
-import { View, Text, FlatList, Pressable, Linking } from 'react-native';
+import { useCallback } from 'react';
+import { View, Text, ScrollView, Pressable, Linking } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import {
   AUTHORS,
   DATA_CHANGES_NOTICE,
@@ -10,41 +12,12 @@ import {
   PHOTO_CHANGES_NOTICE,
   PHOTO_CREDITS,
 } from '@/content/licenses';
-import licenses from '@/content/thirdPartyLicenses.json';
-
-type LibraryLicense = (typeof licenses.packages)[number];
+import { useHardwareBack } from '@/navigation/useHardwareBack';
+import type { AppTabParamList } from '@/navigation/types';
 
 function SectionTitle({ children }: { children: string }) {
   return (
     <Text className="font-hanken-semibold text-headline-sm text-primary mb-2 mt-6">{children}</Text>
-  );
-}
-
-function LibraryRow({ library }: { library: LibraryLicense }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const body =
-    library.text === null
-      ? `Licencia ${library.license}. El paquete no incluye el texto de la licencia.`
-      : licenses.texts[library.text];
-
-  return (
-    <View className="border-b border-outline-variant">
-      <Pressable
-        className="flex-row items-center justify-between py-3 min-h-touch-target"
-        onPress={() => setIsOpen((open) => !open)}
-        accessibilityRole="button"
-        accessibilityLabel={`${library.name} ${library.version}`}
-        accessibilityState={{ expanded: isOpen }}
-      >
-        <Text className="font-body text-body-md text-on-surface flex-1 mr-3">{library.name}</Text>
-        <Text className="font-body text-label-md text-on-surface-variant">
-          {library.license}
-        </Text>
-      </Pressable>
-      {isOpen ? (
-        <Text className="font-body text-label-md text-on-surface-variant pb-3">{body}</Text>
-      ) : null}
-    </View>
   );
 }
 
@@ -104,21 +77,30 @@ function Notices() {
           </Text>
         </Pressable>
       ))}
-
-      <SectionTitle>Librerías y tipografías</SectionTitle>
     </View>
   );
 }
 
 export function LicensesScreen() {
+  const navigation = useNavigation<BottomTabNavigationProp<AppTabParamList>>();
+  useHardwareBack(useCallback(() => navigation.navigate('Profile'), [navigation]));
+
   return (
-    <FlatList
+    <ScrollView
       className="flex-1 bg-background"
       contentContainerClassName="px-container-padding pb-16"
-      data={licenses.packages}
-      keyExtractor={(library) => `${library.name}@${library.version}`}
-      ListHeaderComponent={Notices}
-      renderItem={({ item }) => <LibraryRow library={item} />}
-    />
+    >
+      <Notices />
+      <Pressable
+        className="justify-center min-h-touch-target mt-6"
+        onPress={() => navigation.navigate('OpenSourceLicenses')}
+        accessibilityRole="link"
+        accessibilityLabel="Licencias de código abierto"
+      >
+        <Text className="font-body text-body-md text-primary underline">
+          Licencias de código abierto
+        </Text>
+      </Pressable>
+    </ScrollView>
   );
 }
