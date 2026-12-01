@@ -43,7 +43,7 @@ describe('ScanResult', () => {
   it('words how sure the app is and compares with an example photo', async () => {
     const { findByText, queryByText } = await renderResult(buildParams('common_rust'));
 
-    expect(await findByText('Muy seguro')).toBeTruthy();
+    expect(await findByText('Muy segura')).toBeTruthy();
     expect(await findByText('Compare con su hoja')).toBeTruthy();
     expect(await findByText('Su hoja')).toBeTruthy();
     expect(await findByText('Ejemplo')).toBeTruthy();

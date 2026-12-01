@@ -15,7 +15,7 @@ const MEDIUM_CONFIDENCE = 0.7;
  * @returns {Certainty} Level key and the wording shown on screen.
  */
 export function certaintyOf(confidence: number): Certainty {
-  if (confidence >= HIGH_CONFIDENCE) return { key: 'high', label: 'Muy seguro' };
-  if (confidence >= MEDIUM_CONFIDENCE) return { key: 'medium', label: 'Más o menos seguro' };
-  return { key: 'low', label: 'Poco seguro' };
+  if (confidence >= HIGH_CONFIDENCE) return { key: 'high', label: 'Muy segura' };
+  if (confidence >= MEDIUM_CONFIDENCE) return { key: 'medium', label: 'Algo segura' };
+  return { key: 'low', label: 'Poco segura' };
 }

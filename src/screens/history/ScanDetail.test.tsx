@@ -62,7 +62,7 @@ describe('ScanDetail', () => {
     const { findByText } = await renderScanDetail();
 
     expect(await findByText('Roya')).toBeTruthy();
-    expect(await findByText('Más o menos seguro')).toBeTruthy();
+    expect(await findByText('Algo segura')).toBeTruthy();
     expect(await findByText('Compare con su hoja')).toBeTruthy();
     expect(await findByText('¿Qué hacer?')).toBeTruthy();
   });

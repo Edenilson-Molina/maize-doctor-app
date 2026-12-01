@@ -1,9 +1,10 @@
 import { Image, Text, View, type ImageSourcePropType } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
+import { CertaintyMeter } from './CertaintyMeter';
 import { ClassPhotoCard } from './ClassPhotoCard';
 import { Icon } from './Icon';
 import { StatusBadge } from './StatusBadge';
-import { certaintyOf, type CertaintyKey } from '@/content/certainty';
+import { certaintyOf } from '@/content/certainty';
 import { CLASS_PHOTOS } from '@/content/classPhotos';
 import { DIAGNOSIS_CLASSES, DIAGNOSIS_MAP, type DiagnosisClass } from '@/content/diagnosis';
 
@@ -13,12 +14,6 @@ interface DiagnosisSummaryProps {
   confidence: number | null;
   distribution: Record<string, number> | null;
 }
-
-const CERTAINTY_ICONS: Record<CertaintyKey, 'check-all' | 'check' | 'help-circle-outline'> = {
-  high: 'check-all',
-  medium: 'check',
-  low: 'help-circle-outline',
-};
 
 function secondLikely(
   distribution: Record<string, number> | null,
@@ -71,14 +66,7 @@ export function DiagnosisSummary({
         <StatusBadge status={info.status} />
         <Text className="font-hanken-bold text-[32px] leading-10 text-on-surface">{info.label}</Text>
         <Text className="font-body text-body-lg text-on-surface-variant">{info.looks}</Text>
-        {certainty ? (
-          <View className="flex-row items-center gap-2">
-            <Icon name={CERTAINTY_ICONS[certainty.key]} size={24} color="#1f5c40" />
-            <Text className="font-hanken-semibold text-body-lg text-on-surface">
-              {certainty.label}
-            </Text>
-          </View>
-        ) : null}
+        {certainty ? <CertaintyMeter certainty={certainty} /> : null}
       </View>
 
       <Text className="font-hanken-semibold text-headline-sm text-on-surface mt-stack-md mb-2">

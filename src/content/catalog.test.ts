@@ -36,10 +36,10 @@ describe('class catalog', () => {
   });
 
   it.each([
-    [0.9, 'Muy seguro'],
-    [0.89, 'Más o menos seguro'],
-    [0.7, 'Más o menos seguro'],
-    [0.69, 'Poco seguro'],
+    [0.9, 'Muy segura'],
+    [0.89, 'Algo segura'],
+    [0.7, 'Algo segura'],
+    [0.69, 'Poco segura'],
   ])('words a confidence of %s', (confidence, label) => {
     expect(certaintyOf(confidence).label).toBe(label);
   });
