@@ -10,8 +10,9 @@ import {
 } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import type { DiagnosisClass } from '@/content/diagnosis';
+import { DIAGNOSIS_MAP, type DiagnosisClass } from '@/content/diagnosis';
 import { AppDialog, type DialogTone } from '@/components/AppDialog';
+import { ClassPhotoCard } from '@/components/ClassPhotoCard';
 import { ClassPicker } from '@/components/ClassPicker';
 import { Icon } from '@/components/Icon';
 import { savePhotoFile } from '@/data/scanStorage';
@@ -30,6 +31,7 @@ export function Contribute({ navigation }: Props) {
   const [label, setLabel] = useState<DiagnosisClass | null>(null);
   const [note, setNote] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isConfirming, setIsConfirming] = useState(false);
   const [contributionCount, setContributionCount] = useState(0);
 
   useEffect(() => {
@@ -59,6 +61,7 @@ export function Contribute({ navigation }: Props) {
 
   async function handleSubmit() {
     if (!imageUri || !label || isSubmitting) return;
+    setIsConfirming(false);
     setIsSubmitting(true);
     try {
       const finalUri = await savePhotoFile(imageUri, 'contributions', 'contribution');
@@ -158,7 +161,7 @@ export function Contribute({ navigation }: Props) {
       ) : null}
 
       <Pressable
-        onPress={handleSubmit}
+        onPress={() => setIsConfirming(true)}
         disabled={!canSubmit}
         accessibilityRole="button"
         accessibilityLabel="Enviar foto"
@@ -178,6 +181,28 @@ export function Contribute({ navigation }: Props) {
       <Text className="font-body text-body-md text-center text-on-surface-variant mt-2">
         Gracias. Su foto ayuda a mejorar la app.
       </Text>
+      {imageUri && label ? (
+        <AppDialog
+          visible={isConfirming}
+          title="¿Enviar su foto?"
+          body={`Usted eligió: ${DIAGNOSIS_MAP[label].label}.`}
+          confirmLabel="Sí, enviar"
+          onDismiss={handleSubmit}
+          onCancel={() => setIsConfirming(false)}
+        >
+          <View className="flex-row gap-2 mt-3">
+            <View className="flex-1 rounded-xl overflow-hidden bg-surface-container-low">
+              <Image
+                source={{ uri: imageUri }}
+                style={{ width: '100%', aspectRatio: 1 }}
+                accessibilityLabel="Su foto"
+              />
+              <Text className="font-hanken-semibold text-body-md text-on-surface p-2">Su foto</Text>
+            </View>
+            <ClassPhotoCard label={label} />
+          </View>
+        </AppDialog>
+      ) : null}
       <AppDialog
         visible={dialog !== null}
         title={dialog?.title ?? ''}

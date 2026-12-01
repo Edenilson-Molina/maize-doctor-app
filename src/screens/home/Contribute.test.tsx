@@ -105,6 +105,7 @@ describe('Contribute', () => {
     expect(submitButton.props.accessibilityState.disabled).toBe(false);
 
     await fireEvent.press(submitButton);
+    await fireEvent.press(await findByLabelText('Sí, enviar'));
 
     await waitFor(() =>
       expect(mockSavePhotoFile).toHaveBeenCalledWith(
@@ -121,6 +122,50 @@ describe('Contribute', () => {
       }),
     );
     expect(await findByText('Ayúdenos con sus fotos')).toBeTruthy();
+  });
+});
+
+describe('Contribute confirmation', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    mockGetContributionCount.mockResolvedValue(0);
+    mockLaunchCameraAsync.mockResolvedValue({
+      canceled: false,
+      assets: [{ uri: 'file:///cache/photo.jpg' }],
+    });
+  });
+
+  async function askToSend() {
+    const utils = await renderContribute();
+
+    await fireEvent.press(utils.getByLabelText('Tomar foto'));
+    await waitFor(() => expect(mockLaunchCameraAsync).toHaveBeenCalled());
+    await fireEvent.press(utils.getByLabelText('Roya'));
+    await fireEvent.press(await utils.findByLabelText('Enviar foto'));
+
+    return utils;
+  }
+
+  it('shows the photo and the chosen class before sending anything', async () => {
+    const { findByText, getByLabelText } = await askToSend();
+
+    expect(await findByText('¿Enviar su foto?')).toBeTruthy();
+    expect(await findByText('Usted eligió: Roya.')).toBeTruthy();
+    expect(getByLabelText('Su foto').props.source).toEqual({ uri: 'file:///cache/photo.jpg' });
+    expect(getByLabelText('Foto de ejemplo: Roya')).toBeTruthy();
+    expect(mockSavePhotoFile).not.toHaveBeenCalled();
+    expect(mockCreateDatasetContribution).not.toHaveBeenCalled();
+  });
+
+  it('keeps the form and sends nothing when the user goes back', async () => {
+    const { findByLabelText, getByLabelText, queryByText } = await askToSend();
+
+    await fireEvent.press(await findByLabelText('No, volver'));
+
+    await waitFor(() => expect(queryByText('¿Enviar su foto?')).toBeNull());
+    expect(getByLabelText('Enviar foto').props.accessibilityState.disabled).toBe(false);
+    expect(mockCreateDatasetContribution).not.toHaveBeenCalled();
+    expect(mockTrySyncNow).not.toHaveBeenCalled();
   });
 });
 
@@ -146,6 +191,7 @@ describe('Contribute sync feedback', () => {
     await waitFor(() => expect(mockLaunchCameraAsync).toHaveBeenCalled());
     await fireEvent.press(getByLabelText('Roya'));
     await fireEvent.press(await findByLabelText('Enviar foto'));
+    await fireEvent.press(await findByLabelText('Sí, enviar'));
 
     return utils;
   }
