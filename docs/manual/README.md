@@ -7,7 +7,7 @@ Fuente en LaTeX, capturas de pantalla y PDF del manual de uso de la app DoctorMa
 | Archivo | Contenido |
 | --- | --- |
 | `manual_usuario.tex` | Fuente del manual |
-| `manual_usuario.pdf` | Manual compilado (18 páginas) |
+| `manual_usuario.pdf` | Manual compilado (19 páginas) |
 | `build_manual.bat` | Compilación desde Windows cmd |
 | `build_manual.ps1` | Compilación desde PowerShell |
 | `img/` | Logo y capturas de pantalla |
@@ -27,6 +27,7 @@ Tomadas en un emulador de Pixel 6 Pro, a 1080 x 2340.
 | `pixel4_detail_accordion.png` | Tarjeta «¿Qué hacer?» |
 | `pixel4_history.png` | Historial |
 | `pixel4_contribute.png` | Ayúdenos con sus fotos |
+| `pixel4_contribute_confirm.png` | Confirmación antes de enviar una foto |
 | `pixel4_profile.png` | Perfil con una cuenta de prueba |
 | `pixel4_profile_guest.png` | Perfil sin cuenta |
 | `pixel4_login.png` | Iniciar sesión |
