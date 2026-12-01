@@ -58,15 +58,15 @@ export const DATA_SOURCES: DataSource[] = [
   },
   {
     name: 'Maize 2',
-    author: 'Workspace david-deras (Roboflow)',
+    author: 'Trunojoyo (Roboflow)',
     license: 'CC BY 4.0',
-    url: 'https://universe.roboflow.com/david-deras/maize-2-qag1o-76kth',
+    url: 'https://universe.roboflow.com/trunojoyo-q8vus/maize-2-qag1o',
   },
   {
     name: 'Corn Leaf Diseases Classification',
-    author: 'Workspace david-deras (Roboflow)',
+    author: 'Clent Anthony Barba (Roboflow)',
     license: 'CC BY 4.0',
-    url: 'https://universe.roboflow.com/david-deras/corn-leaf-diseases-classifcation-nwmtk',
+    url: 'https://universe.roboflow.com/clent-anthony-barba/corn-leaf-diseases-classifcation',
   },
   {
     name: 'Maize Nutrient Deficiency',
@@ -76,15 +76,15 @@ export const DATA_SOURCES: DataSource[] = [
   },
   {
     name: 'Maize Leaf',
-    author: 'Workspace david-deras (Roboflow)',
+    author: 'Dung Pham (Roboflow)',
     license: 'CC BY 4.0',
-    url: 'https://universe.roboflow.com/david-deras/maize-leaf-7zwoi-he5vd',
+    url: 'https://universe.roboflow.com/dung-pham-wxktq/maize-leaf-7zwoi',
   },
   {
     name: 'Maize Deficiency Scanner',
-    author: 'Workspace david-deras (Roboflow)',
+    author: 'Maize Scanner (Roboflow)',
     license: 'CC BY 4.0',
-    url: 'https://universe.roboflow.com/david-deras/maize-deficiency-scanner-z2whz',
+    url: 'https://universe.roboflow.com/maize-scanner/maize-deficiency-scanner',
   },
 ];
 
@@ -122,9 +122,9 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     source: 'Maize Leaf',
-    author: 'Workspace david-deras (Roboflow)',
+    author: 'Dung Pham (Roboflow)',
     license: 'CC BY 4.0',
-    url: 'https://universe.roboflow.com/david-deras/maize-leaf-7zwoi-he5vd',
+    url: 'https://universe.roboflow.com/dung-pham-wxktq/maize-leaf-7zwoi',
     photos: ['gray_leaf_spot'],
   },
   {
